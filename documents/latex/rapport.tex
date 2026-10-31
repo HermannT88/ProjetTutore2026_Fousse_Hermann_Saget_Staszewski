@@ -301,11 +301,10 @@ Lors d'un téléchargement, l'application récupérera l'archive du projet chois
 Nous voulons définir un langage visuel suffisamment complet pour construire des projets comme le Jeu de la vie de Conway, Tetris ou un jeu d'échecs avec ses règles et ses interactions. Nous ne cherchons pas à reprendre toutes les possibilités de Java. Nous commencerons par un ensemble limité de types et de blocs, puis nous l'enrichirons progressivement.
 
 \subsection{Périmètre et priorités de développement}
-Nous proposons trois niveaux de priorité pour organiser ce travail :
+Nous proposons deux niveaux de priorité pour organiser ce travail :
 \begin{itemize}
 \item \textbf{P1 : les bases indispensables}, pour obtenir une première chaîne fonctionnelle allant de l'éditeur à l'exécution. Elles comprendront les variables simples, les calculs, les conditions, les premiers événements et les opérations de base sur la grille.
 \item \textbf{P2 : les fonctionnalités avancées prévues}, à développer après ces bases. Les structures personnalisées, les énumérations, les listes et les fonctions permettront notamment de mieux organiser des projets comme les échecs. Elles font partie du langage que nous souhaitons réaliser.
-\item \textbf{P3 : les améliorations éventuelles}, à ajouter seulement si elles apportent un intérêt concret. Par exemple, un bloc de mise en évidence pourra simplifier l'affichage d'une sélection, déjà réalisable en changeant la couleur des cellules.
 \end{itemize}
 Ces priorités indiquent un ordre de réalisation.
 
@@ -406,7 +405,6 @@ Déplacement ou copie de données & Transférer ou dupliquer des données entre 
 Couleur d'une cellule & Modifier la couleur affichée sur la grille. & P1 \\
 Image d'une cellule & Associer une image à une cellule. & P2 \\
 Affichage de texte ou de valeurs & Afficher un score, un message ou une valeur du programme. & P1 \\
-Mise en évidence d'une cellule & Simplifier l'affichage d'une sélection ou d'un déplacement possible. & P3 \\
 \addlinespace
 \multicolumn{3}{@{}l}{\textbf{Exécution}}\\*
 Fréquence des ticks & Modifier le rythme des mises à jour. & P1 \\
