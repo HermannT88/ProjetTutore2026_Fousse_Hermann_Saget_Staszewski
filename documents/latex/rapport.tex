@@ -117,7 +117,7 @@ Le \textbf{Workshop} fera partie des fonctionnalités prévues. Il permettra de 
 \subsection{Extension facultative et limites}
 Si le temps le permet, nous aimerions ajouter un \textbf{assistant IA} fondé sur un modèle de langue (LLM), qui pourrait aider à comprendre les nœuds, proposer une logique ou repérer des erreurs dans les Blueprints.
 
-Nous ne prévoyons pas de moteur 3D, de physique complexe, de programmation textuelle complète, de multijoueur en temps réel ni de système de profils utilisateurs. Un débogueur avancé avec exécution nœud par nœud est également hors périmètre. Le Workshop devra donc fonctionner sans comptes obligatoires.
+Nous ne prévoyons pas de moteur 3D, de physique complexe, de programmation textuelle complète ni de multijoueur en temps réel. Un débogueur avancé avec exécution nœud par nœud est également hors périmètre. Le Workshop reposera sur un système de comptes utilisateurs obligatoire et très simple.
 
 
 \section{Étude de l'existant}
@@ -292,7 +292,7 @@ Pour publier un projet, l'application enverra une archive ZIP contenant le Bluep
 
 Le site du Workshop disposera d'une petite API HTTP : une requête \texttt{POST} recevra l'archive lors de la publication, tandis qu'une requête \texttt{GET} renverra le catalogue à partir des métadonnées enregistrées. Le Workshop affichera les noms, les descriptions et la documentation disponible. Il présentera donc des projets consultables, sans demander à l'utilisateur de manipuler des ZIP.
 
-Lors d'un téléchargement, l'application récupérera l'archive du projet choisi et la décompressera automatiquement en local. Le ZIP sera utilisé pour transférer les fichiers ; la réponse contenant le catalogue sera distincte. Nous pourrons ainsi proposer un catalogue sans imposer de comptes utilisateurs ni de base de données côté serveur. L'absence de comptes demandera cependant de prévoir quelques limites pour éviter les publications abusives.
+Lors d'un téléchargement, l'application récupérera l'archive du projet choisi et la décompressera automatiquement en local. Le ZIP sera utilisé pour transférer les fichiers ; la réponse contenant le catalogue sera distincte.
 
 
 \section{Délimitation du langage Blueprint}
