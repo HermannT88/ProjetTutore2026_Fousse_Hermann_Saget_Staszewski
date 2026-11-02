@@ -49,8 +49,6 @@
 d'environnements sur grille 2D\par}
 \vspace{0.7cm}
 {\large Application de bureau en Java et JavaFX\par}
-\vspace{0.5cm}
-{\normalsize Nom de l'application à définir\par}
 \vfill
 {\large Emelyne \textsc{Fousse}\\[0.15cm]
 Taino \textsc{Hermann}\\[0.15cm]
@@ -59,7 +57,7 @@ Rayane \textsc{Staszewski}\par}
 \vspace{1.2cm}
 {\large Année universitaire 2026--2027\par}
 \vspace{0.4cm}
-{\normalsize Semestre 5 -- 200 heures de travail par étudiant\par}
+{\normalsize Semestre 5 -- Projet tutoré\par}
 \end{titlepage}
 
 \pagenumbering{roman}
@@ -77,14 +75,12 @@ Dans le cadre de notre troisième année de BUT Informatique à l'IUT Nancy-Char
 
 Notre projet, dont le nom reste encore à définir, consiste à développer une application de bureau permettant de concevoir, de programmer et d'exécuter des environnements interactifs en deux dimensions, reposant sur une grille de cellules.
 
-L'objectif principal est de proposer un outil de programmation visuelle accessible et flexible, dans lequel l'utilisateur pourra définir le fonctionnement de son environnement sans avoir à écrire directement du code. Pour cela, il disposera d'un éditeur de type Blueprint\footnote{Un Blueprint est un système de programmation visuelle, notamment utilisé dans Unreal Engine, permettant de définir des comportements et des interactions à l'aide de nœuds reliés entre eux, sans avoir à écrire directement du code. Dans ce rapport, nous employons aussi ce terme pour désigner les graphes créés dans notre application.}. Il pourra placer des nœuds, les relier entre eux et construire ainsi des règles, des conditions, des événements et des interactions.
+L'objectif est de créer un outil qui permet de programmer visuellement, sans avoir à écrire directement du code. L'utilisateur pourra placer des nœuds, les relier entre eux et définir ainsi les règles et les comportements de son environnement. Il disposera pour cela d'un éditeur de type Blueprint\footnote{Un Blueprint est un système de programmation visuelle, notamment utilisé dans Unreal Engine, permettant de définir des comportements et des interactions à l'aide de nœuds reliés entre eux, sans avoir à écrire directement du code. Dans ce rapport, nous employons aussi ce terme pour désigner les graphes créés dans notre application.}.
 
 \subsection{Des créations variées à partir d'une grille}
 Chaque cellule de la grille pourra posséder ses propres propriétés et évoluer en fonction des règles définies par l'utilisateur. Cette approche permettra de réaliser différents types de projets : des automates cellulaires, des simulations de phénomènes ou de comportements, ainsi que des jeux et d'autres systèmes interactifs.
 
 Le Jeu de la vie de Conway est un premier exemple : l'état d'une cellule évolue selon celui de ses voisines. Un projet comme Tetris permettrait ensuite de tester des interactions plus complexes. Ces exemples serviront à vérifier les possibilités du moteur ; l'application ne sera pas limitée à leur reproduction.
-
-Nous souhaitons donc construire un outil dans lequel chacun pourra définir ses propres règles et comportements, tout en conservant un cadre commun : une grille 2D et des cellules paramétrables.
 
 \subsection{Principe général de l'application}
 L'application sera développée en Java. L'éditeur visuel utilisera des technologies web, notamment TypeScript, et sera intégré dans JavaFX grâce à une \texttt{WebView}. Il fera donc partie de l'application de bureau.
@@ -96,7 +92,7 @@ Le moteur Java fera évoluer la grille à partir des règles définies dans l'é
 \subsection{Projets et espace de travail}
 L'utilisateur devra pouvoir créer un projet, le sauvegarder et le recharger pour reprendre son travail plus tard. La sauvegarde conservera le Blueprint ainsi que les paramètres de la grille. Dans l'éditeur, il pourra se déplacer dans le graphe, zoomer et organiser les nœuds par glisser-déposer.
 
-Nous développerons également un \textbf{gestionnaire de versions simplifié}, proche de ce que propose l'intégration Git de Visual Studio Code. Il permettra d'initialiser un dépôt Git, d'enregistrer une version avec un commit, d'envoyer les modifications vers un dépôt distant, de consulter l'historique et de revenir à un état précédent ou d'annuler un changement avec \texttt{git revert}. Nous nous appuierons sur Git pour rendre ces opérations accessibles depuis l'application.
+Nous développerons également une \textbf{interface simplifiée pour Git}, proche de ce que propose l'intégration Git de Visual Studio Code. Elle permettra d'initialiser un dépôt Git, d'enregistrer une version avec un commit, d'envoyer les modifications vers un dépôt distant, de consulter l'historique et de revenir à un état précédent ou d'annuler un changement avec \texttt{git revert}. L'application exécutera les commandes Git correspondantes en arrière-plan.
 
 \subsection{Éditeur de programmation visuelle}
 L'utilisateur pourra ajouter des nœuds, les déplacer et les relier entre eux. Une bibliothèque les classera par catégories : événements, conditions, opérateurs mathématiques et logiques et actions sur les cellules. Les connexions serviront à représenter le passage des données et le déroulement des instructions.
@@ -112,27 +108,25 @@ Avant l'exécution, le système vérifiera les connexions, les types de données
 Le résultat sera affiché dans une \textbf{fenêtre JavaFX distincte de l'éditeur}, à l'aide d'un \texttt{Canvas} représentant la grille. L'utilisateur pourra lancer, mettre en pause et réinitialiser son projet. Les événements clavier seront aussi utiles pour créer des systèmes interactifs, comme Tetris.
 
 \subsection{Workshop et partage des projets}
-Le \textbf{Workshop} fera partie des fonctionnalités prévues. Il permettra de publier ses créations et de consulter un catalogue présentant les projets des autres utilisateurs avec leur nom, leur description et leur documentation lorsqu'elle est fournie. Lorsqu'un utilisateur choisira de télécharger un projet, l'application récupérera les données nécessaires et les décompressera automatiquement en local pour lui permettre d'ouvrir le projet. La gestion des archives sera prise en charge par l'application.
+Le \textbf{Workshop} fera partie des fonctionnalités prévues. La consultation du catalogue et le téléchargement seront accessibles sans compte. Un compte sera nécessaire uniquement pour publier un projet ou modifier ses propres publications. Il permettra de conserver l'identité de l'auteur et de lui donner accès à la mise à jour de ses projets. Le catalogue présentera les projets avec leur nom, leur description et leur documentation lorsqu'elle est fournie. Lorsqu'un utilisateur choisira de télécharger un projet, l'application récupérera les données nécessaires et les décompressera automatiquement en local pour lui permettre d'ouvrir le projet. La gestion des archives sera prise en charge par l'application.
 
 \subsection{Extension facultative et limites}
 Si le temps le permet, nous aimerions ajouter un \textbf{assistant IA} fondé sur un modèle de langue (LLM), qui pourrait aider à comprendre les nœuds, proposer une logique ou repérer des erreurs dans les Blueprints.
 
-Nous ne prévoyons pas de moteur 3D, de physique complexe, de programmation textuelle complète, de multijoueur en temps réel ni de système de profils utilisateurs. Un débogueur avancé avec exécution nœud par nœud est également hors périmètre. Le Workshop devra donc fonctionner sans comptes obligatoires.
+Nous ne prévoyons pas de moteur 3D, de physique complexe, de programmation textuelle complète, de multijoueur en temps réel ni de profils utilisateurs avancés. Les comptes serviront uniquement à gérer les publications du Workshop. Un débogueur avancé avec exécution nœud par nœud est également hors périmètre.
 
 
 \section{Étude de l'existant}
 
 \subsection{Deux façons de représenter un programme}
-Plusieurs logiciels permettent déjà de programmer visuellement. Nous avons comparé Unreal Engine, Unity, Godot, CRYENGINE, GameMaker, Construct~3 et GDevelop. Ils ne répondent pas tous au même besoin, mais donnent des exemples utiles pour concevoir notre éditeur.
+Plusieurs logiciels permettent déjà de programmer visuellement. Nous avons retenu Unreal Engine, Unity, Godot, GameMaker et GDevelop pour cette comparaison. Ils ne répondent pas tous au même besoin, mais donnent des exemples utiles pour concevoir notre éditeur.
 
-Une première famille repose sur des \textbf{graphes de nœuds connectés}. Les Blueprints d'Unreal Engine et Visual Scripting de Unity en sont des exemples. Les liens rendent visibles les échanges de données et l'enchaînement des opérations. Cette représentation se rapproche de celle que nous souhaitons proposer.
+Une première famille repose sur des \textbf{graphes de nœuds connectés}. Les Blueprints d'Unreal Engine et Visual Scripting de Unity en sont des exemples. L'ancien système VisualScript de Godot~3.x reposait aussi sur des graphes de nœuds. Les liens rendent visibles les échanges de données et l'enchaînement des opérations. Cette représentation se rapproche de celle que nous souhaitons proposer.
 
-Une seconde famille organise surtout la logique sous forme d'\textbf{événements, de conditions et d'actions}. GameMaker, Construct~3 et GDevelop illustrent cette approche. Elle peut être plus directe pour des règles simples, mais demande aussi de bien organiser les projets lorsque leur logique devient importante.
-
-Enfin, la troisième approche se base sur un système de \textbf{scripting visuel}. Nous ne parlons ici que du VisualScript de Godot~3.x, car il a été supprimé dans les versions~4~\cite{godot}.
+Une seconde famille organise surtout la logique sous forme d'\textbf{événements, de conditions et d'actions}. GameMaker et GDevelop illustrent cette approche. Elle peut être plus directe pour des règles simples, mais demande aussi de bien organiser les projets lorsque leur logique devient importante.
 
 \subsection{Comparaison des systèmes disponibles}
-Nous avons réparti la comparaison en deux tableaux : le premier décrit les systèmes et leurs possibilités d'extension, le second rassemble notre appréciation de leur prise en main, leurs limites et leur intérêt pour le projet.
+Nous avons réparti la comparaison en deux tableaux : le premier décrit les systèmes et leurs possibilités d'extension, le second présente les limites retenues et leur intérêt pour le projet.
 
 \begin{table}[htbp]
 \centering
@@ -149,41 +143,33 @@ Unity & Visual Scripting (anciennement Bolt) : graphes de nœuds & 2D et 3D & C\
 \addlinespace
 Godot & VisualScript : graphes de nœuds, système historique & 2D et 3D & GDScript, C\# et C++ \\
 \addlinespace
-CRYENGINE & Flow Graph : graphes de nœuds connectés & Surtout 3D & C++ et interfaces du moteur \\
-\addlinespace
 GameMaker & Drag and Drop / GML Visual : actions organisées par événements & Surtout 2D & GML \\
-\addlinespace
-Construct 3 & Event Sheets : conditions et actions & Surtout 2D & JavaScript et TypeScript \\
 \addlinespace
 GDevelop & Événements visuels : conditions et actions & 2D et 3D & JavaScript et extensions \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Les documentations officielles décrivent ces systèmes et leurs possibilités~\cite{epic,unity,cryengine,gamemaker,construct,gdevelop}.
+Les documentations officielles décrivent ces systèmes et leurs possibilités~\cite{epic,unity,godot,gamemaker,gdevelop}.
 
 \begin{table}[htbp]
 \centering
 \small
 \caption{Notre lecture des limites et des éléments utiles à notre projet.}
 \label{tab:apports}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{Logiciel} & \textbf{Prise en main estimée} & \textbf{Limite retenue} & \textbf{Intérêt pour notre projet} \\
+\textbf{Logiciel} & \textbf{Limite retenue} & \textbf{Intérêt pour notre projet} \\
 \midrule
-Unreal Engine & Moyenne & Les graphes peuvent devenir complexes. & Architecture d'un langage visuel complet. \\
+Unreal Engine & Les graphes peuvent devenir complexes. & Architecture d'un langage visuel complet. \\
 \addlinespace
-Unity & Moyenne & Dépendance à l'écosystème Unity. & Intégration aux composants et au code. \\
+Unity & Dépendance à l'écosystème Unity. & Intégration aux composants et au code. \\
 \addlinespace
-Godot & Moyenne & VisualScript absent du cœur de Godot~4. & Étude des limites d'un système retiré. \\
+Godot & VisualScript & Exemple historique d'un éditeur à nœuds (comme il a été supprimé dans Godot 4) \\
 \addlinespace
-CRYENGINE & Moyenne à difficile & Dépendance au moteur. & Logique visuelle des entités. \\
+GameMaker & Si une action manque, il faut la programmer en GML. & Simplicité des actions proposées. \\
 \addlinespace
-GameMaker & Facile à moyenne & Expressivité liée aux actions disponibles. & Simplicité des actions proposées. \\
-\addlinespace
-Construct 3 & Facile & Les grandes feuilles demandent de l'organisation. & Lisibilité des règles. \\
-\addlinespace
-GDevelop & Logique parfois difficile à lire & Les comportements complexes restent difficiles à structurer. & Accessibilité et extensibilité. \\
+GDevelop & Les comportements complexes demandent d'organiser les événements. & Lisibilité des conditions et des actions, et ajout d'extensions. \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -210,7 +196,7 @@ La figure~\ref{fig:gamemaker} présente une autre organisation : les actions son
 
 
 \subsection{Positionnement de notre projet}
-Nous ne cherchons pas à reproduire toutes les possibilités de ces moteurs. Notre projet se concentre sur les environnements à grille 2D, avec un éditeur visuel relié à un moteur Java.
+Notre projet se concentre sur les environnements à grille 2D, avec un éditeur visuel relié à un moteur Java.
 
 Nous retenons surtout l'organisation en nœuds des Blueprints, la simplicité des actions de GameMaker et la lisibilité des règles proposées par les systèmes à événements. La difficulté commune reste l'organisation de la logique lorsqu'un projet grandit. Cela justifie la présence de catégories de nœuds, de variables et de fonctions dans notre éditeur.
 
@@ -256,7 +242,7 @@ Une autre possibilité consistait à compiler le graphe vers un jeu d'instructio
 \subsubsection{Choix retenu : compiler directement vers le bytecode JVM}
 Après avoir discuté de ces solutions avec notre tuteur, nous avons décidé de prendre une autre direction : \textbf{compiler directement nos graphes JSON en bytecode Java, c'est-à-dire en instructions destinées à la JVM}. Nous n'aurons ainsi pas besoin de générer des fichiers source \texttt{.java}, ni de concevoir une machine virtuelle complète propre au projet.
 
-Pour cela, nous devrons définir précisément les nœuds et les règles autorisés dans notre langage visuel, analyser le graphe, vérifier les types et produire les classes correspondantes. Nous pourrons nous appuyer sur \textbf{ASM}, une bibliothèque Java capable de générer et manipuler des fichiers \texttt{.class} directement~\cite{asm}. Les classes produites utiliseront les fonctionnalités du moteur Java que nous développerons.
+Pour cela, nous devrons définir précisément les nœuds et les règles autorisés dans notre langage visuel, analyser le graphe, vérifier les types et produire les classes correspondantes. Nous envisageons d'utiliser \textbf{ASM}, une bibliothèque Java capable de générer et manipuler des fichiers \texttt{.class} directement~\cite{asm}. Les classes produites utiliseront les fonctionnalités du moteur Java que nous développerons.
 
 Ce choix nous permettra de travailler sur un véritable compilateur tout en gardant un langage limité à nos besoins. Nous devrons encore étudier la façon de charger les classes compilées et de les exécuter dans l'application. C'est un des points techniques que nous voulons tester en priorité.
 
@@ -279,26 +265,26 @@ Bytecode JVM & Compilation directe du graphe vers un fichier \texttt{.class}. & 
 \subsection{Sauvegarde des projets et gestion des versions}
 Un projet devra pouvoir être sauvegardé puis rouvert dans l'application. Les Blueprints seront représentés en JSON, mais le détail du stockage local reste à définir. Il faudra notamment enregistrer les paramètres de la grille et les éventuelles ressources associées au projet.
 
-Pour conserver l'historique des modifications, nous intégrerons un petit gestionnaire Git directement dans l'interface, comme dans Visual Studio Code. Les opérations prévues sont \texttt{git init}, \texttt{git commit}, \texttt{git push}, \texttt{git revert}, la consultation des commits et le retour à une version précédente. Nous devrons faire la distinction entre consulter ou restaurer un ancien état et effectuer un \texttt{revert}, qui crée un nouveau commit annulant des modifications.
-
-Nous avons envisagé d'utiliser \textbf{JGit}, une implémentation de Git en Java, afin de ne pas développer nous-mêmes les opérations de versionnement~\cite{jgit}. Le périmètre restera limité aux fonctions utiles à nos utilisateurs ; nous ne prévoyons pas de reproduire toutes les possibilités de Git.
+Pour conserver l'historique des modifications, l'application proposera une interface simplifiée qui exécutera les commandes Git en arrière-plan : \texttt{git init}, \texttt{git commit}, \texttt{git push}, \texttt{git revert} et \texttt{git log} pour consulter l'historique~\cite{git}. Git devra donc être disponible sur la machine. Nous distinguerons la consultation ou la restauration d'un ancien état du \texttt{revert}, qui crée un nouveau commit annulant des modifications.
 
 \subsection{Partage des projets : fonctionnement du Workshop}
-Pour le Workshop, nous nous sommes d'abord demandé s'il fallait mettre en place une base de données côté serveur pour conserver les projets publiés et les informations associées. Nous avons finalement décidé de privilégier une solution plus simple : \textbf{stocker les projets sous forme d'archives ZIP dans le système de fichiers du serveur}, sans base de données pour ce catalogue.
+Pour le Workshop, nous avons décidé de \textbf{stocker les projets sous forme d'archives ZIP dans le système de fichiers du serveur}. Le catalogue sera construit à partir des métadonnées des projets. Une base de données avec une seule table servira uniquement à conserver les comptes utilisateurs.
 
 Nous nous inspirerons de \textbf{MOGUL (MOzart Global User Library)}, qui présente un catalogue de packages avec leurs informations et leurs fichiers à récupérer~\cite{mogul}. C'est surtout son principe de catalogue de contributions qui nous intéresse ; l'outil retenu pour notre Workshop reste à préciser.
 
-Pour publier un projet, l'application enverra une archive ZIP contenant le Blueprint et un fichier texte indiquant au minimum le nom et la description du projet, ainsi qu'une documentation facultative. Le serveur vérifiera que l'archive est valide, complète, lisible et conforme au format attendu avant de l'enregistrer dans son système de fichiers. Il faudra aussi prévoir des protections contre les archives trop volumineuses et les chemins de fichiers dangereux.
+Les comptes seront limités à un identifiant et un mot de passe. La table des comptes conservera les identifiants et les empreintes des mots de passe, calculées avec un algorithme adapté dont le choix reste à préciser. Après connexion, une session permettra d'identifier l'utilisateur lors d'une publication ou d'une modification. Le serveur enregistrera l'identifiant du compte auteur dans les métadonnées de chaque projet et vérifiera que seul ce compte peut le modifier.
+
+Pour publier un projet, l'application enverra une archive ZIP contenant le Blueprint et un fichier texte indiquant au minimum le nom et la description du projet, ainsi qu'une documentation facultative. Avant de stocker un projet, le serveur vérifiera que l'archive ZIP respecte le format attendu et ne contient pas de fichiers dangereux.
 
 Le site du Workshop disposera d'une petite API HTTP : une requête \texttt{POST} recevra l'archive lors de la publication, tandis qu'une requête \texttt{GET} renverra le catalogue à partir des métadonnées enregistrées. Le Workshop affichera les noms, les descriptions et la documentation disponible. Il présentera donc des projets consultables, sans demander à l'utilisateur de manipuler des ZIP.
 
-Lors d'un téléchargement, l'application récupérera l'archive du projet choisi et la décompressera automatiquement en local. Le ZIP sera utilisé pour transférer les fichiers ; la réponse contenant le catalogue sera distincte. Nous pourrons ainsi proposer un catalogue sans imposer de comptes utilisateurs ni de base de données côté serveur. L'absence de comptes demandera cependant de prévoir quelques limites pour éviter les publications abusives.
+Lors d'un téléchargement, l'application récupérera l'archive du projet choisi et la décompressera automatiquement en local. Le ZIP sera utilisé pour transférer les fichiers ; la réponse contenant le catalogue sera distincte. La consultation et le téléchargement resteront libres, tandis que la publication et la mise à jour d'un projet demanderont une connexion au compte de son auteur.
 
 
 \section{Délimitation du langage Blueprint}
 \label{sec:langage}
 
-Nous voulons définir un langage visuel suffisamment complet pour construire des projets comme le Jeu de la vie de Conway, Tetris ou un jeu d'échecs avec ses règles et ses interactions. Nous ne cherchons pas à reprendre toutes les possibilités de Java. Nous commencerons par un ensemble limité de types et de blocs, puis nous l'enrichirons progressivement.
+Nous voulons définir un langage visuel permettant de construire des projets comme le Jeu de la vie de Conway, Tetris ou une démonstration d'échecs centrée sur la sélection des pièces et leurs déplacements. Nous commencerons par un ensemble limité de types et de blocs, puis nous l'enrichirons progressivement.
 
 \subsection{Périmètre et priorités de développement}
 Nous proposons trois niveaux de priorité pour organiser ce travail :
@@ -336,7 +322,7 @@ Structure personnalisée & Regroupement de données liées, par exemple la posit
 Les coordonnées pourront être représentées par deux entiers, ou regroupées dans une structure dédiée lorsque les structures seront disponibles. Pour le Jeu de la vie, des entiers et des booléens suffiront à représenter les coordonnées et les états. Tetris utilisera aussi des tableaux et des valeurs aléatoires. Le jeu des échecs permettra de vérifier l'intérêt des structures, des listes et des énumérations.
 
 \subsection{Catégories de nœuds envisagées}
-Le catalogue suivant précise le rôle des blocs et leur priorité. Plusieurs opérations proches sont regroupées sur une même ligne pour garder le tableau lisible. Un \emph{tick} correspond à une étape régulière de mise à jour du programme.
+Le catalogue suivant précise le rôle des blocs et leur priorité. Plusieurs opérations proches sont regroupées sur une même ligne pour garder le tableau lisible. Un \emph{tick} correspond à une étape régulière de mise à jour du programme. Le moteur déclenchera l'événement \emph{On Tick} à chaque étape, notamment pour faire évoluer le Jeu de la vie ou faire descendre les pièces de Tetris.
 
 \begingroup
 \small
@@ -443,13 +429,15 @@ L'utilisateur pourra créer plusieurs instances de \texttt{Piece}, les conserver
 Ce mécanisme servira uniquement à regrouper et manipuler des données. Nous ne prévoyons pas de classes utilisateur avec méthodes, d'héritage, d'interfaces Java ni de polymorphisme. Les fonctions du langage resteront distinctes des structures. Nous pourrons ainsi proposer des données organisées sans reproduire tout le système de programmation orientée objet de Java.
 
 \subsection{Implémentation des structures dans le moteur}
-Pour limiter la complexité du compilateur, nous ne générerons pas une nouvelle classe JVM pour chaque structure définie par l'utilisateur. Nous développerons une classe Java générique, par exemple \texttt{StructInstance}, directement intégrée au moteur. Elle stockera les attributs d'une instance et proposera des méthodes comme \texttt{get(String name)} et \texttt{set(String name, Object value)}.
+Pour éviter de compliquer notre compilateur, nous avons décidé d'utiliser une classe Java générique, \texttt{StructInstance}, pour gérer les structures personnalisées.
 
-Une définition de structure pourra conserver le nom et le type de chaque attribut. Le compilateur s'appuiera sur ces informations pour vérifier les accès : un attribut devra exister et la valeur affectée devra être compatible avec son type. 
+Cette classe contiendra les attributs d'une structure et proposera notamment des méthodes \texttt{get()} et \texttt{set()} pour les consulter et les modifier.
 
-\texttt{StructInstance} sera compilée normalement avec l'application. Notre compilateur de Blueprints produira seulement les instructions JVM permettant de créer une instance de cette classe et d'appeler ses méthodes. Il n'aura pas à générer le fonctionnement interne du stockage des attributs.
+Elle sera déjà compilée avec notre application. Notre compilateur de Blueprints devra donc simplement générer le bytecode permettant de créer ses instances et d'appeler ces méthodes~\cite{jvminstructions}, sans avoir à recréer leur fonctionnement.
 
-Cette approche pourra aussi être utilisée pour modifier une cellule, consulter une grille ou déclencher une action : le bytecode généré appellera les méthodes Java du moteur. Les instructions JVM permettent ces appels de méthodes~\cite{jvminstructions}, et ASM pourra nous aider à les produire~\cite{asm}. Nous limiterons ainsi la quantité de bytecode à générer nous-mêmes. Les conditions, les boucles, les retours et les déclarations de variables devront en revanche être traduits en instructions.
+Nous utiliserons le même principe pour les autres classes de notre moteur, notamment \texttt{Grid} et \texttt{Cell}.
+
+Le compilateur devra néanmoins vérifier l'existence et le type des attributs, puis générer lui-même les instructions correspondant aux conditions, aux boucles et aux opérations du langage.
 
 \subsection{Vérification avec les projets d'exemple}
 Ces trois projets serviront à vérifier progressivement les possibilités du langage.
@@ -466,12 +454,12 @@ Jeu de la vie & Ticks, états des cellules, voisinage, conditions et parcours de
 \addlinespace
 Tetris & Clavier, tableaux ou structures, ticks, nombres aléatoires, calculs et affichage du score. & Déplacements, collisions, choix des pièces et mise à jour de la grille et du score. \\
 \addlinespace
-Échecs & Structures personnalisées, énumérations, listes, fonctions, clics et modification des cellules. & Sélection, validation des déplacements selon le type de pièce, gestion des tours et règles du jeu. \\
+Échecs & Structures personnalisées, énumérations, listes, fonctions, clics et modification des cellules. & Sélection des pièces et validation de leurs déplacements de base. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Le Jeu de la vie permettra de tester les bases P1, avec le mode de mise à jour simultanée du moteur. Tetris pourra d'abord utiliser des tableaux et des couleurs, puis des structures et des images. Les échecs serviront à vérifier les fonctionnalités P2. Nous devrons y programmer les règles, y compris les cas particuliers comme le roque, la promotion et la prise en passant, ainsi que l'échec, le mat et les situations de partie nulle.
+Le Jeu de la vie permettra de tester les bases P1, avec le mode de mise à jour simultanée du moteur. Tetris pourra d'abord utiliser des tableaux et des couleurs, puis des structures et des images. Le jeu d'échecs nous permettra de tester les structures personnalisées, les événements de souris et les fonctions. Nous commencerons par la sélection des pièces et la validation des déplacements, avant d'envisager les règles plus complexes.
 
 \section{Missions et organisation du travail}
 
@@ -484,13 +472,13 @@ Les fonctionnalités précédentes décrivent ce que proposera l'application. Po
 \item \textbf{Développer le compilateur} : définir notre langage visuel, valider les graphes JSON et produire du bytecode JVM utilisable par le moteur.
 \item \textbf{Réaliser la visualisation et la sauvegarde} : afficher la grille dans JavaFX, proposer les commandes d'exécution et permettre de reprendre un projet enregistré.
 \item \textbf{Ajouter un versionnement simple} : intégrer les opérations Git principales, avec une interface adaptée aux projets créés.
-\item \textbf{Développer le Workshop} : réaliser la publication par ZIP, sa validation et son stockage sans base de données côté serveur, puis le catalogue et le téléchargement avec décompression locale.
+\item \textbf{Développer le Workshop} : gérer les comptes des auteurs avec une base de données à une seule table et permettre la modification de leurs publications, réaliser la publication par ZIP, sa validation et son stockage dans les fichiers du serveur, puis le catalogue et le téléchargement avec décompression locale.
 \item \textbf{Vérifier l'ensemble} : réaliser des projets d'exemple, tester les fonctionnalités et corriger les problèmes rencontrés.
 \end{enumerate}
 L'assistant IA ne sera réalisé que si le temps disponible le permet.
 
 \subsection{Itérations et qualité du code}
-Le projet prévoit sept itérations d'une semaine. Le volume annoncé est de 200 heures par étudiant, soit 800 heures pour le groupe. Le calendrier détaillé et la répartition de ces heures entre les itérations n'a pas encore été décidé.
+Le projet prévoit sept itérations d'une semaine. Le volume annoncé est de 200 heures par étudiant, soit 800 heures pour le groupe. 
 
 Nous utiliserons GitHub pour le code et Trello pour suivre les tâches. Les modifications passeront par des demandes de fusion (\emph{pull requests}), avec des relectures du code et des tests par les pairs. À chaque ajout de fonctionnalité, nous chercherons à conserver une application testée et fonctionnelle.
 
@@ -504,18 +492,16 @@ Le dépôt de code prévu pour le projet est :
 
 \begin{thebibliography}{99}
 \small
-\bibitem{epic} Epic Games, \emph{Blueprint Compiler Overview}, documentation Unreal Engine 4.27. \href{https://dev.epicgames.com/documentation/unreal-engine/blueprint-compiler-overview?application_version=4.27}{Documentation en ligne}.
-\bibitem{unity} Unity Technologies, \emph{Visual Scripting}, manuel Unity. \href{https://docs.unity3d.com/Manual/com.unity.visualscripting.html}{Documentation en ligne}.
-\bibitem{godot} Juan Linietsky, \emph{Godot 4.0 will discontinue VisualScript}, Godot Engine, 23 août 2022. \href{https://godotengine.org/article/godot-4-will-discontinue-visual-scripting/}{Article officiel}.
-\bibitem{cryengine} Crytek, \emph{Flow Graph}, documentation CRYENGINE 5. \href{https://www.cryengine.com/docs/static/engines/cryengine-5/categories/23756816/pages/27594282}{Documentation en ligne}.
-\bibitem{gamemaker} GameMaker, \emph{GameMaker Language}, manuel LTS. \href{https://manual.gamemaker.io/lts/en/GameMaker_Language.htm}{Documentation en ligne}.
-\bibitem{construct} Scirra, \emph{Coding in Construct}, manuel Construct 3. \href{https://www.construct.net/en/make-games/manuals/construct-3/scripting/using-scripting/coding-in-construct}{Documentation en ligne}.
-\bibitem{gdevelop} GDevelop, \emph{Use JavaScript in extensions}, documentation. \href{https://wiki.gdevelop.io/gdevelop5/events/js-code/javascript-in-extensions/}{Documentation en ligne}.
-\bibitem{asm} OW2, \emph{ASM -- Java bytecode manipulation and analysis framework}. \href{https://asm.ow2.io/}{Site officiel}.
-\bibitem{jgit} Eclipse JGit, \emph{JGit, the Java implementation of Git}. \href{https://github.com/eclipse-jgit/jgit}{Dépôt officiel}.
-\bibitem{mogul} Denys Duchier, \emph{MOGUL: the MOzart Global User Library}. \href{https://mozart2.org/mogul/}{Archive et présentation}.
-\bibitem{webengine} OpenJFX, \emph{WebEngine}, documentation de l'API JavaFX 25. \href{https://openjfx.io/javadoc/25/javafx.web/javafx/scene/web/WebEngine.html}{Documentation en ligne}.
-\bibitem{jvminstructions} Oracle, \emph{The Java Virtual Machine Specification, Java SE 25 Edition}, chapitre 6 : jeu d'instructions. \href{https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-6.html}{Spécification en ligne}.
+\bibitem{epic} Epic Games, \emph{Blueprint Compiler Overview}, documentation Unreal Engine 4.27. \url{https://dev.epicgames.com/documentation/unreal-engine/blueprint-compiler-overview?application_version=4.27}.
+\bibitem{unity} Unity Technologies, \emph{Visual Scripting}, manuel Unity. \url{https://docs.unity3d.com/Manual/com.unity.visualscripting.html}.
+\bibitem{godot} Juan Linietsky, \emph{Godot 4.0 will discontinue VisualScript}, Godot Engine, 23 août 2022. \url{https://godotengine.org/article/godot-4-will-discontinue-visual-scripting/}.
+\bibitem{gamemaker} GameMaker, \emph{GameMaker Language}, manuel LTS. \url{https://manual.gamemaker.io/lts/en/GameMaker_Language.htm}.
+\bibitem{gdevelop} GDevelop, \emph{Use JavaScript in extensions}, documentation. \url{https://wiki.gdevelop.io/gdevelop5/events/js-code/javascript-in-extensions/}.
+\bibitem{asm} OW2, \emph{ASM -- Java bytecode manipulation and analysis framework}. \url{https://asm.ow2.io/}.
+\bibitem{git} Git, \emph{Reference}, documentation des commandes Git. \url{https://git-scm.com/docs}.
+\bibitem{mogul} Denys Duchier, \emph{MOGUL: the MOzart Global User Library}. \url{https://mozart2.org/mogul/}.
+\bibitem{webengine} OpenJFX, \emph{WebEngine}, documentation de l'API JavaFX 25. \url{https://openjfx.io/javadoc/25/javafx.web/javafx/scene/web/WebEngine.html}.
+\bibitem{jvminstructions} Oracle, \emph{The Java Virtual Machine Specification, Java SE 25 Edition}, chapitre 6 : jeu d'instructions. \url{https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-6.html}.
 \end{thebibliography}
 
 \end{document}
