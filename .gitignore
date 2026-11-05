@@ -25,6 +25,11 @@ replay_pid*
 
 # Original Google Docs export
 /documents/google-doc/
-documents/latex/rapport.aux
-documents/latex/rapport.out
-documents/latex/rapport.toc
+
+# LaTeX auxiliary files
+*.aux
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc
