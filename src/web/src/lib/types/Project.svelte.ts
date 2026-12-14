@@ -1,6 +1,20 @@
 import type { VariableType } from "./VariableType";
 
-export type ProjectData = Pick<Project, 'id' | 'name' | 'date' | 'variables'>;
+type BlueprintParameter = { name: string; type: string; value: string };
+
+type BlueprintNode = {
+    id: string;
+    type: string;
+    params?: BlueprintParameter[];
+    return?: BlueprintParameter[];
+    children: { nodeid: string }[];
+};
+
+export class Blueprint {
+    noeuds: BlueprintNode[] = [];
+}
+
+export type ProjectData = Pick<Project, 'id' | 'name' | 'date' | 'variables' | 'blueprint'>;
 
 export class Project {
     id: number;
@@ -8,6 +22,7 @@ export class Project {
     date: Date;
 
     variables: Record<string, VariableType> = $state({});
+    blueprint = new Blueprint();
 
     constructor(nom: string, date: Date, id: number) {
         this.name = nom;
