@@ -106,6 +106,7 @@ public class Grid {
      */
     public void removeElement(int x, int y, Element elt) {
         checkCoordinates(x, y);
+        checkElementAt(x, y, elt);
         elements.get(new Coordinate(x, y)).remove(elt);
     }
 
@@ -136,7 +137,7 @@ public class Grid {
      */
     public void moveElement(int fromX, int fromY, int toX, int toY, Element elt) {
         checkCoordinates(fromX, fromY);
-        checkCoordinates(fromX, fromY);
+        checkElementAt(fromX, fromY, elt);
 
         checkCoordinates(toX, toY);
 
@@ -182,8 +183,13 @@ public class Grid {
     public void fillColorBackground(int x1, int y1, int x2, int y2, Color color) {
         checkCoordinates(x1, y1);
         checkCoordinates(x2, y2);
-        for (int i = x1; i < x2; i++) {
-            for (int j = y1; j < y2; j++) {
+
+        if ((y1 > y2) || (x1 > x2)) {
+            throw new IllegalArgumentException("x1 et y1 ne peuvent pas être plus grand que x2 et y2");
+        }
+
+        for (int i = x1; i <= x2; i++) {
+            for (int j = y1; j <= y2; j++) {
                 this.backgroundColor[i][j] = color;
             }
         }
@@ -201,12 +207,18 @@ public class Grid {
     public void fillImageBackground(int x1, int y1, int x2, int y2, Image image) {
         checkCoordinates(x1, y1);
         checkCoordinates(x2, y2);
+
+        if ((y1 > y2) || (x1 > x2)) {
+            throw new IllegalArgumentException("x1 et y1 ne peuvent pas être plus grand que x2 et y2");
+        }
+
         for (int i = x1; i < x2; i++) {
             for (int j = y1; j < y2; j++) {
                 this.backgroundImage[i][j] = image;
             }
         }
     }
+
 
     // === Methode de vérification ===
 
