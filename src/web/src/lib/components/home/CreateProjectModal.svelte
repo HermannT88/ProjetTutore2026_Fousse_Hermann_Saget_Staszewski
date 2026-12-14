@@ -13,7 +13,7 @@
 		event.preventDefault();
 		const nom = name.trim();
 		if (!nom) return;
-		resolve(new Project(nom, new Date()));
+		resolve(new Project(nom, new Date(), 1));
 	}
 
 	function annuler() {
@@ -21,7 +21,9 @@
 	}
 </script>
 
-<div class="w-full max-w-md rounded-lg border border-violet-200 bg-white p-6 shadow-xl shadow-violet-950/15">
+<div
+	class="w-full max-w-md rounded-lg border border-violet-200 bg-white p-6 shadow-xl shadow-violet-950/15"
+>
 	<h2 class="mb-4 text-xl font-bold text-violet-950">Créer un projet</h2>
 	<form onsubmit={envoyer}>
 		<div class="mb-4">
@@ -35,7 +37,11 @@
 			/>
 		</div>
 		<div class="flex items-center justify-end gap-2">
-			<button class="bg-violet-100 text-violet-900 hover:bg-violet-200" type="button" onclick={annuler}>
+			<button
+				class="bg-violet-100 text-violet-900 hover:bg-violet-200"
+				type="button"
+				onclick={annuler}
+			>
 				Annuler
 			</button>
 			<button type="submit"> Créer </button>

@@ -3,7 +3,7 @@
 	import ModalManager from '#lib/components/ModalManager.ts';
 	import { Project } from '#lib/types/Project.ts';
 
-	let projects = $state<Project[]>([new Project('Projet 1', new Date())]);
+	let projects = $state<Project[]>([new Project('Projet 1', new Date(), 0)]);
 
 	async function openCreateProjectModal() {
 		const project = await ModalManager.createProjectModal();

@@ -1,9 +1,15 @@
+import type { VariableType } from "./VariableType";
+
 export class Project {
-    nom: string;
+    id: number;
+    name: string;
     date: Date;
 
-    constructor(nom: string, date: Date) {
-        this.nom = nom;
+    variables: Record<string, VariableType> = {};
+
+    constructor(nom: string, date: Date, id: number) {
+        this.name = nom;
         this.date = date;
+        this.id = id;
     }
 }

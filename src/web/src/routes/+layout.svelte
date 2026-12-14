@@ -3,6 +3,7 @@
 	import favicon from '#lib/assets/favicon.svg';
 	import type { LayoutProps } from './$types';
 	import Header from '#lib/components/Header.svelte';
+	import { page } from '$app/state';
 
 	let { children }: LayoutProps = $props();
 </script>
@@ -12,7 +13,7 @@
 </svelte:head>
 
 <div class="h-screen w-full">
-	<Header />
+	<Header project={page.data.project} />
 	<div class="-mt-18 pt-18 h-full">
 		{@render children()}
 	</div>
