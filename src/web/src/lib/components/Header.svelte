@@ -39,11 +39,11 @@
 	{/if}
 
 	{#if isLoginPage}
-		<h2 class="absolute left-1/2 -translate-x-1/2 text-xl font-semibold">Page de connexion</h2>
+		<h2 class="absolute left-1/2 -translate-x-1/2 text-xl font-semibold">Connexion</h2>
 	{/if}
 
 	{#if isSigninPage}
-		<h2 class="absolute left-1/2 -translate-x-1/2 text-xl font-semibold">Page d'inscription</h2>
+		<h2 class="absolute left-1/2 -translate-x-1/2 text-xl font-semibold">Inscription</h2>
 	{/if}
 
 
