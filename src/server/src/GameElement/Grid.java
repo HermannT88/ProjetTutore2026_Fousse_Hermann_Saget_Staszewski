@@ -61,6 +61,10 @@ public class Grid {
      */
     public static synchronized void init(int height, int width, double cellSize) {
         if (instance == null) {
+            if (height <= 0) height = 1;
+            if (width <= 0) width = 1;
+            if (cellSize <= 0) cellSize = 1;
+
             instance = new Grid(height, width, cellSize);
         }
     }
@@ -120,10 +124,13 @@ public class Grid {
     public ArrayList<Element> getElementsList(int x, int y) {
         checkCoordinates(x, y);
         Coordinate coordinates = new Coordinate(x, y);
-        if (elements.containsKey(coordinates)) {
-            return elements.get(coordinates);
+        ArrayList<Element> listElt = elements.get(coordinates);
+
+        //Si il n'y avait pas d'array list, on renvoi un liste vide
+        if (listElt == null) {
+            return new ArrayList<>();
         }
-        throw new NullPointerException("Aucun élément n'est présent aux coordonnées : " + x + ", " + y);
+        return listElt;
     }
 
     /**
@@ -240,12 +247,27 @@ public class Grid {
         return false;
     }
 
+    /**
+     * Vérifie qu'un élément est présent aux coordonnées indiquées.
+     *
+     * @param x Coordonnée x de la case
+     * @param y Coordonnée y de la case
+     * @param elt Élément dont il faut vérifier la présence
+     * @throws IllegalArgumentException Si l'élément n'est pas présent aux coordonnées indiquées
+     */
     private void checkElementAt(int x, int y, Element elt) {
         if (!isAtCoordinates(x, y, elt)) {
             throw new IllegalArgumentException("L'élément n'est pas présent aux coordonnées : (" + x + ", " + y + ")");
         }
     }
 
+    /**
+     * Vérifie que les coordonnées se situent dans les limites de la grille.
+     *
+     * @param x Coordonnée x à vérifier
+     * @param y Coordonnée y à vérifier
+     * @throws IllegalArgumentException Si les coordonnées sont en dehors de la grille
+     */
     private void checkCoordinates(int x, int y) {
         if (x < 0 || x >= width || y < 0 || y >= height) {
             throw new IllegalArgumentException("Coordonnées en dehors de la grille : (" + x + ", " + y + ")");
