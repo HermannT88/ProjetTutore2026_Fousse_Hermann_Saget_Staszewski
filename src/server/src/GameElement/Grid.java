@@ -17,6 +17,9 @@ public class Grid {
     /** Largeur de la grille. */
     private final int width;
 
+    /** Taille des cellules à l'affichage. */
+    private final double cellSize;
+
     /** Matrice contenant les couleurs de fonds. */
     private Color[][] backgroundColor;
 
@@ -41,9 +44,10 @@ public class Grid {
      * @param height Hauteur de la grille.
      * @param width  Largeur de la grille.
      */
-    private Grid(int height, int width) {
+    private Grid(int height, int width, double cellSize) {
         this.height = height;
         this.width = width;
+        this.cellSize = cellSize;
         this.elements = new HashMap<>();
         this.backgroundColor = new Color[height][width];
         this.backgroundImage = new Image[height][width];
@@ -55,9 +59,9 @@ public class Grid {
      * @param height Hauteur de la grille.
      * @param width  Largeur de la grille.
      */
-    public static synchronized void init(int height, int width) {
+    public static synchronized void init(int height, int width, double cellSize) {
         if (instance == null) {
-            instance = new Grid(height, width);
+            instance = new Grid(height, width, cellSize);
         }
     }
 
