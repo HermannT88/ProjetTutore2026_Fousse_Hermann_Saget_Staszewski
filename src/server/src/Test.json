@@ -1,0 +1,30 @@
+{
+  "Blueprint": {
+    "Noeuds": [
+      {
+        "id": "1",
+        "type": "BOOL",
+        "params": {},
+        "return": {},
+        "Liaison": [
+          { "InputsId": "2" },
+          { "InputsId": "3" }
+        ]
+      },
+      {
+        "id": "2",
+        "type": "INT",
+        "params": {},
+        "return": {},
+        "Liaison": []
+      },
+      {
+        "id": "3",
+        "type": "INT",
+        "params": {},
+        "return": {},
+        "Liaison": []
+      }
+    ]
+  }
+}

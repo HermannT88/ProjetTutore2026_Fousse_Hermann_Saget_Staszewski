@@ -1,0 +1,36 @@
+package Compilation;
+
+import GenerationJava.GenrationStrategy;
+
+import java.util.ArrayList;
+
+public class Node {
+
+    private String id;
+    private GenrationStrategy type;
+    private InputOutput inputs;
+    private InputOutput outputs;
+    private ArrayList<Node> children;
+
+
+
+    public Node(String id, GenrationStrategy type, InputOutput inputs, InputOutput outputs) {
+        this.id = id;
+        this.type = type;
+        this.inputs = inputs;
+        this.outputs = outputs;
+    }
+
+    public String generateJava() {
+
+        StringBuilder code = new StringBuilder();
+        // Générer le Java du nœud courant et ses enfants
+        code.append(this.type.generateJava(this.children));
+        return code.toString();
+    }
+
+    public ArrayList<Node> getEnfants(){
+        return this.children;
+    }
+
+}
