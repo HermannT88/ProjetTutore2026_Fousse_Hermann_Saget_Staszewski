@@ -20,10 +20,10 @@ public class Grid {
     /** Taille des cellules à l'affichage. */
     private final double cellSize;
 
-    /** Matrice contenant les couleurs de fonds. */
+    /** Matrice contenant les couleurs de fond. */
     private Color[][] backgroundColor;
 
-    /** Matrice contenant les images de fonds. */
+    /** Matrice contenant les images de fond. */
     private Image[][] backgroundImage;
 
     /**
@@ -34,7 +34,7 @@ public class Grid {
     // === Patron Singleton ===
 
     /**
-     * Instancie de la grille.
+     * Instance de la grille.
      */
     private static Grid instance;
 
@@ -54,7 +54,7 @@ public class Grid {
     }
 
     /**
-     * Initialise de la grille.
+     * Initialise la grille.
      *
      * @param height Hauteur de la grille.
      * @param width  Largeur de la grille.
@@ -66,9 +66,9 @@ public class Grid {
     }
 
     /**
-     * Récupére une instance si la grille est déjà initialisée.
+     * Récupère une instance si la grille est déjà initialisée.
      *
-     * @return L'instance unique de Grid}.
+     * @return L'instance unique de Grid.
      * @throws IllegalStateException Si la grille n'a pas été initialisée.
      */
     public static synchronized Grid getInstance() {
@@ -78,14 +78,14 @@ public class Grid {
         return instance;
     }
 
-    // === Modification d'élément dans la gille ===
+    // === Modification d'élément dans la grille ===
 
     /**
      * Ajoute un élément à la grille
      *
      * @param x Coordonnée x de l'élément
      * @param y Coordonnée y de l'élément
-     * @param elt Element à ajouter
+     * @param elt Élément à ajouter
      */
     public void addElement(int x, int y, Element elt) {
         Coordinate coordinates = new Coordinate(x, y);
@@ -96,27 +96,27 @@ public class Grid {
     }
 
     /**
-     * Retire un élément à la grille
+     * Retire un élément de la grille
      *
      * @param x Coordonnée x de l'élément
      * @param y Coordonnée y de l'élément
-     * @param elt Element à retirer
+     * @param elt Élément à retirer
      */
     public void removeElement(int x, int y, Element elt) {
         elements.get(new Coordinate(x, y)).remove(elt);
     }
 
     /**
-     * Renvoi la liste des éléments aux coordonnées x y dans la grille
+     * Renvoie la liste des éléments aux coordonnées x y dans la grille
      *
      * @param x Coordonnée x de la liste
      * @param y Coordonnée y de la liste
-     * @return Liste des éléments au coordonnées x y
+     * @return Liste des éléments aux coordonnées x y
      */
     public ArrayList<Element> getElementsList(int x, int y) {
         Coordinate coordinates = new Coordinate(x, y);
         if(elements.containsKey(coordinates)){
-        return elements.get(coordinates);
+            return elements.get(coordinates);
         }
         throw new NullPointerException("Aucun élément n'est présent aux coordonnées : "+ x +", " + y);
     }
@@ -128,7 +128,7 @@ public class Grid {
      * @param fromY Coordonnée y de départ
      * @param toX Coordonnée x d'arrivée
      * @param toY Coordonnée y d'arrivée
-     * @param elt Element à bouger
+     * @param elt Élément à bouger
      */
     public void moveElement (int fromX, int fromY, int toX, int toY, Element elt ) {
         if (isAtCoordinates(fromX, fromY, elt)) {
@@ -140,11 +140,11 @@ public class Grid {
     }
 
     /**
-     * Vérifie si une élement est bien présent aux coordonnées x y
+     * Vérifie si un élément est bien présent aux coordonnées x y
      *
      * @param x Coordonnée x de l'élément
      * @param y Coordonnée y de l'élément
-     * @param elt Element dont il faut verifier l'existance
+     * @param elt Élément dont il faut vérifier l'existence
      * @return si l'élément est présent aux coordonnées
      */
     private boolean isAtCoordinates (int x, int y,  Element elt) {
