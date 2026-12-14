@@ -1,4 +1,4 @@
-package GenerationJava;
+package GenerationJava.Enum;
 
 public enum BlocType {
     IF,

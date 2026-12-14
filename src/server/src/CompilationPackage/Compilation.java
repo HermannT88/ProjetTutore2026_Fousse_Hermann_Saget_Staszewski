@@ -51,12 +51,28 @@ public class Compilation {
             // Création de la stratégie
             GenrationStrategy strategy = GenerationStrategyFactory.create(typeName);
 
-            // Récupération des paramètres et retours
-            InputOutput params = new Gson().fromJson(objet.get("params"),InputOutput.class);
-            InputOutput outputs = new Gson().fromJson(objet.get("return"),InputOutput.class);
+            // Récupération des paramètres et retours différents car c'est eux mêmes des types
+
+            // Liste brute
+            ArrayList InputList = new Gson().fromJson(objet.get("params"), ArrayList.class);
+            ArrayList<InputOutput> inputs = new ArrayList<>();
+
+            // Liste formatée avec des params
+            InputList.stream().map(p -> new Gson().fromJson(new Gson().toJson(p), InputOutput.class))
+                    .forEach(inputs::add);
+
+            // Retours
+
+            // Liste brute
+            ArrayList OutputList = new Gson().fromJson(objet.get("params"), ArrayList.class);
+            ArrayList<InputOutput> outputs = new ArrayList<>();
+
+            // Liste formatée avec des retours
+            OutputList.stream().map(p -> new Gson().fromJson(new Gson().toJson(p), InputOutput.class))
+                    .forEach(outputs::add);
 
             // Création du Node
-            Node node = new Node(id, strategy, params, outputs);
+            Node node = new Node(id, strategy, inputs, outputs);
 
             nodes.add(node);
         }

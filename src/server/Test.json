@@ -5,8 +5,17 @@
         "first" : true,
         "id": "1",
         "type": "IF",
-        "params": {},
-        "return": {},
+        "params": [ {
+          "name": "condition",
+          "type": "BOOL",
+          "value": "true"
+        },
+          {
+            "name": "nom",
+            "type": "STRING",
+            "value": "test"
+          }],
+        "return": [],
         "children": [
           { "InputsId": "2" },
           { "InputsId": "3" }
@@ -16,16 +25,16 @@
         "first" : false,
         "id": "2",
           "type": "BLOC",
-        "params": {},
-        "return": {},
+        "params": [],
+        "return": [],
         "children": []
       },
       {
         "first" : false,
         "id": "3",
         "type": "CLASS",
-        "params": {},
-        "return": {},
+        "params": [],
+        "return": [],
         "children": []
       }
     ]
