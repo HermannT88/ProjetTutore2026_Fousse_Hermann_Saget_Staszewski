@@ -39,8 +39,8 @@
 		<Divider />
 		<Item onclick={() => onLogout?.()}>Déconnexion</Item>
 	{:else}
-		<Item onclick={() => goto('/logIn')}>Se connecter</Item>
+		<Item onclick={() => goto('/login')}>Se connecter</Item>
 		<Divider />
-		<Item onclick={() => goto('/signIn')}>S'inscrire</Item>
+		<Item onclick={() => goto('/signin')}>S'inscrire</Item>
 	{/if}
 </ContextMenu>
