@@ -2,11 +2,19 @@ package GameElement;
 
 import java.awt.*;
 
+/**
+ * Class abstraite qui serviera de class mère aux objets créé par l'utilisateur
+ */
 public abstract class Element {
 
-    private Image image;
+    /** Hauteur sur la grille */
+    private int gridHeight; // Indice plus haut = Objet afficher au-dessus des autres
+    /** Couleur de fond de l'élément */
     private Color color;
-    private int gridHeight;
+    /** Image de texture de l'élément (s'affiche par dessus la couleur de fond) */
+    private Image image;
+
+
 
     public Image getImage() {
         return image;
