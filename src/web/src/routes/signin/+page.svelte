@@ -21,19 +21,6 @@
 			/>
 		</div>
 
-		<div class="mb-4">
-			<label for="email" class="mb-2 block text-sm font-medium text-violet-900">
-				Email
-			</label>
-			<input
-				type="email"
-				id="email"
-				name="email"
-				required
-				class="w-full rounded-lg border border-violet-200 px-3 py-2 focus:border-violet-500 focus:outline-none"
-			/>
-		</div>
-
 		<div class="mb-6">
 			<label for="password" class="mb-2 block text-sm font-medium text-violet-900">
 				Mot de passe
