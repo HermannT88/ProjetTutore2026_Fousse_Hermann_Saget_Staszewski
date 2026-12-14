@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Project } from '#lib/types/Project.ts';
+	import type { Project } from '#lib/types/Project.svelte.ts';
 	import { goto } from '$app/navigation';
 
 	let { project }: { project: Project } = $props();

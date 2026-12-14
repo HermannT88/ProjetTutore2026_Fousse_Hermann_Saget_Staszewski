@@ -1,4 +1,4 @@
-import type { Project } from '#lib/types/Project.ts';
+import type { ProjectData } from '#lib/types/Project.svelte.ts';
 
 // See https://svelte.dev/docs/kit/types#app.d.ts
 // for information about these interfaces
@@ -7,7 +7,7 @@ declare global {
 		// interface Error {}
 		// interface Locals {}
 		interface PageData {
-			project?: Project;
+			project?: ProjectData;
 		}
 		// interface PageState {}
 		// interface Platform {}

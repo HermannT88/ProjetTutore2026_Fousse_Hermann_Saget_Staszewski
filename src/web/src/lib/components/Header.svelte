@@ -1,12 +1,12 @@
 <script lang="ts">
-	import type { Project } from '#lib/types/Project.ts';
+	import type { ProjectData } from '#lib/types/Project.svelte.ts';
 	import { Icon, Play, UserCircle, UserPlus, XMark } from 'svelte-hero-icons';
 	import ContextMenu, { Item, Divider } from 'svelte-contextmenu';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 
 	interface Props {
-		project: Project | undefined;
+		project: ProjectData | undefined;
 		isConnected?: boolean;
 		onLogout?: () => void;
 	}

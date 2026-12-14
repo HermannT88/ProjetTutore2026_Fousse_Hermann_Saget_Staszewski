@@ -1,7 +1,7 @@
 <script lang="ts">
 	import ProjectCard from '#lib/components/home/ProjectCard.svelte';
 	import ModalManager from '#lib/components/ModalManager.ts';
-	import { Project } from '#lib/types/Project.ts';
+	import { Project } from '#lib/types/Project.svelte.ts';
 
 	let projects = $state<Project[]>([new Project('Projet 1', new Date(), 0)]);
 

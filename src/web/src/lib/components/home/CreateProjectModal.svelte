@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Project } from '#lib/types/Project.ts';
+	import { Project } from '#lib/types/Project.svelte.ts';
 
 	let {
 		resolve
