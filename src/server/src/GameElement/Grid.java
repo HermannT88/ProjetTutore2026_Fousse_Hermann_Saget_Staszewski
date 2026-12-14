@@ -15,7 +15,7 @@ public class Grid {
     private final int width;
 
     /**
-     * Instance de la grille (patron Singleton).
+     * Instancie de la grille (patron Singleton).
      */
     private static Grid instance;
 
@@ -38,7 +38,7 @@ public class Grid {
     }
 
     /**
-     * Initialisation de la grille (patron Singleton).
+     * Initialise de la grille (patron Singleton).
      *
      * @param height Hauteur de la grille.
      * @param width  Largeur de la grille.
@@ -50,7 +50,7 @@ public class Grid {
     }
 
     /**
-     * Récupérer une instance si la grille est déjà initialisée (patron Singleton).
+     * Récupére une instance si la grille est déjà initialisée (patron Singleton).
      *
      * @return L'instance unique de Grid}.
      * @throws IllegalStateException Si la grille n'a pas été initialisée.
@@ -63,18 +63,55 @@ public class Grid {
     }
 
     /**
-     * Ajoute un élément à {@code elements} aux coordonnées x y
+     * Ajoute un élément à la grille
      *
      * @param x Coordonnée x de l'élément
      * @param y Coordonnée y de l'élément
      * @param elt Element à ajouter
      */
     public void addElement(int x, int y, Element elt) {
-        Coordinate coordinate = new Coordinate(x, y);
-        if (!elements.containsKey(coordinate)) {
-            elements.put(coordinate, new ArrayList<>());
+        Coordinate coordinates = new Coordinate(x, y);
+        if (!elements.containsKey(coordinates)) {
+            elements.put(coordinates, new ArrayList<>());
         }
-        elements.get(coordinate).add(elt);
+        elements.get(coordinates).add(elt);
     }
+
+    /**
+     * Retire un élément à la grille
+     *
+     * @param x Coordonnée x de l'élément
+     * @param y Coordonnée y de l'élément
+     * @param elt Element à retirer
+     */
+    public void removeElement(int x, int y, Element elt) {
+        elements.get(new Coordinate(x, y)).remove(elt);
+    }
+
+    /**
+     * Renvoi la liste des éléments aux coordonnées x y dans la grille
+     *
+     * @param x Coordonnée x de la liste
+     * @param y Coordonnée y de la liste
+     * @return Liste des éléments au coordonnées x y
+     */
+    public ArrayList<Element> getElementsList(int x, int y) {
+        return  elements.get(new Coordinate(x, y));
+    }
+
+    /**
+     * Bouge un élément d'un endroit à un autre de la grille
+     *
+     * @param fromX Coordonnée x de départ
+     * @param fromY Coordonnée y de départ
+     * @param toX Coordonnée x d'arrivée
+     * @param toY Coordonnée y d'arrivée
+     * @param elt Element à bouger
+     */
+    public void moveElement (int fromX, int fromY, int toX, int toY, Element elt ) {
+        addElement(toX, toY, elt);
+        removeElement(fromX, fromY, elt);
+    }
+
 
 }
