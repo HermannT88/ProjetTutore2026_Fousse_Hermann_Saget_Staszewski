@@ -5,16 +5,16 @@ package GameElement;
  */
 public class Coordinate {
 
-    /** Coordonnées x */
+    /** Coordonnée x */
     private int x;
-    /** Coordonnées y */
+    /** Coordonnée y */
     private int y;
 
     /**
-     * Constructeur, créé des coordonnées x y
-     * 
-     * @param x coordonnées x
-     * @param y coordonnées y
+     * Constructeur, crée des coordonnées x y
+     *
+     * @param x coordonnée x
+     * @param y coordonnée y
      */
     public Coordinate(int x, int y) {
         this.x = x;
