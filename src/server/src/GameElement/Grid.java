@@ -1,6 +1,7 @@
 package GameElement;
 
-import java.awt.*;
+import javafx.scene.paint.Color;
+import javafx.scene.image.Image;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -219,8 +220,8 @@ public class Grid {
             throw new IllegalArgumentException("x1 et y1 ne peuvent pas être plus grand que x2 et y2");
         }
 
-        for (int i = x1; i < x2; i++) {
-            for (int j = y1; j < y2; j++) {
+        for (int i = x1; i <= x2; i++) {
+            for (int j = y1; j <= y2; j++) {
                 this.backgroundImage[i][j] = image;
             }
         }
