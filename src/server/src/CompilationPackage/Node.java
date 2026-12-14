@@ -45,16 +45,4 @@ public class Node {
     public GenrationStrategy getType() {
         return type;
     }
-
-    @Override
-    public String toString() {
-        return "Node{" +
-                "id='" + id + '\'' +
-                ", type=" + type +
-                ", inputs=" + inputs +
-                ", outputs=" + outputs +
-                ", children=" + children +
-                '}';
-    }
-
 }

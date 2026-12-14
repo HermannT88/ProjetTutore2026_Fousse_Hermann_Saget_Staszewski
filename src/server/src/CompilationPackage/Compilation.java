@@ -57,11 +57,21 @@ public class Compilation {
             ArrayList<InputOutput> inputs = new ArrayList<>();
             ArrayList<InputOutput> outputs = new ArrayList<>();
             JsonArray params = objet.getAsJsonArray("params");
+            Gson gson = new Gson();
+
+            // Récupération des entrées
             if (params != null) {
-                Gson gson = new Gson();
                 for (JsonElement param : params) {
                     inputs.add(gson.fromJson(param, InputOutput.class));
-                    outputs.add(gson.fromJson(param, InputOutput.class));
+                }
+            }
+
+            // Récupération des sorties
+            JsonArray returns = objet.getAsJsonArray("return");
+
+            if (returns != null) {
+                for (JsonElement retour : returns) {
+                    outputs.add(gson.fromJson(retour, InputOutput.class));
                 }
             }
 
