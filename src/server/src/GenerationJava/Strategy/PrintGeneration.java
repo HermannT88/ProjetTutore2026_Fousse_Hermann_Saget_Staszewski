@@ -11,13 +11,21 @@ public class PrintGeneration implements GenrationStrategy {
     public String generateJava(ArrayList<Node> children,ArrayList<InputOutput> param) {
             if(param.size()==1){
                 StringBuilder code = new StringBuilder();
-                code.append("System.out.println(" + param.get(0).getValue() +");");
+                // Je récupère le param à print
+                String value = param.get(0).getValue();
+                // Si c'est un string, je fais attention aux guillemets et saut de ligne
+                if (param.get(0).getType().equals("STRING")) {
+                    value = "\"" + value.replace("\n", "\\n") + "\"";
+                }
+
+                code.append("System.out.println(" + value  +");");
+                // Parcours des enfants potentiels
                 for(Node node : children){
                     code.append(node.generateJava());
                 }
                 return code.toString();
             }else{
-                throw new NodeBuildError("Mauvaise construction du bloc Print");
+                throw new NodeBuildError("Mauvaise construction du bloc print");
             }
 
     }
