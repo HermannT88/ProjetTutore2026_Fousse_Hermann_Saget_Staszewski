@@ -11,32 +11,32 @@ import com.google.gson.*;
 public class Compilation {
 
     String filePath;
-    ArrayList<Node> trees;
+    ArrayList<Node> trees; // Noeuds à la racine du blueprint
 
+    /**
+     * Constructeur de la classe compilation
+     * @param filePath le chemin du fichier
+     */
     public Compilation(String filePath) {
         this.filePath = filePath;
         trees = new ArrayList<>();
     }
 
+    /**
+     * Méthode pour charger un projet
+     * @param filePath chemin du nouveau projet
+     */
     public void chargerProjet(String filePath) {
         this.filePath = filePath;
     }
 
+    /**
+     * Méthdoe pour construire l'arbre de noeuds à partir du JSON
+     */
     public void construireArbre() {
 
-        // Lire le fichier JSON
-        JsonObject json;
-        try (FileReader reader = new FileReader(this.filePath)) {
-            json = JsonParser.parseReader(reader).getAsJsonObject();
-        } catch (IOException e) {
-            System.out.println(e.getMessage());
-            return;
-        }
-
-        // Récupérer le tableau des noeuds
-        JsonArray JsonNodes = json
-                .getAsJsonObject("blueprint")
-                .getAsJsonArray("noeuds");
+        JsonArray JsonNodes = getJsonElements();
+        if (JsonNodes == null) return;
 
         ArrayList<Node> nodes = new ArrayList<>();
 
@@ -46,14 +46,14 @@ public class Compilation {
             // Pour acceder aux éléments du json
             JsonObject objet = element.getAsJsonObject();
 
+            // Récupération des éléments simples
             String id = objet.get("id").getAsString();
             String typeName = objet.get("type").getAsString();
-
-
 
             // Création de la stratégie
             GenrationStrategy strategy = GenerationStrategyFactory.create(typeName);
 
+            // Récupération des éléments complexes
             ArrayList<InputOutput> inputs = new ArrayList<>();
             ArrayList<InputOutput> outputs = new ArrayList<>();
             JsonArray params = objet.getAsJsonArray("params");
@@ -80,10 +80,20 @@ public class Compilation {
 
             nodes.add(node);
 
+            // Liste des noeuds racines
             if(typeName.equals("ON_START")){
                 trees.add(node);
             }
         }
+        trouverEnfants(JsonNodes, nodes);
+    }
+
+    /**
+     * Méthode qui va trouver les enfants des noeuds et modifieur leur liste d'enfant
+     * @param JsonNodes les noeuds sous formes de JSON
+     * @param nodes Liste des noeuds concrets
+     */
+    private static void trouverEnfants(JsonArray JsonNodes, ArrayList<Node> nodes) {
 
         int countElt = 0;
 
@@ -110,11 +120,32 @@ public class Compilation {
             }
             countElt++;
         }
-        nodes.stream().forEach(node -> {
-            System.out.println(node.toString());
-        });
     }
 
+    /**
+     * Méthode pour récuperer les éléments sous la forme d'un jsonObject et les stockées dans une liste
+     * @return
+     */
+    private JsonArray getJsonElements() {
+        // Lire le fichier JSON
+        JsonObject json;
+        try (FileReader reader = new FileReader(this.filePath)) {
+            json = JsonParser.parseReader(reader).getAsJsonObject();
+        } catch (IOException e) {
+            System.out.println(e.getMessage());
+            return null;
+        }
+
+        // Récupérer le tableau des noeuds
+        JsonArray JsonNodes = json
+                .getAsJsonObject("blueprint")
+                .getAsJsonArray("noeuds");
+        return JsonNodes;
+    }
+
+    /**
+     * Méthode pour écrire le code d'un blueprint depuis le fichier JSON
+     */
     public void ecrireCode(){
         this.construireArbre();
         for(Node node : trees){
