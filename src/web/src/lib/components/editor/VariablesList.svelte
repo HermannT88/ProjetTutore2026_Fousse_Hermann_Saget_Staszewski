@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Icon, Plus } from 'svelte-hero-icons';
+	import { Icon, PencilSquare, Plus, Trash } from 'svelte-hero-icons';
 	import ModalManager from '#lib/components/ModalManager.ts';
 	import type { VariableType } from '#lib/types/VariableType.ts';
 
@@ -13,15 +13,72 @@
 		ModalManager.createVariableModal().then((variable) => {
 			if (variable) {
 				variables = { ...variables, [variable.name]: variable.type };
+				// TODO : envoyer la création de la variable au serveur
 			}
 		});
 	}
+
+	/**
+	 * Renomme la variable
+	 * @param {string} name Nom actuel de la variable.
+	 * @returns {Promise<void>}
+	 */
+	async function renommerVariable(name: string) {
+		const newName = await ModalManager.inputModal('Nouveau nom de la variable', name, (value) =>
+			// check si le nom est déjà utilisé
+			value !== name && Object.hasOwn(variables, value) ? 'Ce nom est déjà utilisé.' : undefined
+		);
+		if (newName === null || newName === name) return;
+
+		// supp l'ancien nom et ajoute le nouveau nom avec le même type
+		// je la convertis en array puis en hashmap pr garder le meme ordre
+		variables = Object.fromEntries(
+			Object.entries(variables).map(([key, type]) => [key === name ? newName : key, type])
+		);
+
+		// TODO : envoyer l'ancien et le nouveau nom au serveur local
+	}
+
+	/**
+	 * Retire une variable de la liste après confirmation.
+	 * @param {string} name Nom de la variable à supprimer.
+	 * @returns {Promise<void>}
+	 */
+	async function supprimerVariable(name: string) {
+		const confirmed = await ModalManager.confirmModal(
+			`Supprimer la variable « ${name} » ?`,
+			'Supprimer'
+		);
+		if (!confirmed) return;
+		const remainingVariables = { ...variables };
+		delete remainingVariables[name];
+		variables = remainingVariables;
+		// TODO : envoyer la suppression de la variable au serveur local.
+	}
 </script>
 
-{#each Object.entries(variables) as [variableName, variableType]}
-	<div class="flex flex-row gap-2 border-violet-200">
-		<p class="text-sm text-violet-900">{variableName}</p>
-		<p class="text-sm text-violet-700 ml-auto">{variableType}</p>
+{#each Object.entries(variables) as [variableName, variableType] (variableName)}
+	<div class="group flex items-center gap-2 border-violet-200">
+		<p class="min-w-0 truncate text-sm text-violet-900" title={variableName}>{variableName}</p>
+		<p class="ml-auto text-sm text-violet-700">{variableType}</p>
+		<div
+			class="flex gap-1 [@media(hover:hover)]:opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"
+		>
+			<button
+				type="button"
+				class="bg-transparent p-1 text-violet-900 hover:bg-violet-200"
+				onclick={() => renommerVariable(variableName)}
+			>
+				<Icon src={PencilSquare} class="size-4" aria-hidden="true" />
+			</button>
+			<button
+				type="button"
+				class="bg-transparent p-1 text-violet-900 hover:bg-violet-200"
+				onclick={() => supprimerVariable(variableName)}
+			>
+				<Icon src={Trash} class="size-4" aria-hidden="true" />
+			</button>
+		</div>
 	</div>
 {/each}
 
