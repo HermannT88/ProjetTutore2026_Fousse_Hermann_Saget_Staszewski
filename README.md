@@ -14,13 +14,13 @@ Notre projet a pour objectif de permettre aux novices de l'informatique de pouvo
 
 Le logiciel est construit en deux parties, l'interface web et le serveur Java :
 
-1. *Interface Web* :
+**Interface Web :**
 
 **HTML, Tailwind CSS, TypeScript, Svelte**
 
 L'interface web est le logiciel avec lequel l'utilisateur interagit. C'est depuis cette interface que les projets sont répertoriés et les Blueprints sont assemblés pour créer les jeux. C'est également dans cette partie que le workshop est implémenté.
 
-2. *Serveur Java* :
+**Serveur Java :**
 
 **Java, JavaFX**
 
