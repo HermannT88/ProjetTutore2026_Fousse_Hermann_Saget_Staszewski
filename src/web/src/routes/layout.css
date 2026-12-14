@@ -1,20 +1,26 @@
 @import 'tailwindcss';
 
-body {
-    background-color: var(--fond-primaire);
-    color: var(--text-primaire);
-}
+@layer base {
+    body {
+        @apply bg-violet-50 text-mauve-950;
+    }
 
-button {
-    @apply bg-mauve-500 transition text-white font-bold py-2 px-4 rounded cursor-pointer;
+    button {
+        @apply bg-violet-700 transition text-white font-bold py-2 px-4 rounded cursor-pointer;
 
-    &:hover {
-        @apply bg-mauve-700;
+        &:hover {
+            @apply bg-violet-800;
+        }
+
+        &:focus-visible {
+            @apply outline-2 outline-offset-2 outline-violet-700;
+        }
     }
 }
 
 /* Classe CSS utilisé par le ModalManager pour afficher les modales (c'est le fond flou qui couvre tout l'ecran) */
 .modal-wrapper {
+	@apply bg-violet-950/15;
 	position: fixed;
 	top: 72px;
 	padding-bottom: 72px;

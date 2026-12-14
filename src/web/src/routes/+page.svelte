@@ -14,9 +14,9 @@
 	}
 </script>
 
-<div class="h-full w-full bg-mauve-200 pt-4 px-4">
+<div class="h-full w-full bg-violet-50 pt-4 px-4">
 	<div class="flex flex-row items-center justify-between">
-		<h1 class="text-3xl">Mes projets</h1>
+		<h1 class="text-3xl text-violet-950">Mes projets</h1>
 		<button onclick={openCreateProjectModal}> Créer un projet </button>
 	</div>
 	<br />

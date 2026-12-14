@@ -5,11 +5,11 @@
 </script>
 
 <div
-	class="flex flex-col items-start justify-between rounded-lg border-2 border-mauve-500 bg-mauve-400 p-4 shadow-md transition hover:shadow-lg"
+	class="flex flex-col items-start justify-between rounded-lg border-2 border-violet-200 bg-white p-4 shadow-md shadow-violet-950/5 transition hover:shadow-lg"
 >
 	<div class="mb-4 flex w-full flex-row">
-		<h2 class="text-xl">{project.nom}</h2>
-		<p class="ml-auto text-lg">{project.date.toLocaleDateString()}</p>
+		<h2 class="text-xl text-violet-950">{project.nom}</h2>
+		<p class="ml-auto text-lg text-mauve-600">{project.date.toLocaleDateString()}</p>
 	</div>
 	<button> Ouvrir le projet </button>
 </div>
