@@ -1,8 +1,22 @@
 <script lang="ts">
 	import type { Project } from '#lib/types/Project.ts';
-	import { Icon, Play } from 'svelte-hero-icons';
+	import { Icon, Play, UserCircle, UserPlus, XMark } from 'svelte-hero-icons';
+	import ContextMenu, { Item, Divider } from 'svelte-contextmenu';
+	import { goto } from '$app/navigation';
 
-	let { project }: { project: Project | undefined } = $props();
+	interface Props {
+		project: Project | undefined;
+		isConnected?: boolean;
+		onLogout?: () => void;
+	}
+
+	let { project, isConnected = false, onLogout }: Props = $props();
+
+	let myMenu: { createHandler: () => (e: MouseEvent) => void } | undefined;
+
+	function handleOpenMenu(e: MouseEvent) {
+		myMenu?.createHandler()(e);
+	}
 
 	function compileProject() {
 		if (!project) return;
@@ -11,22 +25,47 @@
 	}
 </script>
 
-<div
-	class="justify-left flex h-18 w-full items-center border-b-4 border-b-violet-200 bg-violet-100 px-6 text-violet-950 relative"
+<header
+	class="relative flex h-18 w-full items-center justify-between border-b-4 border-b-violet-200 bg-violet-100 px-6 text-violet-950"
 >
 	<h1 class="text-2xl font-bold"><a href="/">No-Code 2D</a></h1>
 
-	<!-- Si il y a un projet actuellement ouvert (project !== undefined) alors on l'affiche dans le header -->
 	{#if project}
 		<h2 class="absolute left-1/2 -translate-x-1/2 text-xl font-semibold">{project.name}</h2>
-
-		<!-- Affiche le bouton de compilation -->
-		<button
-			class="absolute right-4 inline-flex items-center gap-2 bg-green-200 border-2 border-green-100 text-violet-900 hover:bg-green-300"
-			onclick={compileProject}
-		>
-			<Icon src={Play} solid class="size-4" aria-hidden="true" />
-			Compiler
-		</button>
 	{/if}
-</div>
+
+	<div class="flex items-center gap-2">
+		{#if project}
+			<button
+				type="button"
+				class="inline-flex items-center gap-2 bg-green-200 border-2 border-green-100 text-violet-900 hover:bg-green-300"
+				onclick={compileProject}
+			>
+				<Icon src={Play} solid class="size-4" aria-hidden="true" />
+				Compiler
+			</button>
+		{/if}
+
+		<button
+			type="button"
+			onclick={handleOpenMenu}
+			aria-label={isConnected ? 'Menu du compte' : 'Connexion ou inscription'}
+			class="cursor-pointer rounded-full p-2 transition hover:bg-violet-800"
+		>
+			<Icon src={isConnected ? UserCircle : UserPlus} class="h-8 w-8" />
+		</button>
+	</div>
+</header>
+
+<ContextMenu bind:this={myMenu}>
+	{#if isConnected}
+		<Item>Nom</Item>
+		<Item>Email</Item>
+		<Divider />
+		<Item onclick={() => onLogout?.()}>Déconnexion</Item>
+	{:else}
+		<Item onclick={() => goto('/login')}>Se connecter</Item>
+		<Divider />
+		<Item onclick={() => goto('/signin')}>S'inscrire</Item>
+	{/if}
+</ContextMenu>

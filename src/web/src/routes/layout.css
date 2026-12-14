@@ -38,3 +38,21 @@
 	justify-content: center;
 	align-items: center;
 }
+
+.context-menu {
+	@apply min-w-48 rounded-xl border-2 border-violet-200 bg-violet-50 p-2 shadow-lg;
+}
+
+.context-menu button,
+.context-menu a {
+	@apply w-full rounded-lg px-3 py-2 text-left text-violet-950 transition-colors;
+}
+
+.context-menu button:hover,
+.context-menu a:hover {
+	@apply bg-violet-200;
+}
+
+.context-menu hr {
+	@apply my-1 border-violet-200;
+}
