@@ -11,6 +11,9 @@
 		onLogout?: () => void;
 	}
 
+	// TODO VERIFIER LA CONNEXION DE USER
+	// TODO DECONNEXION
+	// TODO RECUPERER DONNEES USER POUR MENU CONTEXTUEL
 	let { project, isConnected = false, onLogout }: Props = $props();
 
 	let myMenu: { createHandler: () => (e: MouseEvent) => void } | undefined;
