@@ -3,6 +3,7 @@
 	import { Icon, Play, UserCircle, UserPlus, XMark } from 'svelte-hero-icons';
 	import ContextMenu, { Item, Divider } from 'svelte-contextmenu';
 	import { goto } from '$app/navigation';
+	import { page } from '$app/state';
 
 	interface Props {
 		project: Project | undefined;
@@ -13,6 +14,9 @@
 	let { project, isConnected = false, onLogout }: Props = $props();
 
 	let myMenu: { createHandler: () => (e: MouseEvent) => void } | undefined;
+
+	const isLoginPage = $derived(page.url.pathname === '/login');
+	const isSigninPage = $derived(page.url.pathname === '/signin');	
 
 	function handleOpenMenu(e: MouseEvent) {
 		myMenu?.createHandler()(e);
@@ -34,6 +38,15 @@
 		<h2 class="absolute left-1/2 -translate-x-1/2 text-xl font-semibold">{project.name}</h2>
 	{/if}
 
+	{#if isLoginPage}
+		<h2 class="absolute left-1/2 -translate-x-1/2 text-xl font-semibold">Page de connexion</h2>
+	{/if}
+
+	{#if isSigninPage}
+		<h2 class="absolute left-1/2 -translate-x-1/2 text-xl font-semibold">Page d'inscription</h2>
+	{/if}
+
+
 	<div class="flex items-center gap-2">
 		{#if project}
 			<button
@@ -46,6 +59,7 @@
 			</button>
 		{/if}
 
+		{#if !isLoginPage && !isSigninPage}
 		<button
 			type="button"
 			onclick={handleOpenMenu}
@@ -54,6 +68,7 @@
 		>
 			<Icon src={isConnected ? UserCircle : UserPlus} class="h-8 w-8" />
 		</button>
+		{/if}
 	</div>
 </header>
 
