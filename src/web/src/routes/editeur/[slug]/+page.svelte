@@ -1,21 +1,12 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import { Icon, Plus } from 'svelte-hero-icons';
 	import type { PageProps } from './$types';
-	import ModalManager from '#lib/components/ModalManager.ts';
+	import VariablesList from '#lib/components/editor/VariablesList.svelte';
 
 	// le projet est chargé depuis le serveur via le load function dans +page.server.ts
 	// data ici est le projet
 	let { data }: PageProps = $props();
 	let variables = $derived(data.project.variables);
-
-	function ajouterVariable() {
-		ModalManager.createVariableModal().then((variable) => {
-			if (variable) {
-				variables = { ...variables, [variable.name]: variable.type };
-			}
-		});
-	}
 </script>
 
 <div class="w-full h-full grid-cols-2 grid" id="editor">
@@ -38,20 +29,7 @@
 		</div>
 		<!-- La deuxième section contient les variables du blueprint -->
 		<div class="flex flex-col gap-2 border-t-4 border-t-violet-200 pt-2">
-			{#each Object.entries(variables) as [variableName, variableType]}
-				<div class="flex flex-row gap-2 border-violet-200">
-					<p class="text-sm text-violet-900">{variableName}</p>
-					<p class="text-sm text-violet-700 ml-auto">{variableType}</p>
-				</div>
-			{/each}
-
-			<button
-				class="inline-flex items-center gap-1 px-2 bg-violet-100 text-violet-900 hover:bg-violet-200 border-2 border-violet-200"
-				onclick={ajouterVariable}
-			>
-				<Icon src={Plus} class="size-4" aria-hidden="true" />
-				Ajouter une variable
-			</button>
+			<VariablesList bind:variables />
 		</div>
 	</section>
 
