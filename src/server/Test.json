@@ -4,29 +4,49 @@
       {
         "id": "0",
         "type": "ON_START",
-        "children": [{ "nodeid": "1" }]
+        "children": [
+          { "nodeid": "1" }
+        ]
       },
       {
         "id": "1",
         "type": "IF",
         "params": [
-          { "name": "condition", "type": "BOOL", "value": "true" },
-          { "name": "nom", "type": "STRING", "value": "test" }
+          {
+            "name": "condition",
+            "type": "BOOL",
+            "value": "true"
+          }
         ],
         "return": [],
-        "children": [{ "nodeid": "2" }, { "nodeid": "3" }]
+        "children": [
+          { "nodeid": "2" },
+          { "nodeid": "3" }
+        ]
       },
       {
         "id": "2",
-        "type": "BLOC",
-        "params": [],
+        "type": "PRINT",
+        "params": [
+          {
+            "name": "message",
+            "type": "STRING",
+            "value": "La condition est vraie"
+          }
+        ],
         "return": [],
         "children": []
       },
       {
         "id": "3",
-        "type": "CLASS",
-        "params": [],
+        "type": "PRINT",
+        "params": [
+          {
+            "name": "message",
+            "type": "STRING",
+            "value": "La condition est fausse"
+          }
+        ],
         "return": [],
         "children": []
       }

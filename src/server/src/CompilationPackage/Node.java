@@ -1,6 +1,6 @@
 package CompilationPackage;
 
-import GenerationJava.GenrationStrategy;
+import GenerationJava.Strategy.GenrationStrategy;
 
 import java.util.ArrayList;
 
@@ -40,6 +40,10 @@ public class Node {
 
     public String getId() {
         return id;
+    }
+
+    public GenrationStrategy getType() {
+        return type;
     }
 
     @Override

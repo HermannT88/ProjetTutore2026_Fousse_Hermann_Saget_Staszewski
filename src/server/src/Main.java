@@ -5,6 +5,6 @@ import CompilationPackage.Compilation;
 public class Main {
     public static void main(String[] args) {
         Compilation c = new Compilation("Test.json");
-        c.construireArbre();
+        c.ecrireCode();
     }
 }

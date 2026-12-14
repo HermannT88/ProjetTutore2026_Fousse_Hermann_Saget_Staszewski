@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 import GenerationJava.*;
+import GenerationJava.Strategy.GenrationStrategy;
 import com.google.gson.*;
 
 public class Compilation {
@@ -14,19 +15,20 @@ public class Compilation {
 
     public Compilation(String filePath) {
         this.filePath = filePath;
+        trees = new ArrayList<>();
     }
 
     public void chargerProjet(String filePath) {
         this.filePath = filePath;
     }
 
-    public void construireArbre(){
+    public void construireArbre() {
 
         // Lire le fichier JSON
         JsonObject json;
         try (FileReader reader = new FileReader(this.filePath)) {
             json = JsonParser.parseReader(reader).getAsJsonObject();
-        }catch(IOException e){
+        } catch (IOException e) {
             System.out.println(e.getMessage());
             return;
         }
@@ -47,6 +49,8 @@ public class Compilation {
             String id = objet.get("id").getAsString();
             String typeName = objet.get("type").getAsString();
 
+
+
             // Création de la stratégie
             GenrationStrategy strategy = GenerationStrategyFactory.create(typeName);
 
@@ -65,14 +69,18 @@ public class Compilation {
             Node node = new Node(id, strategy, inputs, outputs);
 
             nodes.add(node);
+
+            if(typeName.equals("ON_START")){
+                trees.add(node);
+            }
         }
 
         int countElt = 0;
 
-        for(JsonElement element : JsonNodes) {
+        for (JsonElement element : JsonNodes) {
 
             // Je récupère les id des enfants
-            ArrayList childrenIds = new Gson().fromJson(element.getAsJsonObject().get("children"),ArrayList.class);
+            ArrayList childrenIds = new Gson().fromJson(element.getAsJsonObject().get("children"), ArrayList.class);
             ArrayList<Node> childrenNodes = new ArrayList<>();
             System.out.println("ID du noeud : " + nodes.get(countElt).getId());
             System.out.println("IDs des enfants : " + childrenIds);
@@ -87,7 +95,7 @@ public class Compilation {
                             .ifPresent(childrenNodes::add);
                 });
                 nodes.get(countElt).setChildren(childrenNodes);
-            }else{
+            } else {
                 nodes.get(countElt).setChildren(new ArrayList<>());
             }
             countElt++;
@@ -96,4 +104,16 @@ public class Compilation {
             System.out.println(node.toString());
         });
     }
+
+    public void ecrireCode(){
+        this.construireArbre();
+        for(Node node : trees){
+            String fileName = node.getType().getFileName();
+            try {
+                JavaFileWriter.ecrire(fileName,node.generateJava());
+            }catch (IOException e){
+                System.out.println("Fichier introuvable : " + fileName);
+            }
+        }
     }
+}
