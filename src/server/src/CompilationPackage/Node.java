@@ -1,4 +1,4 @@
-package Compilation;
+package CompilationPackage;
 
 import GenerationJava.GenrationStrategy;
 
@@ -19,6 +19,7 @@ public class Node {
         this.type = type;
         this.inputs = inputs;
         this.outputs = outputs;
+        this.children = new ArrayList<Node>();
     }
 
     public String generateJava() {
@@ -31,6 +32,10 @@ public class Node {
 
     public ArrayList<Node> getEnfants(){
         return this.children;
+    }
+
+    public void setChildren(ArrayList<Node> children) {
+        this.children = children;
     }
 
 }

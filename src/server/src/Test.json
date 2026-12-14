@@ -2,6 +2,7 @@
   "Blueprint": {
     "Noeuds": [
       {
+        "first" : true,
         "id": "1",
         "type": "BOOL",
         "params": {},
@@ -12,6 +13,7 @@
         ]
       },
       {
+        "first" : false,
         "id": "2",
         "type": "INT",
         "params": {},
@@ -19,6 +21,7 @@
         "Liaison": []
       },
       {
+        "first" : false,
         "id": "3",
         "type": "INT",
         "params": {},

@@ -1,5 +1,5 @@
 package GenerationJava;
-import Compilation.Node;
+import CompilationPackage.Node;
 import java.util.ArrayList;
 
 public class IfGeneration implements GenrationStrategy {

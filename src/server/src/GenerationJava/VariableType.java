@@ -1,8 +1,7 @@
 package GenerationJava;
 
-public enum EnumType {
+public enum VariableType {
     BOOL,
     INT,
-    FLOAT,
     STRING
 }
