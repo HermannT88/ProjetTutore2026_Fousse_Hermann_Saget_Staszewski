@@ -1,18 +1,13 @@
 <script lang="ts">
-// TODO BD 
+	// TODO BD
 </script>
 
-
 <div class="flex min-h-screen items-center justify-center bg-violet-50 px-4">
-	<form class="w-full max-w-md rounded-2xl bg-white p-8 shadow-lg">
-		<h1 class="mb-6 text-center text-3xl font-bold text-violet-950">
-			Connexion
-		</h1>
+	<form method="post" class="w-full max-w-md rounded-2xl bg-white p-8 shadow-lg">
+		<h1 class="mb-6 text-center text-3xl font-bold text-violet-950">Connexion</h1>
 
 		<div class="mb-4">
-			<label for="nom" class="mb-2 block text-sm font-medium text-violet-900">
-				Nom
-			</label>
+			<label for="nom" class="mb-2 block text-sm font-medium text-violet-900"> Nom </label>
 			<input
 				type="nom"
 				id="nom"
@@ -44,9 +39,7 @@
 
 		<p class="mt-4 text-center text-sm text-gray-600">
 			Première connexion ?
-			<a href="/signin" class="font-medium text-violet-600 hover:underline">
-				S'inscrire
-			</a>
+			<a href="/signin" class="font-medium text-violet-600 hover:underline"> S'inscrire </a>
 		</p>
 	</form>
 </div>
