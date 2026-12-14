@@ -4,6 +4,7 @@
 	import type { LayoutProps } from './$types';
 	import Header from '#lib/components/Header.svelte';
 	import { page } from '$app/state';
+	import { Toaster } from 'svelte-sonner';
 
 	let { children }: LayoutProps = $props();
 </script>
@@ -11,6 +12,8 @@
 <svelte:head>
 	<link rel="icon" href={favicon} />
 </svelte:head>
+
+<Toaster />
 
 <div class="h-screen w-full">
 	<Header project={page.data.project} />
