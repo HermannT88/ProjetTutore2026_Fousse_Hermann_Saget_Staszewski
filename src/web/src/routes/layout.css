@@ -1,1 +1,14 @@
 @import 'tailwindcss';
+
+body {
+    background-color: var(--fond-primaire);
+    color: var(--text-primaire);
+}
+
+button {
+    @apply bg-mauve-500 transition text-white font-bold py-2 px-4 rounded cursor-pointer;
+
+    &:hover {
+        @apply bg-mauve-700;
+    }
+}
