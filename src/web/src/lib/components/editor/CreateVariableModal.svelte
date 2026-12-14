@@ -11,6 +11,8 @@
 	let variableType: VariableType | null = $state(null);
 
 	function envoyer(event: SubmitEvent) {
+		event.preventDefault();
+
 		if (!variableType) {
 			// TODO : afficher le toast d'erreur
 			return;
@@ -21,7 +23,6 @@
 			return;
 		}
 
-		event.preventDefault();
 		const nom = variableName.trim();
 		if (!nom || variableType === null) return;
 		resolve({ name: nom, type: variableType });
