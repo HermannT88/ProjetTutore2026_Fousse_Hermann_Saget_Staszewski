@@ -1,36 +1,29 @@
 {
-  "Blueprint": {
-    "Noeuds": [
+  "blueprint": {
+    "noeuds": [
       {
-        "first" : true,
-        "id": "1",
-        "type": "IF",
-        "params": [ {
-          "name": "condition",
-          "type": "BOOL",
-          "value": "true"
-        },
-          {
-            "name": "nom",
-            "type": "STRING",
-            "value": "test"
-          }],
-        "return": [],
-        "children": [
-          { "InputsId": "2" },
-          { "InputsId": "3" }
-        ]
+        "id": "0",
+        "type": "ON_START",
+        "children": [{ "nodeid": "1" }]
       },
       {
-        "first" : false,
+        "id": "1",
+        "type": "IF",
+        "params": [
+          { "name": "condition", "type": "BOOL", "value": "true" },
+          { "name": "nom", "type": "STRING", "value": "test" }
+        ],
+        "return": [],
+        "children": [{ "nodeid": "2" }, { "nodeid": "3" }]
+      },
+      {
         "id": "2",
-          "type": "BLOC",
+        "type": "BLOC",
         "params": [],
         "return": [],
         "children": []
       },
       {
-        "first" : false,
         "id": "3",
         "type": "CLASS",
         "params": [],

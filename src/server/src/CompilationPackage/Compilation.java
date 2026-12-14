@@ -33,8 +33,8 @@ public class Compilation {
 
         // Récupérer le tableau des noeuds
         JsonArray JsonNodes = json
-                .getAsJsonObject("Blueprint")
-                .getAsJsonArray("Noeuds");
+                .getAsJsonObject("blueprint")
+                .getAsJsonArray("noeuds");
 
         ArrayList<Node> nodes = new ArrayList<>();
 
@@ -44,32 +44,22 @@ public class Compilation {
             // Pour acceder aux éléments du json
             JsonObject objet = element.getAsJsonObject();
 
-            Boolean first = objet.get("first").getAsBoolean();
             String id = objet.get("id").getAsString();
             String typeName = objet.get("type").getAsString();
 
             // Création de la stratégie
             GenrationStrategy strategy = GenerationStrategyFactory.create(typeName);
 
-            // Récupération des paramètres et retours différents car c'est eux mêmes des types
-
-            // Liste brute
-            ArrayList InputList = new Gson().fromJson(objet.get("params"), ArrayList.class);
             ArrayList<InputOutput> inputs = new ArrayList<>();
-
-            // Liste formatée avec des params
-            InputList.stream().map(p -> new Gson().fromJson(new Gson().toJson(p), InputOutput.class))
-                    .forEach(inputs::add);
-
-            // Retours
-
-            // Liste brute
-            ArrayList OutputList = new Gson().fromJson(objet.get("params"), ArrayList.class);
             ArrayList<InputOutput> outputs = new ArrayList<>();
-
-            // Liste formatée avec des retours
-            OutputList.stream().map(p -> new Gson().fromJson(new Gson().toJson(p), InputOutput.class))
-                    .forEach(outputs::add);
+            JsonArray params = objet.getAsJsonArray("params");
+            if (params != null) {
+                Gson gson = new Gson();
+                for (JsonElement param : params) {
+                    inputs.add(gson.fromJson(param, InputOutput.class));
+                    outputs.add(gson.fromJson(param, InputOutput.class));
+                }
+            }
 
             // Création du Node
             Node node = new Node(id, strategy, inputs, outputs);
@@ -89,8 +79,7 @@ public class Compilation {
             // Pour chaque élément de la liste d'id, j'ajoute le noeud correspondant
             if (childrenIds != null) {
                 childrenIds.stream().forEach(id -> {
-                    // Je récupère l'id qui est sous le format InputsID
-                    String childId = ((JsonObject) new Gson().toJsonTree(id)).get("InputsId").getAsString();
+                    String childId = ((JsonObject) new Gson().toJsonTree(id)).get("nodeid").getAsString();
                     // Je filtre pour trouver le noeud avec cet id
                     nodes.stream()
                             .filter(currentNode -> childId.equals(currentNode.getId()))
