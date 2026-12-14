@@ -12,3 +12,18 @@ button {
         @apply bg-mauve-700;
     }
 }
+
+/* Classe CSS utilisé par le ModalManager pour afficher les modales (c'est le fond flou qui couvre tout l'ecran) */
+.modal-wrapper {
+	position: fixed;
+	top: 72px;
+	padding-bottom: 72px;
+	left: 0;
+	width: 100vw;
+	height: 100vh;
+	backdrop-filter: blur(3px);
+	z-index: 999;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}

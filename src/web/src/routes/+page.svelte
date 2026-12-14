@@ -1,13 +1,26 @@
-<script>
+<script lang="ts">
 	import ProjectCard from '#lib/components/home/ProjectCard.svelte';
+	import ModalManager from '#lib/components/ModalManager.ts';
 	import { Project } from '#lib/types/Project.ts';
+
+	let projects = $state<Project[]>([new Project('Projet 1', new Date())]);
+
+	async function openCreateProjectModal() {
+		const project = await ModalManager.createProjectModal();
+		if (project) {
+			// TODO : ENVOYER ICI LE PROJET AU ENDPOINT
+			projects = [...projects, project];
+		}
+	}
 </script>
 
 <div class="h-full w-full bg-mauve-200 pt-4 px-4">
 	<div class="flex flex-row items-center justify-between">
 		<h1 class="text-3xl">Mes projets</h1>
-		<button> Créer un projet </button>
+		<button onclick={openCreateProjectModal}> Créer un projet </button>
 	</div>
 	<br />
-	<ProjectCard project={new Project('Projet 1', new Date())} />
+	{#each projects as project}
+		<ProjectCard {project} />
+	{/each}
 </div>
