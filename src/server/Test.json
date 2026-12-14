@@ -4,10 +4,10 @@
       {
         "first" : true,
         "id": "1",
-        "type": "BOOL",
+        "type": "IF",
         "params": {},
         "return": {},
-        "Liaison": [
+        "children": [
           { "InputsId": "2" },
           { "InputsId": "3" }
         ]
@@ -15,18 +15,18 @@
       {
         "first" : false,
         "id": "2",
-        "type": "INT",
+          "type": "BLOC",
         "params": {},
         "return": {},
-        "Liaison": []
+        "children": []
       },
       {
         "first" : false,
         "id": "3",
-        "type": "INT",
+        "type": "CLASS",
         "params": {},
         "return": {},
-        "Liaison": []
+        "children": []
       }
     ]
   }

@@ -1,6 +1,7 @@
 package CompilationPackage;
 
 import java.io.FileReader;
+import java.io.IOException;
 import java.util.ArrayList;
 
 import GenerationJava.*;
@@ -11,6 +12,10 @@ public class Compilation {
     String filePath;
     ArrayList<Node> trees;
 
+    public Compilation(String filePath) {
+        this.filePath = filePath;
+    }
+
     public void chargerProjet(String filePath) {
         this.filePath = filePath;
     }
@@ -19,8 +24,11 @@ public class Compilation {
 
         // Lire le fichier JSON
         JsonObject json;
-        try (FileReader reader = new FileReader(path)) {
+        try (FileReader reader = new FileReader(this.filePath)) {
             json = JsonParser.parseReader(reader).getAsJsonObject();
+        }catch(IOException e){
+            System.out.println(e.getMessage());
+            return;
         }
 
         // Récupérer le tableau des noeuds
@@ -53,12 +61,34 @@ public class Compilation {
             nodes.add(node);
         }
 
+        int countElt = 0;
+
         for(JsonElement element : JsonNodes) {
 
+            // Je récupère les id des enfants
+            ArrayList childrenIds = new Gson().fromJson(element.getAsJsonObject().get("children"),ArrayList.class);
+            ArrayList<Node> childrenNodes = new ArrayList<>();
+            System.out.println("ID du noeud : " + nodes.get(countElt).getId());
+            System.out.println("IDs des enfants : " + childrenIds);
+            // Pour chaque élément de la liste d'id, j'ajoute le noeud correspondant
+            if (childrenIds != null) {
+                childrenIds.stream().forEach(id -> {
+                    // Je récupère l'id qui est sous le format InputsID
+                    String childId = ((JsonObject) new Gson().toJsonTree(id)).get("InputsId").getAsString();
+                    // Je filtre pour trouver le noeud avec cet id
+                    nodes.stream()
+                            .filter(currentNode -> childId.equals(currentNode.getId()))
+                            .findFirst()
+                            .ifPresent(childrenNodes::add);
+                });
+                nodes.get(countElt).setChildren(childrenNodes);
+            }else{
+                nodes.get(countElt).setChildren(new ArrayList<>());
+            }
+            countElt++;
         }
-
-        return nodes;
+        nodes.stream().forEach(node -> {
+            System.out.println(node.toString());
+        });
     }
     }
-
-}

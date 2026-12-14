@@ -38,4 +38,19 @@ public class Node {
         this.children = children;
     }
 
+    public String getId() {
+        return id;
+    }
+
+    @Override
+    public String toString() {
+        return "Node{" +
+                "id='" + id + '\'' +
+                ", type=" + type +
+                ", inputs=" + inputs +
+                ", outputs=" + outputs +
+                ", children=" + children +
+                '}';
+    }
+
 }
