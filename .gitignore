@@ -33,3 +33,6 @@ replay_pid*
 *.out
 *.synctex.gz
 *.toc
+
+# IntelliJ
+*.idea
