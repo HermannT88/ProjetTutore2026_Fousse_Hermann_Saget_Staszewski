@@ -12,7 +12,7 @@ public class Grid {
     private static Grid instance;
 
     // Listes des elements de la grille avec leurs coordonnées
-    private HashMap<Coordonate, ArrayList<Coordonate>> elements;
+    private HashMap<Coordinate, ArrayList<Coordinate>> elements;
 
 
     private Grid(int h, int w) {
