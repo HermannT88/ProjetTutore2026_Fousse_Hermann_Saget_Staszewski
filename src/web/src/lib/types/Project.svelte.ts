@@ -1,10 +1,11 @@
+import type { NodeType } from './NodeType';
 import type { VariableType } from "./VariableType";
 
 type BlueprintParameter = { name: string; type: string; value: string };
 
 type BlueprintNode = {
     id: string;
-    type: string;
+    type: NodeType;
     params?: BlueprintParameter[];
     return?: BlueprintParameter[];
     children: { nodeid: string }[];

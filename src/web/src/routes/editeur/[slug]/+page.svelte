@@ -2,11 +2,13 @@
 	import { Icon, Plus } from 'svelte-hero-icons';
 	import type { PageProps } from './$types';
 	import VariablesList from '#lib/components/editor/VariablesList.svelte';
+	import NodePicker from '#lib/components/editor/NodePicker.svelte';
 
 	// le projet est chargé depuis le serveur via le load function dans +page.server.ts
 	// data ici est le projet
 	let { data }: PageProps = $props();
 	let variables = $derived(data.project.variables);
+	let nodePickerOuvert = $state(false);
 </script>
 
 <div class="w-full h-full grid-cols-2 grid" id="editor">
@@ -14,12 +16,22 @@
 	<section class="flex flex-col gap-4 border-r-4 border-r-violet-200 bg-violet-50 p-4">
 		<!-- La première section contient les boutons de l'éditeur -->
 		<div class="flex flex-row gap-2">
-			<button
-				class="inline-flex items-center gap-1 px-2 bg-violet-100 text-violet-900 hover:bg-violet-200 border-2 border-violet-200"
-			>
-				<Icon src={Plus} class="size-4" aria-hidden="true" />
-				Noeud
-			</button>
+			<div class="relative">
+				<button
+					class="inline-flex items-center gap-1 px-2 bg-violet-100 text-violet-900 hover:bg-violet-200 border-2 border-violet-200"
+					aria-expanded={nodePickerOuvert}
+					onclick={() => (nodePickerOuvert = !nodePickerOuvert)}
+				>
+					<Icon src={Plus} class="size-4" aria-hidden="true" />
+					Noeud
+				</button>
+				<!-- Le sélecteur s'affiche sous le bouton quand il est ouvert -->
+				{#if nodePickerOuvert}
+					<div class="absolute top-full left-0 z-10 mt-2">
+						<NodePicker />
+					</div>
+				{/if}
+			</div>
 			<button
 				class="inline-flex items-center gap-1 px-2 bg-violet-100 text-violet-900 hover:bg-violet-200 border-2 border-violet-200"
 			>
