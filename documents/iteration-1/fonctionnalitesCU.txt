@@ -1,0 +1,32 @@
+Itération n°1
+
+Sujet : Programmation visuelle d’environnements sur grille 2D
+Groupe : FOUSSE Emelyne - HERMANN Taino - SAGET Logan - STASZEWSKI Rayane
+Tuteur : Yannick Parmentier
+
+
+1) Objectifs de l'itération : 
+[1] Structure de l’éditeur web et envoi d’un premier projet JSON. 
+[2] Service Java local, endpoints HTTP et retour des erreurs. 
+[3] Format JSON, construction de la représentation et premiers contrôles. 
+[4] Génération d’un Java minimal, compilation et appel d’une méthode du moteur.
+[5] Gestion de la fenêtre d'exécution et implémentation des classes pré codées. 
+
+
+2) Validation de l'itération :
+Depuis le navigateur, transmettre un graphe minimal, le compiler et lancer son traitement. Vérifier aussi le retour d’un JSON invalide et l’indisponibilité du service. 
+
+
+3) Fonctionnalités implémentées : 
+[1]
+[2]
+[3]
+[4]
+
+4) Fonctionnalités à finir :
+
+
+ 
+
+
+
