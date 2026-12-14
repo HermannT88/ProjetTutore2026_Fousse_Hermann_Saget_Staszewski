@@ -21,10 +21,10 @@ public class Grid {
     private final double cellSize;
 
     /** Matrice contenant les couleurs de fond. */
-    private Color[][] backgroundColor;
+    private final Color[][] backgroundColor;
 
     /** Matrice contenant les images de fond. */
-    private Image[][] backgroundImage;
+    private final Image[][] backgroundImage;
 
     /**
      * Liste des éléments de la grille avec leurs coordonnées.
@@ -49,8 +49,8 @@ public class Grid {
         this.width = width;
         this.cellSize = cellSize;
         this.elements = new HashMap<>();
-        this.backgroundColor = new Color[height][width];
-        this.backgroundImage = new Image[height][width];
+        this.backgroundColor = new Color[width][height];
+        this.backgroundImage = new Image[width][height];
     }
 
     /**
@@ -88,6 +88,8 @@ public class Grid {
      * @param elt Élément à ajouter
      */
     public void addElement(int x, int y, Element elt) {
+        checkCoordinates(x, y);
+
         Coordinate coordinates = new Coordinate(x, y);
         if (!elements.containsKey(coordinates)) {
             elements.put(coordinates, new ArrayList<>());
@@ -103,6 +105,7 @@ public class Grid {
      * @param elt Élément à retirer
      */
     public void removeElement(int x, int y, Element elt) {
+        checkCoordinates(x, y);
         elements.get(new Coordinate(x, y)).remove(elt);
     }
 
@@ -114,11 +117,12 @@ public class Grid {
      * @return Liste des éléments aux coordonnées x y
      */
     public ArrayList<Element> getElementsList(int x, int y) {
+        checkCoordinates(x, y);
         Coordinate coordinates = new Coordinate(x, y);
-        if(elements.containsKey(coordinates)){
+        if (elements.containsKey(coordinates)) {
             return elements.get(coordinates);
         }
-        throw new NullPointerException("Aucun élément n'est présent aux coordonnées : "+ x +", " + y);
+        throw new NullPointerException("Aucun élément n'est présent aux coordonnées : " + x + ", " + y);
     }
 
     /**
@@ -130,31 +134,14 @@ public class Grid {
      * @param toY Coordonnée y d'arrivée
      * @param elt Élément à bouger
      */
-    public void moveElement (int fromX, int fromY, int toX, int toY, Element elt ) {
-        if (isAtCoordinates(fromX, fromY, elt)) {
-            addElement(toX, toY, elt);
-            removeElement(fromX, fromY, elt);
-        } else {
-            throw new NullPointerException("L'élément n'est pas présent aux coordonnées : "+ toX +", " + toY);
-        }
-    }
+    public void moveElement(int fromX, int fromY, int toX, int toY, Element elt) {
+        checkCoordinates(fromX, fromY);
+        checkCoordinates(fromX, fromY);
 
-    /**
-     * Vérifie si un élément est bien présent aux coordonnées x y
-     *
-     * @param x Coordonnée x de l'élément
-     * @param y Coordonnée y de l'élément
-     * @param elt Élément dont il faut vérifier l'existence
-     * @return si l'élément est présent aux coordonnées
-     */
-    private boolean isAtCoordinates (int x, int y,  Element elt) {
-        // On vérifie d'abord si la clef est présente (si non l'élement ne peux pas être à ces coordonnées)
-        if(elements.containsKey(new Coordinate(x, y))){
-            // Si la clef est présente on regarde si oui ou non le tableau aux coordonnées contient l'élement
-            //(On ne peux pas verifier en une fois car si la clef n'existe pas, null.contains(elt) renvoi une exception)
-            return elements.get(new Coordinate(x, y)).contains(elt);
-        }
-        return false;
+        checkCoordinates(toX, toY);
+
+        addElement(toX, toY, elt);
+        removeElement(fromX, fromY, elt);
     }
 
     // === Gestion du fond ===
@@ -167,6 +154,7 @@ public class Grid {
      * @param color Couleur à appliquer sur la case
      */
     public void setColorBackground(int x, int y, Color color) {
+        checkCoordinates(x, y);
         this.backgroundColor[x][y] = color;
     }
 
@@ -178,6 +166,7 @@ public class Grid {
      * @param image Image à appliquer sur la case
      */
     public void setImageBackground(int x, int y, Image image) {
+        checkCoordinates(x, y);
         this.backgroundImage[x][y] = image;
     }
 
@@ -191,8 +180,10 @@ public class Grid {
      * @param color Couleur à appliquer sur la case
      */
     public void fillColorBackground(int x1, int y1, int x2, int y2, Color color) {
-        for(int i = x1; i < x2; i++){
-            for(int j = y1; j < y2; j++){
+        checkCoordinates(x1, y1);
+        checkCoordinates(x2, y2);
+        for (int i = x1; i < x2; i++) {
+            for (int j = y1; j < y2; j++) {
                 this.backgroundColor[i][j] = color;
             }
         }
@@ -207,11 +198,45 @@ public class Grid {
      * @param y2 Coordonnée y du second point
      * @param image Image à appliquer sur la case
      */
-    public void fillImageBackground(int x1, int y1, int x2, int y2,  Image image) {
-        for(int i = x1; i < x2; i++){
-            for(int j = y1; j < y2; j++){
+    public void fillImageBackground(int x1, int y1, int x2, int y2, Image image) {
+        checkCoordinates(x1, y1);
+        checkCoordinates(x2, y2);
+        for (int i = x1; i < x2; i++) {
+            for (int j = y1; j < y2; j++) {
                 this.backgroundImage[i][j] = image;
             }
+        }
+    }
+
+    // === Methode de vérification ===
+
+    /**
+     * Vérifie si un élément est bien présent aux coordonnées x y
+     *
+     * @param x Coordonnée x de l'élément
+     * @param y Coordonnée y de l'élément
+     * @param elt Élément dont il faut vérifier l'existence
+     * @return si l'élément est présent aux coordonnées
+     */
+    private boolean isAtCoordinates(int x, int y, Element elt) {
+        // On vérifie d'abord si la clef est présente (si non l'élement ne peux pas être à ces coordonnées)
+        if (elements.containsKey(new Coordinate(x, y))) {
+            // Si la clef est présente on regarde si oui ou non le tableau aux coordonnées contient l'élement
+            //(On ne peux pas verifier en une fois car si la clef n'existe pas, null.contains(elt) renvoi une exception)
+            return elements.get(new Coordinate(x, y)).contains(elt);
+        }
+        return false;
+    }
+
+    private void checkElementAt(int x, int y, Element elt) {
+        if (!isAtCoordinates(x, y, elt)) {
+            throw new IllegalArgumentException("L'élément n'est pas présent aux coordonnées : (" + x + ", " + y + ")");
+        }
+    }
+
+    private void checkCoordinates(int x, int y) {
+        if (x < 0 || x >= width || y < 0 || y >= height) {
+            throw new IllegalArgumentException("Coordonnées en dehors de la grille : (" + x + ", " + y + ")");
         }
     }
 }
