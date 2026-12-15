@@ -163,11 +163,8 @@ public class HttpServerManager {
             try {
                 // Lire le JSON reçu
                 String content = new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
-                JsonObject request = JsonParser.parseString(content).getAsJsonObject();
-                JsonObject project = request.getAsJsonObject("project");
-
-                // Récupérer les blueprints
-                JsonArray blueprints = project.getAsJsonArray("blueprints");
+                // Le frontend envoie directement le tableau de blueprints
+                JsonArray blueprints = JsonParser.parseString(content).getAsJsonArray();
 
                 // Parcourir tous les blueprints
                 for (JsonElement element : blueprints) {
@@ -179,11 +176,9 @@ public class HttpServerManager {
                     if (noeuds == null || noeuds.isEmpty()) {
                         throw new Exception("Le blueprint " + blueprint.get("name").getAsString() + " ne contient aucun noeud");
                     }
-
-                    // Compiler le blueprint
-                    Compilation compilation = new Compilation(noeuds);
-                    compilation.ecrireCode();
                 }
+
+                new Compilation(blueprints).ecrireCode();
 
                 // Compilation réussie
                 Response resultat = new Response(

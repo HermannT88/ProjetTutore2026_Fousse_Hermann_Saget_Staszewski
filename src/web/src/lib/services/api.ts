@@ -90,12 +90,8 @@ export class Api {
 	}
 
 	// pour endpoint compile
-	compileProject(blueprints: any[]) {
-		return this.postData('compile', {
-			project: {
-				blueprints
-			}
-		});
+	compileProject(blueprints: ProjectData['blueprints']) {
+		return this.postData('compile', blueprints);
 	}
 }
 

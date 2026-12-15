@@ -30,21 +30,9 @@
 	async function compileProject() {
 		if (!project) return;
 
-		const blueprints = project.blueprints.map((bp) => ({
-			name: bp.name,
-			noeuds: bp.noeuds.map((node) => ({
-				id: node.id,
-				type: node.type,
-				params: node.params ?? [],
-				return: node.return ?? [],
-				children: Object.values(node.children)
-					.flat()
-					.map((port) => ({ nodeid: port.nodeid }))
-			}))
-		}));
-
-		const res = await api.compileProject(blueprints);
-}
+		// On conserve les ports de chaque connexion pour le compilateur
+		await api.compileProject(project.blueprints);
+	}
 </script>
 
 <header

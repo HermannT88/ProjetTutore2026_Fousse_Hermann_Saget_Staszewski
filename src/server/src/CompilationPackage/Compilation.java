@@ -12,8 +12,8 @@ import com.google.gson.*;
 public class Compilation {
 
     private String filePath;
-    private ArrayList<Node> trees; // Noeuds à la racine des blueprint
-    private JsonArray jsonNodes;
+    private ArrayList<Node> trees; // Noeuds à la racine des blueprints
+    private JsonArray blueprints;
 
     /**
      * Constructeur de la classe compilation
@@ -25,11 +25,11 @@ public class Compilation {
     }
 
     /**
-     * Constructeur de la classe compilation avec les noeuds sous forme de json
-     * @param jsonNodes
+     * Compile directement les blueprints envoyés par le frontend.
+     * @param blueprints Tableau des blueprints du projet.
      */
-    public Compilation(JsonArray jsonNodes) {
-        this.jsonNodes = jsonNodes;
+    public Compilation(JsonArray blueprints) {
+        this.blueprints = blueprints;
         trees = new ArrayList<>();
     }
 
@@ -38,6 +38,7 @@ public class Compilation {
      * @param filePath chemin du nouveau projet
      */
     public void chargerProjet(String filePath) {
+        this.blueprints = null;
         this.filePath = filePath;
     }
 
@@ -47,21 +48,20 @@ public class Compilation {
     public void construireArbre() {
         trees.clear();
 
-        // Si les noeuds ont été reçus directement en JSON
-        if (this.jsonNodes != null) {
-            construireBlueprint(this.jsonNodes);
-            return;
+        // Le fichier de test et la requête HTTP utilisent le même tableau de blueprints
+        JsonArray projet = this.blueprints;
+        if (projet == null) {
+            try (FileReader reader = new FileReader(this.filePath)) {
+                projet = JsonParser.parseReader(reader).getAsJsonArray();
+            } catch (IOException e) {
+                System.out.println(e.getMessage());
+                return;
+            }
         }
 
-        // Sinon, lecture des blueprints depuis le fichier JSON
-        try (FileReader reader = new FileReader(this.filePath)) {
-            JsonArray blueprints = JsonParser.parseReader(reader).getAsJsonArray();
-            // Pour chaque blueprint dans le fichier
-            for (JsonElement blueprint : blueprints) {
-                construireBlueprint(blueprint.getAsJsonObject().getAsJsonArray("noeuds"));
-            }
-        } catch (IOException e) {
-            System.out.println(e.getMessage());
+        // Les identifiants des noeuds sont propres à chaque blueprint
+        for (JsonElement blueprint : projet) {
+            construireBlueprint(blueprint.getAsJsonObject().getAsJsonArray("noeuds"));
         }
     }
 
