@@ -18,30 +18,36 @@ export const load: PageServerLoad =  ({ params }) => {
     project.blueprints[0].setVariable("var2", VariableType.NUMBER);
     project.blueprints[0].setVariable("var3", VariableType.BOOLEAN);
 
-     project.blueprints[0].noeuds = [
+	// Même exemple que dans Test.json pour tester la compilation depuis l'éditeur
+	project.blueprints[0].noeuds = [
 		{
 			id: '0',
 			type: NodeType.EVENT_ON_START,
 			children: {
-				out: [{ nodeid: '1', port: 'in' }]
+				next: [{ nodeid: '1', port: 'exec' }]
 			}
 		},
 		{
 			id: '1',
 			type: NodeType.IF,
-			params: [
-				{ name: 'condition', type: 'BOOL', value: 'true' },
-				{ name: 'nom', type: 'STRING', value: 'test' }
-			],
+			params: [{ name: 'condition', type: VariableType.BOOLEAN, value: 'true' }],
 			return: [],
 			children: {
-				true: [{ nodeid: '2', port: 'in' }]
+				true: [{ nodeid: '2', port: 'exec' }],
+				false: [{ nodeid: '3', port: 'exec' }]
 			}
 		},
 		{
 			id: '2',
-			type: NodeType.DEFINE_CLASS,
-			params: [],
+			type: NodeType.DISPLAY_VALUE,
+			params: [{ name: 'value', type: VariableType.STRING, value: 'La condition est vraie' }],
+			return: [],
+			children: {}
+		},
+		{
+			id: '3',
+			type: NodeType.DISPLAY_VALUE,
+			params: [{ name: 'value', type: VariableType.STRING, value: 'La condition est fausse' }],
 			return: [],
 			children: {}
 		}
