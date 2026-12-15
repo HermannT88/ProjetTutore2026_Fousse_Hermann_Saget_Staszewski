@@ -36,3 +36,6 @@ replay_pid*
 
 # IntelliJ
 *.idea
+
+# Projet de l'utilisateur
+projets/
