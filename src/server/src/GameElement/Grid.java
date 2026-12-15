@@ -77,7 +77,7 @@ public class Grid {
         if (width <= 0) {
             throw new IllegalArgumentException("La largeur de la grille doit être supérieure à 0");
         }
-        if (cellSize <= 0) {
+        if (cellSize <= 0 || !Double.isFinite(cellSize)) { // Condition pour prendre en compte NaN et +Infini
             throw new IllegalArgumentException("La taille des cellules doit être supérieure à 0");
         }
         instance = new Grid(height, width, cellSize);
@@ -93,6 +93,13 @@ public class Grid {
             throw new IllegalStateException("Grid n'a pas été initialisée.");
         }
         return instance;
+    }
+
+    /**
+     * Reinitialise l'instance de Grid
+     */
+    public static synchronized void reset() {
+        instance = null;
     }
 
     // === Modification d'élément dans la grille ===
