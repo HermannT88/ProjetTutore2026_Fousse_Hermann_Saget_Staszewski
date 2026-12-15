@@ -42,20 +42,21 @@ public class Compilation {
     }
 
     /**
-     * Construit les arbres des blueprints reçus dans le tableau JSON.
+     * Construit les arbres des blueprints reçus.
      */
     public void construireArbre() {
         trees.clear();
 
-        // Lis le fichier JSON
+        // Si les noeuds ont été reçus directement en JSON
+        if (this.jsonNodes != null) {
+            construireBlueprint(this.jsonNodes);
+            return;
+        }
+
+        // Sinon, lecture des blueprints depuis le fichier JSON
         try (FileReader reader = new FileReader(this.filePath)) {
-            JsonArray blueprints;
-            if (this.jsonNodes != null) {
-                blueprints = this.jsonNodes;
-            } else {
-                blueprints = JsonParser.parseReader(reader).getAsJsonArray();
-            }
-            // pour chaque blueprint dans le fichier
+            JsonArray blueprints = JsonParser.parseReader(reader).getAsJsonArray();
+            // Pour chaque blueprint dans le fichier
             for (JsonElement blueprint : blueprints) {
                 construireBlueprint(blueprint.getAsJsonObject().getAsJsonArray("noeuds"));
             }
@@ -66,7 +67,7 @@ public class Compilation {
 
     /**
      * Relie les noeuds d'un même blueprint et ajoute ses racines au projet.
-     * @param JsonNodes Les noeuds du blueprint.
+     * @param JsonNodes les noeuds du blueprint
      */
     private void construireBlueprint(JsonArray JsonNodes) {
         ArrayList<Node> nodes = new ArrayList<>();
@@ -74,7 +75,7 @@ public class Compilation {
         // Créer les noeuds
         for (JsonElement element : JsonNodes) {
 
-            // Pour acceder aux éléments du json
+            // Accéder aux éléments du JSON
             JsonObject objet = element.getAsJsonObject();
 
             // Récupération des éléments simples
@@ -87,6 +88,7 @@ public class Compilation {
             // Récupération des éléments complexes
             ArrayList<InputOutput> inputs = new ArrayList<>();
             ArrayList<InputOutput> outputs = new ArrayList<>();
+
             JsonArray params = objet.getAsJsonArray("params");
             Gson gson = new Gson();
 
@@ -112,10 +114,11 @@ public class Compilation {
             nodes.add(node);
 
             // Liste des noeuds racines
-            if(typeName.equals("ON_START")){
+            if (typeName.equals("ON_START")) {
                 trees.add(node);
             }
         }
+
         trouverEnfants(JsonNodes, nodes);
     }
 
