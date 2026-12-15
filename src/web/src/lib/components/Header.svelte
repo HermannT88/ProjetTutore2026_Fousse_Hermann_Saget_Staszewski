@@ -4,6 +4,7 @@
 	import ContextMenu, { Item, Divider } from 'svelte-contextmenu';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
+	import { api } from '#lib/services/api.ts';
 
 	interface Props {
 		project: ProjectData | undefined;
@@ -25,10 +26,12 @@
 		myMenu?.createHandler()(e);
 	}
 
-	function compileProject() {
+
+	async function compileProject() {
 		if (!project) return;
-		// TODO : ENVOYER UNE REQUETE AU SERVEUR POUR COMPILER LE PROJET ACTUELLEMENT OUVERT
-		const currentProjectId = project.id;
+
+		// On conserve les ports de chaque connexion pour le compilateur
+		await api.compileProject(project.blueprints);
 	}
 </script>
 
