@@ -7,7 +7,7 @@ import java.io.IOException;
 public class Main {
     public static void main(String[] args) {
         try {
-            Server.HttpServerManager.start();
+            HTTPServer.HttpServerManager.start();
             System.out.println("Serveur démarré !");
         } catch (IOException e) {
             System.out.println("Erreur lors du démarrage du serveur : " + e.getMessage());

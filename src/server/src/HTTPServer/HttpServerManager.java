@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 
 
@@ -15,6 +16,23 @@ public class HttpServerManager {
 
     static Gson gson = new Gson();
 
+    /**
+     * Méthode nécessaire pour accepter les requêtes HTTP et venant de localhost
+     * On a trouvé la solution là sur StackOverflow
+     */
+    private static boolean accepterRequete(HttpExchange exchange, String method) throws IOException {
+        var headers = exchange.getResponseHeaders();
+        headers.set("Access-Control-Allow-Origin", "*");
+        headers.set("Access-Control-Allow-Methods", method + ", OPTIONS");
+        headers.set("Access-Control-Allow-Headers", "*");
+
+        if (exchange.getRequestMethod().equals(method)) return true;
+
+        exchange.sendResponseHeaders(exchange.getRequestMethod().equals("OPTIONS") ? 204 : 405, -1);
+        exchange.close();
+        return false;
+    }
+
     public static void start() throws IOException {
 
         HttpServer server = HttpServer.create(new InetSocketAddress(5457), 0);
@@ -25,16 +43,7 @@ public class HttpServerManager {
 
         server.createContext("/projects", exchange -> {
 
-            // Autorise les requêtes provenant du frontend
-            exchange.getResponseHeaders().set("Access-Control-Allow-Origin", "*");
-
-            // Vérifie que la méthode utilisée est forcément un get
-            if (!exchange.getRequestMethod().equalsIgnoreCase("GET")) {
-                // Sinon, on renvoie une erreur sans reponse
-                exchange.sendResponseHeaders(405, -1);
-                exchange.close();
-                return;
-            }
+            if (!accepterRequete(exchange, "GET")) return;
 
             try{
                 File dossier = new File("projets");
@@ -93,6 +102,7 @@ public class HttpServerManager {
         });
 
         server.createContext("/save", exchange -> {
+            if (!accepterRequete(exchange, "POST")) return;
             try {
                 // Lire le JSON reçu
                 String content = new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);

@@ -19,7 +19,7 @@
 	async function openCreateProjectModal() {
 		const project = await ModalManager.createProjectModal();
 		if (project) {
-			const res = await api.createProject(project.name);
+			const res = await api.createProject(project);
 			if (res) {
 				projects = [...projects, project];
 			}
