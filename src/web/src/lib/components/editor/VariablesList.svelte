@@ -2,6 +2,7 @@
 	import { Icon, PencilSquare, Plus, Trash } from 'svelte-hero-icons';
 	import ModalManager from '#lib/components/ModalManager.ts';
 	import type { VariableType } from '#lib/types/VariableType.ts';
+	import { toast } from 'svelte-sonner';
 
 	let { variables = $bindable() }: { variables: Record<string, VariableType> } = $props();
 
@@ -11,6 +12,12 @@
 	 */
 	function ajouterVariable() {
 		ModalManager.createVariableModal().then((variable) => {
+			if(!variable) return;
+
+			if(Object.hasOwn(variables, variable.name)) {
+				toast.error("Une variable portant ce nom existe déjà.");
+				return;
+			}
 			if (variable) {
 				variables = { ...variables, [variable.name]: variable.type };
 				// TODO : envoyer la création de la variable au serveur
