@@ -13,12 +13,21 @@ export const load: PageServerLoad =  ({ params }) => {
 	// TODO : RECUPERER LE PROJET DU SERVEUR ICI
     // pour l'instant on sert toujours le meme projet de test
     const project: Project = new Project("Projet de test", new Date(), 1);
-    project.setVariable("var1", VariableType.STRING);
-    project.setVariable("var2", VariableType.NUMBER);
-    project.setVariable("var3", VariableType.BOOLEAN);
+    project.blueprints[0].setVariable("var1", VariableType.STRING);
+    project.blueprints[0].setVariable("var2", VariableType.NUMBER);
+    project.blueprints[0].setVariable("var3", VariableType.BOOLEAN);
 
 	if (project) {
-		return { project: { ...project, variables: project.variables, blueprint: { ...project.blueprint } } };
+		return {
+            project: {
+                ...project,
+                blueprints: project.blueprints.map((blueprint) => ({
+                    name: blueprint.name,
+                    variables: blueprint.variables,
+                    noeuds: blueprint.noeuds
+                }))
+            }
+        };
 	}
 
 	error(404, 'Not found');
