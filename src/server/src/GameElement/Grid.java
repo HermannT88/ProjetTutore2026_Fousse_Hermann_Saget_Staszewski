@@ -65,10 +65,15 @@ public class Grid {
      */
     public static synchronized void init(int height, int width, double cellSize) {
         if (instance == null) {
-            if (height <= 0) height = 1;
-            if (width <= 0) width = 1;
-            if (cellSize <= 0) cellSize = 1;
-
+            if (height <= 0) {
+                throw new IllegalArgumentException("La hauteur de la grille doit être supérieur à 0");
+            }
+            if (width <= 0) {
+                throw new IllegalArgumentException("La largeur de la grille doit être supérieur à 0");
+            }
+            if (cellSize <= 0) {
+                throw new IllegalArgumentException("La largeur de la grille doit être supérieur à 0");
+            }
             instance = new Grid(height, width, cellSize);
         }
     }
