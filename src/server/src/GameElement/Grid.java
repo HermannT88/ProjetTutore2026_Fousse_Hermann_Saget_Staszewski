@@ -62,13 +62,6 @@ public class Grid {
      * @param height   Hauteur de la grille.
      * @param width    Largeur de la grille.
      * @param cellSize Taille des cellules à l'affichage.
-     */
-    /**
-     * Initialise la grille.
-     *
-     * @param height   Hauteur de la grille.
-     * @param width    Largeur de la grille.
-     * @param cellSize Taille des cellules à l'affichage.
      * @throws IllegalStateException    Si la grille a déjà été initialisée.
      * @throws IllegalArgumentException Si l'une des dimensions est inférieure ou égale à 0.
      */
@@ -357,7 +350,7 @@ public class Grid {
      */
     private void checkElementNull(Element elt) {
         if (elt == null) {
-            throw new NullPointerException("L'élément " + elt + " est null");
+            throw new NullPointerException("L'élément est null");
         }
     }
 }
