@@ -4,7 +4,7 @@
 
     // prend les champs de projet sans méthode setVariable
     interface Props {
-        project: Omit<Project, 'setVariable'>;
+        project: Project;
     }
 
     let { project }: Props = $props();
