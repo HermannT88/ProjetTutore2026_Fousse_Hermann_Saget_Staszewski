@@ -28,10 +28,11 @@ public class Grid {
     /** Matrice contenant les images de fond. */
     private final Image[][] backgroundImage;
 
-    /**
-     * Liste des éléments de la grille avec leurs coordonnées.
-     */
+    /*** Liste des éléments de la grille avec leurs coordonnées.*/
     private final HashMap<Coordinate, ArrayList<Element>> elements;
+
+    /** Liste de tous les éléments actuellement présents sur la grille. */
+    private final ArrayList<Element> allElements;
 
     // === Patron Singleton ===
 
@@ -52,6 +53,7 @@ public class Grid {
         this.width = width;
         this.cellSize = cellSize;
         this.elements = new HashMap<>();
+        this.allElements = new ArrayList<>();
         this.backgroundColor = new Color[width][height];
         this.backgroundImage = new Image[width][height];
     }
@@ -105,12 +107,14 @@ public class Grid {
     public void addElement(int x, int y, Element elt) {
         checkCoordinates(x, y);
         checkElementNull(elt);
+        checkElementNotOnGrid(elt);
 
         Coordinate coordinates = new Coordinate(x, y);
         if (!elements.containsKey(coordinates)) {
             elements.put(coordinates, new ArrayList<>());
         }
         elements.get(coordinates).add(elt);
+        allElements.add(elt);
     }
 
     /**
@@ -125,7 +129,12 @@ public class Grid {
         checkElementAt(x, y, elt);
 
         Coordinate coordinates = new Coordinate(x, y);
-        elements.get(coordinates).remove(elt);
+
+        // Supprimes toutes les instances à une même coordonnées
+        elements.get(coordinates).removeIf(e -> e == elt);
+        // Supprime de la liste globale des éléments
+        allElements.removeIf(e -> e == elt);
+
         // Si il n'y a plus d'element aux coordonnées, on supprime l'entrée
         if (elements.get(coordinates).isEmpty()) elements.remove(coordinates);
     }
@@ -351,6 +360,20 @@ public class Grid {
     private void checkElementNull(Element elt) {
         if (elt == null) {
             throw new NullPointerException("L'élément est null");
+        }
+    }
+
+    /**
+     * Vérifie que l'élément n'est pas déjà présent sur la grille.
+     *
+     * @param elt Élément à vérifier
+     * @throws IllegalArgumentException Si l'élément est déjà présent sur la grille
+     */
+    private void checkElementNotOnGrid(Element elt) {
+        for (Element e : allElements) {
+            if (e == elt) {
+                throw new IllegalArgumentException("L'élément est déjà présent sur la grille.");
+            }
         }
     }
 }
