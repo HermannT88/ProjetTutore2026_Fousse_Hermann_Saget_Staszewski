@@ -159,6 +159,8 @@
 
             // Handpoint permettant de compiler un projet
             server.createContext("/compile", exchange -> {
+                if (!accepterRequete(exchange, "POST")) return;
+
                 try {
                     // Lire le JSON reçu
                     String content = new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
