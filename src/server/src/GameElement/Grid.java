@@ -42,8 +42,9 @@ public class Grid {
     /**
      * Constructeur privé.
      *
-     * @param height Hauteur de la grille.
-     * @param width  Largeur de la grille.
+     * @param height   Hauteur de la grille.
+     * @param width    Largeur de la grille.
+     * @param cellSize Taille des cellules à l'affichage.
      */
     private Grid(int height, int width, double cellSize) {
         this.height = height;
@@ -57,8 +58,9 @@ public class Grid {
     /**
      * Initialise la grille.
      *
-     * @param height Hauteur de la grille.
-     * @param width  Largeur de la grille.
+     * @param height   Hauteur de la grille.
+     * @param width    Largeur de la grille.
+     * @param cellSize Taille des cellules à l'affichage.
      */
     public static synchronized void init(int height, int width, double cellSize) {
         if (instance == null) {
@@ -94,6 +96,7 @@ public class Grid {
      */
     public void addElement(int x, int y, Element elt) {
         checkCoordinates(x, y);
+        checkElementNull(elt);
 
         Coordinate coordinates = new Coordinate(x, y);
         if (!elements.containsKey(coordinates)) {
@@ -112,7 +115,11 @@ public class Grid {
     public void removeElement(int x, int y, Element elt) {
         checkCoordinates(x, y);
         checkElementAt(x, y, elt);
-        elements.get(new Coordinate(x, y)).remove(elt);
+
+        Coordinate coordinates = new Coordinate(x, y);
+        elements.get(coordinates).remove(elt);
+        // Si il n'y a plus d'element aux coordonnées, on supprime l'entrée
+        if (elements.get(coordinates).isEmpty()) elements.remove(coordinates);
     }
 
     /**
@@ -131,7 +138,7 @@ public class Grid {
         if (listElt == null) {
             return new ArrayList<>();
         }
-        return listElt;
+        return new ArrayList<>(listElt); // Renvoie une nouvelle liste pour empêcher les effets de bord
     }
 
     /**
@@ -227,6 +234,56 @@ public class Grid {
         }
     }
 
+    /**
+     * Retourne la couleur de fond d'une case.
+     *
+     * @param x Coordonnée x de la case
+     * @param y Coordonnée y de la case
+     * @return Couleur de fond de la case
+     */
+    public Color getBackgroundColor(int x, int y) {
+        return backgroundColor[x][y];
+    }
+
+    /**
+     * Retourne l'image de fond d'une case.
+     *
+     * @param x Coordonnée x de la case
+     * @param y Coordonnée y de la case
+     * @return Image de fond de la case
+     */
+    public Image getBackgroundImage(int x, int y){
+        return backgroundImage[x][y];
+    }
+
+    // === Autres Guetter ===
+
+    /**
+     * Retourne la hauteur de la grille.
+     *
+     * @return Hauteur de la grille
+     */
+    public int getHeight() {
+        return height;
+    }
+
+    /**
+     * Retourne la largeur de la grille.
+     *
+     * @return Largeur de la grille
+     */
+    public int getWidth() {
+        return width;
+    }
+
+    /**
+     * Retourne la taille des cellules à l'affichage.
+     *
+     * @return Taille des cellules
+     */
+    public double getCellSize() {
+        return cellSize;
+    }
 
     // === Methode de vérification ===
 
@@ -272,6 +329,18 @@ public class Grid {
     private void checkCoordinates(int x, int y) {
         if (x < 0 || x >= width || y < 0 || y >= height) {
             throw new IllegalArgumentException("Coordonnées en dehors de la grille : (" + x + ", " + y + ")");
+        }
+    }
+
+    /**
+     * Vérifie que l'élément n'est pas null.
+     *
+     * @param elt Élément à vérifier
+     * @throws NullPointerException Si l'élément est null
+     */
+    private void checkElementNull (Element elt){
+        if (elt == null){
+            throw new NullPointerException("L'élément "+ elt + " est null");
         }
     }
 }
