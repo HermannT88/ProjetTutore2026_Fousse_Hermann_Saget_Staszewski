@@ -1,9 +1,7 @@
 package HTTPServer;
 
-import com.google.gson.Gson;
-import com.google.gson.JsonArray;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
+import CompilationPackage.Compilation;
+import com.google.gson.*;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 
@@ -33,14 +31,16 @@ public class HttpServerManager {
         return false;
     }
 
+
+    /**
+     * Méthode qui va lancer le serveur http, elle dispose de tous les handpoints
+     * @throws IOException
+     */
     public static void start() throws IOException {
 
         HttpServer server = HttpServer.create(new InetSocketAddress(5457), 0);
 
-
-
-
-
+        // Handpoint permettant la récupération de tous les projets de l'utilisateur
         server.createContext("/projects", exchange -> {
 
             if (!accepterRequete(exchange, "GET")) return;
@@ -101,6 +101,7 @@ public class HttpServerManager {
             }
         });
 
+        // Handpoint permettant de sauvegarder un projet
         server.createContext("/save", exchange -> {
             if (!accepterRequete(exchange, "POST")) return;
             try {
@@ -148,7 +149,7 @@ public class HttpServerManager {
                         null
                 );
 
-                String response = "Erreur lors de l'enregistrement du projet";
+                String response = gson.toJson(resultat);
                 exchange.sendResponseHeaders(500, 0);
                 try (var writer = new OutputStreamWriter(exchange.getResponseBody(), StandardCharsets.UTF_8)) {writer.write(response);  }
             } finally {
@@ -156,6 +157,67 @@ public class HttpServerManager {
             }
         });
 
+        // Handpoint permettant de compiler un projet
+        server.createContext("/compile", exchange -> {
+            if (!accepterRequete(exchange, "POST")) return;
+            try {
+                // Lire le JSON reçu
+                String content = new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
+                JsonObject request = JsonParser.parseString(content).getAsJsonObject();
+                JsonObject project = request.getAsJsonObject("project");
+
+                // Récupérer les blueprints
+                JsonArray blueprints = project.getAsJsonArray("blueprints");
+
+                // Parcourir tous les blueprints
+                for (JsonElement element : blueprints) {
+
+                    JsonObject blueprint = element.getAsJsonObject();
+
+                    // Récupérer les noeuds du blueprint
+                    JsonArray noeuds = blueprint.getAsJsonArray("noeuds");
+
+                    if (noeuds == null || noeuds.isEmpty()) {
+                        throw new Exception("Le blueprint " + blueprint.get("name").getAsString() + " ne contient aucun noeud");
+                    }
+
+                    // Compiler le blueprint
+                    Compilation compilation = new Compilation(noeuds);
+                    compilation.ecrireCode();
+                }
+
+                // Compilation réussie
+                Response resultat = new Response(
+                        200,
+                        null,
+                        false,
+                        "Compilation réussie"
+                );
+
+                String response = gson.toJson(resultat);
+                exchange.sendResponseHeaders(500, 0);
+                try (var writer = new OutputStreamWriter(exchange.getResponseBody(), StandardCharsets.UTF_8)) {writer.write(response);  }
+
+            }catch (Exception e){
+                exchange.sendResponseHeaders(404, -1);
+
+                Response resultat = new Response(
+                        501,
+                        "Echec de la compilation",
+                        true,
+                        null
+
+                );
+
+                String response = gson.toJson(resultat);
+                exchange.sendResponseHeaders(500, 0);
+                try (var writer = new OutputStreamWriter(exchange.getResponseBody(), StandardCharsets.UTF_8)) {writer.write(response);  }
+
+            }finally {
+                exchange.close();
+            }
+
+        });
 
         server.start();
     }
