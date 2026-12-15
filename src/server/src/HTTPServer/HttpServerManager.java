@@ -97,6 +97,6 @@ public class HttpServerManager {
             }
         });
 
-
+        server.start();
     }
 }
