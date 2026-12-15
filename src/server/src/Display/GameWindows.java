@@ -2,6 +2,7 @@ package Display;
 
 import GameElement.Element;
 import GameElement.Grid;
+import GameElement.TestElement;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
@@ -141,12 +142,16 @@ public class GameWindows extends Application {
 
     @Override
     public void init() {
-        Grid.init(25, 10, 20);
+        Grid.init(10, 20, 30);
         this.grid = Grid.getInstance();
 
         grid.setColorBackground(0, 2, Color.BLACK);
 
-        grid.fillColorBackground(1, 3, 9, 8, Color.RED);
+        grid.fillColorBackground(1, 3, 5, 8, Color.RED);
+
+        TestElement elt = new TestElement();
+
+        grid.addElement(5,4, elt);
 
         setGameName("Tetris");
     }
