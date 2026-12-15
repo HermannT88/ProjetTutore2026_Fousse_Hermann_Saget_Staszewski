@@ -117,9 +117,9 @@ public class HttpServerManager {
 
                     Response resultat = new Response(
                             201,
-                            "",
+                            "Projet enregistré avec succès",
                             false,
-                            projet
+                            null
                     );
 
 
