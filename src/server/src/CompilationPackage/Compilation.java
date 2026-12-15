@@ -10,8 +10,8 @@ import com.google.gson.*;
 
 public class Compilation {
 
-    String filePath;
-    ArrayList<Node> trees; // Noeuds à la racine du blueprint
+    private String filePath;
+    private ArrayList<Node> trees; // Noeuds à la racine du blueprint
 
     /**
      * Constructeur de la classe compilation
@@ -34,6 +34,8 @@ public class Compilation {
      * Méthdoe pour construire l'arbre de noeuds à partir du JSON
      */
     public void construireArbre() {
+
+        trees.clear();
 
         JsonArray JsonNodes = getJsonElements();
         if (JsonNodes == null) return;
