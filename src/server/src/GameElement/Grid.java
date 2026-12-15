@@ -63,21 +63,30 @@ public class Grid {
      * @param width    Largeur de la grille.
      * @param cellSize Taille des cellules à l'affichage.
      */
+    /**
+     * Initialise la grille.
+     *
+     * @param height   Hauteur de la grille.
+     * @param width    Largeur de la grille.
+     * @param cellSize Taille des cellules à l'affichage.
+     * @throws IllegalStateException    Si la grille a déjà été initialisée.
+     * @throws IllegalArgumentException Si l'une des dimensions est inférieure ou égale à 0.
+     */
     public static synchronized void init(int height, int width, double cellSize) {
-        if (instance == null) {
-            if (height <= 0) {
-                throw new IllegalArgumentException("La hauteur de la grille doit être supérieur à 0");
-            }
-            if (width <= 0) {
-                throw new IllegalArgumentException("La largeur de la grille doit être supérieur à 0");
-            }
-            if (cellSize <= 0) {
-                throw new IllegalArgumentException("La largeur de la grille doit être supérieur à 0");
-            }
-            instance = new Grid(height, width, cellSize);
+        if (instance != null) {
+            throw new IllegalStateException("Grid a déjà été initialisée.");
         }
+        if (height <= 0) {
+            throw new IllegalArgumentException("La hauteur de la grille doit être supérieure à 0");
+        }
+        if (width <= 0) {
+            throw new IllegalArgumentException("La largeur de la grille doit être supérieure à 0");
+        }
+        if (cellSize <= 0) {
+            throw new IllegalArgumentException("La taille des cellules doit être supérieure à 0");
+        }
+        instance = new Grid(height, width, cellSize);
     }
-
     /**
      * Récupère une instance si la grille est déjà initialisée.
      *
