@@ -18,6 +18,41 @@ public abstract class Element {
     private Image image;
 
     /**
+     * Constructeur avec une couleur
+     *
+     * @param col Couleur de fond
+     * @param gridH Hauteur de l'élément
+     */
+    public Element(int gridH, Color col ) {
+        this.color = col;
+        this.gridHeight = gridH;
+    }
+
+    /**
+     * Constructeur avec une image
+     *
+     * @param img Couleur de fond
+     * @param gridH Hauteur de l'élément
+     */
+    public Element( int gridH, Image img) {
+        this.image = img;
+        this.gridHeight = gridH;
+    }
+
+    /**
+     * Constructeur avec une couleur et image
+     *
+     * @param col Couleur de fond
+     * @param img Couleur de fond
+     * @param gridH Hauteur de l'élément
+     */
+    public Element(int gridH, Color col, Image img) {
+        this.gridHeight = gridH;
+        this.color = col;
+        this.image = img;
+    }
+
+    /**
      * Retourne l'image de texture de l'élément.
      *
      * @return L'image de texture.
