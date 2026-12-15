@@ -88,6 +88,15 @@ export class Api {
 			blueprints: blueprints.map(({ name, variables, noeuds }) => ({ name, variables, noeuds }))
 		});
 	}
+
+	// pour endpoint compile
+	compileProject(blueprints: any[]) {
+		return this.postData('compile', {
+			project: {
+				blueprints
+			}
+		});
+	}
 }
 
 export const api = new Api();

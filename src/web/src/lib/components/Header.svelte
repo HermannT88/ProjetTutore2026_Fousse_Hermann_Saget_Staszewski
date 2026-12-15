@@ -4,6 +4,7 @@
 	import ContextMenu, { Item, Divider } from 'svelte-contextmenu';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
+	import { api } from '#lib/services/api.ts';
 
 	interface Props {
 		project: ProjectData | undefined;
@@ -25,11 +26,25 @@
 		myMenu?.createHandler()(e);
 	}
 
-	function compileProject() {
+
+	async function compileProject() {
 		if (!project) return;
-		// TODO : ENVOYER UNE REQUETE AU SERVEUR POUR COMPILER LE PROJET ACTUELLEMENT OUVERT
-		const currentProjectId = project.id;
-	}
+
+		const blueprints = project.blueprints.map((bp) => ({
+			name: bp.name,
+			noeuds: bp.noeuds.map((node) => ({
+				id: node.id,
+				type: node.type,
+				params: node.params ?? [],
+				return: node.return ?? [],
+				children: Object.values(node.children)
+					.flat()
+					.map((port) => ({ nodeid: port.nodeid }))
+			}))
+		}));
+
+		const res = await api.compileProject(blueprints);
+}
 </script>
 
 <header

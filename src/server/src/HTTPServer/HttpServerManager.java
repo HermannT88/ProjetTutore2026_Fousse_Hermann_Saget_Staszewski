@@ -171,7 +171,6 @@ public class HttpServerManager {
 
                 // Parcourir tous les blueprints
                 for (JsonElement element : blueprints) {
-
                     JsonObject blueprint = element.getAsJsonObject();
 
                     // Récupérer les noeuds du blueprint
@@ -189,35 +188,37 @@ public class HttpServerManager {
                 // Compilation réussie
                 Response resultat = new Response(
                         200,
-                        null,
+                        "Compilation réussie",
                         false,
                         "Compilation réussie"
                 );
 
                 String response = gson.toJson(resultat);
-                exchange.sendResponseHeaders(500, 0);
-                try (var writer = new OutputStreamWriter(exchange.getResponseBody(), StandardCharsets.UTF_8)) {writer.write(response);  }
+                byte[] bytes = response.getBytes(StandardCharsets.UTF_8);
+                exchange.getResponseHeaders().set("Content-Type", "application/json; charset=UTF-8");
+                exchange.sendResponseHeaders(200, bytes.length);
+                exchange.getResponseBody().write(bytes);
 
-            }catch (Exception e){
-                exchange.sendResponseHeaders(404, -1);
-
+            } catch (Exception e) {
+                e.printStackTrace();
                 Response resultat = new Response(
-                        501,
-                        "Echec de la compilation",
+                        500,
+                        e.getMessage() != null ? e.getMessage() : "Echec de la compilation",
                         true,
                         null
-
                 );
 
                 String response = gson.toJson(resultat);
-                exchange.sendResponseHeaders(500, 0);
-                try (var writer = new OutputStreamWriter(exchange.getResponseBody(), StandardCharsets.UTF_8)) {writer.write(response);  }
+                byte[] bytes = response.getBytes(StandardCharsets.UTF_8);
+                exchange.getResponseHeaders().set("Content-Type", "application/json; charset=UTF-8");
+                exchange.sendResponseHeaders(500, bytes.length);
+                exchange.getResponseBody().write(bytes);
 
-            }finally {
+            } finally {
                 exchange.close();
             }
-
         });
+
 
         server.start();
     }
