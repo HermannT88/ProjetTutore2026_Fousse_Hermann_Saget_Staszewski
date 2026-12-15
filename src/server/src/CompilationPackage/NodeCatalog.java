@@ -1,11 +1,13 @@
 package CompilationPackage;
 
+import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
+import java.util.HashSet;
 import java.util.Set;
 
 /** 
@@ -13,13 +15,34 @@ import java.util.Set;
  */
 public final class NodeCatalog {
     // Tous les les noeuds dispos dans le logiciel sont définis dans le fichier nodes.json
-    public static final Set<String> TYPES = loadTypes();
+    private static final JsonObject NODES = loadNodes();
+    public static final Set<String> TYPES = Set.copyOf(NODES.keySet());
+
+    /**
+     * @param type Type du noeud dans le catalogue.
+     * @param inputs Vrai pour les entrées, faux pour les sorties.
+     * @return Les identifiants des ports d'exécution du noeud.
+     */
+    static Set<String> executionPorts(String type, boolean inputs) {
+        JsonObject noeud = NODES.getAsJsonObject(type);
+        var ports = noeud.getAsJsonArray(inputs ? "inputs" : "outputs");
+        Set<String> ids = new HashSet<>();
+
+        // On garde seulement les ports d'exécution
+        for (var element : ports) {
+            JsonObject port = element.getAsJsonObject();
+            if (port.get("kind").getAsString().equals("BLOC")) {
+                ids.add(port.get("id").getAsString());
+            }
+        }
+        return Set.copyOf(ids);
+    }
 
     /**
      * Charge tout les noeuds à partir du JSON
-     * @return L'ensemble des types de noeuds.
+     * @return Les définitions des noeuds par type.
      */
-    private static Set<String> loadTypes() {
+    private static JsonObject loadNodes() {
         // Lis le fichier JSON
         var stream = NodeCatalog.class.getResourceAsStream("/blueprint/nodes.json");
         if (stream == null) {
@@ -28,9 +51,7 @@ public final class NodeCatalog {
 
         // lis le fichier
         try (var r = new InputStreamReader(stream, StandardCharsets.UTF_8)) {
-            // JSON est un dict, et comme tout les noeuds sont définis à la racine du JSON, on prend
-            // seulement toutes les clés du dict pour avoir la liste des noeuds. (keySet)
-            return Set.copyOf(JsonParser.parseReader(r).getAsJsonObject().keySet());
+            return JsonParser.parseReader(r).getAsJsonObject();
         } catch (IOException e) {
             throw new UncheckedIOException("Impossible de lire le catalogue des noeuds", e);
         }

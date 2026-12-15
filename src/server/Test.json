@@ -4,7 +4,9 @@
             {
                 "id": "0",
                 "type": "ON_START",
-                "children": [{ "nodeid": "1" }]
+                "children": {
+                    "next": [{ "nodeid": "1", "port": "exec" }]
+                }
             },
             {
                 "id": "1",
@@ -17,7 +19,10 @@
                     }
                 ],
                 "return": [],
-                "children": [{ "nodeid": "2" }, { "nodeid": "3" }]
+                "children": {
+                    "true": [{ "nodeid": "2", "port": "exec" }],
+                    "false": [{ "nodeid": "3", "port": "exec" }]
+                }
             },
             {
                 "id": "2",
@@ -30,7 +35,7 @@
                     }
                 ],
                 "return": [],
-                "children": []
+                "children": {}
             },
             {
                 "id": "3",
@@ -43,7 +48,7 @@
                     }
                 ],
                 "return": [],
-                "children": []
+                "children": {}
             }
         ]
     }

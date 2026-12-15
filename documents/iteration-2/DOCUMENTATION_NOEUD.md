@@ -37,7 +37,9 @@ Par exemple, voilà la définition du `IF` :
 
 ## Le JSON d'un projet
 
-Le projet garde dans `noeuds` les blocs que l'utilisateur a placés, avec leur `id`, leur `type` et les valeurs saisies dans `params`. Il garde les fils dans `connections`. Un fil part d'une sortie (`from`) et arrive à une entrée (`to`). De chaque côté, on indique l'identifiant du noeud (`nodeid`) et celui du port (`port`).
+Le projet garde dans `noeuds` les blocs que l'utilisateur a placés, avec leur `id`, leur `type` et les valeurs saisies dans `params`. Chaque noeud garde ses fils dans `children`. Les clés correspondent à ses ports de sortie. Pour chaque sortie, on indique la liste des entrées reliées avec l'id du noeud d'arrivée (`nodeid`) et celui de son entrée (`port`). On laisse `children` à `{}` quand aucun fil ne part du noeud.
+
+Par exemple, pour savoir ce qu'on fait si la condition est vraie, on regarde directement `children.true` sur le `IF`. On y retrouve l'entrée `exec` du noeud `3`. Pour les données, c'est le même principe. La sortie `result` de la comparaison alimente l'entrée `condition` du `IF`. Une sortie de données pourra alimenter plusieurs entrées, d'où la liste de destinations.
 
 Dans cet exemple, au démarrage, on compare `3` et `5`, puis on affiche un message selon le résultat :
 
@@ -45,32 +47,40 @@ Dans cet exemple, au démarrage, on compare `3` et `5`, puis on affiche un messa
 {
     "blueprint": {
         "noeuds": [
-            { "id": "0", "type": "ON_START" },
-            { "id": "1", "type": "IF" },
+            {
+                "id": "0",
+                "type": "ON_START",
+                "children": { "next": [{ "nodeid": "1", "port": "exec" }] }
+            },
+            {
+                "id": "1",
+                "type": "IF",
+                "children": {
+                    "true": [{ "nodeid": "3", "port": "exec" }],
+                    "false": [{ "nodeid": "4", "port": "exec" }]
+                }
+            },
             {
                 "id": "2",
                 "type": "LESS_THAN",
                 "params": [
                     { "name": "left", "type": "number", "value": "3" },
                     { "name": "right", "type": "number", "value": "5" }
-                ]
+                ],
+                "children": { "result": [{ "nodeid": "1", "port": "condition" }] }
             },
             {
                 "id": "3",
                 "type": "DISPLAY_VALUE",
-                "params": [{ "name": "value", "type": "string", "value": "Plus petit" }]
+                "params": [{ "name": "value", "type": "string", "value": "Plus petit" }],
+                "children": {}
             },
             {
                 "id": "4",
                 "type": "DISPLAY_VALUE",
-                "params": [{ "name": "value", "type": "string", "value": "Plus grand ou égal" }]
+                "params": [{ "name": "value", "type": "string", "value": "Plus grand ou égal" }],
+                "children": {}
             }
-        ],
-        "connections": [
-            { "from": { "nodeid": "0", "port": "next" }, "to": { "nodeid": "1", "port": "exec" } },
-            { "from": { "nodeid": "2", "port": "result" }, "to": { "nodeid": "1", "port": "condition" } },
-            { "from": { "nodeid": "1", "port": "true" }, "to": { "nodeid": "3", "port": "exec" } },
-            { "from": { "nodeid": "1", "port": "false" }, "to": { "nodeid": "4", "port": "exec" } }
         ]
     }
 }

@@ -6,10 +6,11 @@ import GenerationJava.Enum.VariableType;
 import GenerationJava.NodeBuildError;
 
 import java.util.ArrayList;
+import java.util.Map;
 
 public class PrintGeneration implements GenrationStrategy {
     @Override
-    public String generateJava(ArrayList<Node> children,ArrayList<InputOutput> param) {
+    public String generateJava(Map<String, Node> children, ArrayList<InputOutput> param) {
             if(param.size()==1){
                 StringBuilder code = new StringBuilder();
                 // Je récupère le param à print
@@ -20,10 +21,9 @@ public class PrintGeneration implements GenrationStrategy {
                 }
 
                 code.append("System.out.println(" + value  +");");
-                // Parcours des enfants potentiels
-                for(Node node : children){
-                    code.append(node.generateJava());
-                }
+                // On continue après l'affichage seulement si la sortie next est reliée
+                Node next = children.get("next");
+                if (next != null) code.append(next.generateJava());
                 return code.toString();
             }else{
                 throw new NodeBuildError("Mauvaise construction du bloc print");
