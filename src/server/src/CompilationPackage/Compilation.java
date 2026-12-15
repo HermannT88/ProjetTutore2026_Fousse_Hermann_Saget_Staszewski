@@ -3,6 +3,7 @@ package CompilationPackage;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
 
 import GenerationJava.*;
 import GenerationJava.Strategy.GenrationStrategy;
@@ -91,7 +92,7 @@ public class Compilation {
     }
 
     /**
-     * Méthode qui va trouver les enfants des noeuds et modifieur leur liste d'enfant
+     * Associe chaque sortie d'exécution au noeud suivant.
      * @param JsonNodes les noeuds sous formes de JSON
      * @param nodes Liste des noeuds concrets
      */
@@ -102,7 +103,7 @@ public class Compilation {
         Gson gson = new Gson();
 
         // Les noeuds Java et ceux du JSON sont dans le même ordre
-        var indices = new java.util.HashMap<String, Integer>();
+        var indices = new HashMap<String, Integer>();
         for (int i = 0; i < nodes.size(); i++) {
             String id = nodes.get(i).getId();
             if (indices.put(id, i) != null) {
@@ -120,17 +121,14 @@ public class Compilation {
             // Chaque clé de children correspond à une sortie du noeud
             JsonObject children = noeud.getAsJsonObject("children");
             var sorties = NodeCatalog.executionPorts(noeud.get("type").getAsString(), false);
+            var childrenNodes = new HashMap<String, Node>();
             for (String port : children.keySet()) {
                 if (!sorties.contains(port) || !children.get(port).isJsonArray()) {
                     throw new NodeBuildError("Sortie d'exécution non prise en charge : " + id + "." + port);
                 }
-            }
 
-            // On suit l'ordre du catalogue pour que le IF reçoive toujours vrai puis faux
-            ArrayList<Node> childrenNodes = new ArrayList<>();
-            for (String port : sorties) {
                 JsonArray destinations = children.getAsJsonArray(port);
-                if (destinations == null || destinations.isEmpty()) continue;
+                if (destinations.isEmpty()) continue;
                 if (destinations.size() > 1) {
                     throw new NodeBuildError("Plusieurs connexions sur la sortie " + id + "." + port);
                 }
@@ -145,7 +143,7 @@ public class Compilation {
                 if (!NodeCatalog.executionPorts(type, true).contains(cible.port())) {
                     throw new NodeBuildError("Destination invalide pour la sortie " + id + "." + port);
                 }
-                childrenNodes.add(nodes.get(index));
+                childrenNodes.put(port, nodes.get(index));
             }
             nodes.get(i).setChildren(childrenNodes);
         }

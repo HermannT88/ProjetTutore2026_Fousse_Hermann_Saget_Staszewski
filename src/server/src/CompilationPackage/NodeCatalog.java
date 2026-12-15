@@ -7,8 +7,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
 import java.util.Set;
 
 /** 
@@ -22,21 +21,21 @@ public final class NodeCatalog {
     /**
      * @param type Type du noeud dans le catalogue.
      * @param inputs Vrai pour les entrées, faux pour les sorties.
-     * @return Les identifiants des ports d'exécution dans l'ordre du catalogue.
+     * @return Les identifiants des ports d'exécution du noeud.
      */
-    static List<String> executionPorts(String type, boolean inputs) {
+    static Set<String> executionPorts(String type, boolean inputs) {
         JsonObject noeud = NODES.getAsJsonObject(type);
         var ports = noeud.getAsJsonArray(inputs ? "inputs" : "outputs");
-        List<String> ids = new ArrayList<>();
+        Set<String> ids = new HashSet<>();
 
-        // On garde seulement les ports d'exécution dans l'ordre du JSON (vrai puis faux pour le IF)
+        // On garde seulement les ports d'exécution
         for (var element : ports) {
             JsonObject port = element.getAsJsonObject();
             if (port.get("kind").getAsString().equals("BLOC")) {
                 ids.add(port.get("id").getAsString());
             }
         }
-        return List.copyOf(ids);
+        return Set.copyOf(ids);
     }
 
     /**

@@ -3,6 +3,8 @@ package CompilationPackage;
 import GenerationJava.Strategy.GenrationStrategy;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 // Classe qui représente les noeuds de l'arbre
 
@@ -12,7 +14,7 @@ public class Node {
     private GenrationStrategy type; // Le type de bloc auquel correspond le noeud
     private ArrayList<InputOutput> inputs; // Les parametres d'entrés du noeud
     private ArrayList<InputOutput> outputs; // Les retours possible d'un bloc de code
-    private ArrayList<Node> children; // Les blueprints suivant dans le code
+    private Map<String, Node> children; // Chaque sortie d'exécution reliée donne le noeud suivant
 
 
     /**
@@ -27,7 +29,7 @@ public class Node {
         this.type = type;
         this.inputs = inputs;
         this.outputs = outputs;
-        this.children = new ArrayList<Node>();
+        this.children = new HashMap<>();
     }
 
     /**
@@ -44,17 +46,17 @@ public class Node {
     }
 
     /**
-     * Getter de la liste des enfants du noeud
-     * @return la liste d'enfants
+     * Getter de la table des enfants du noeud
+     * @return les enfants par port de sortie
      */
-    public ArrayList<Node> getEnfants(){
+    public Map<String, Node> getEnfants(){
         return this.children;
     }
 
     /**
-     * Setter de la liste des enfants du noeud
+     * Setter de la table des enfants du noeud
      */
-    public void setChildren(ArrayList<Node> children) {
+    public void setChildren(Map<String, Node> children) {
         this.children = children;
     }
 
