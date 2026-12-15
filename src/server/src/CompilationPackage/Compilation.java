@@ -12,13 +12,23 @@ public class Compilation {
 
     private String filePath;
     private ArrayList<Node> trees; // Noeuds à la racine du blueprint
+    private JsonArray jsonNodes;
 
     /**
-     * Constructeur de la classe compilation
+     * Constructeur de la classe compilation avec un chemin de fichier
      * @param filePath le chemin du fichier
      */
     public Compilation(String filePath) {
         this.filePath = filePath;
+        trees = new ArrayList<>();
+    }
+
+    /**
+     * Constructeur de la classe compilation avec les noeuds sous forme de json
+     * @param jsonNodes
+     */
+    public Compilation(JsonArray jsonNodes) {
+        this.jsonNodes = jsonNodes;
         trees = new ArrayList<>();
     }
 
@@ -35,10 +45,17 @@ public class Compilation {
      */
     public void construireArbre() {
 
-        trees.clear();
+        JsonArray JsonNodes;
+        if (this.jsonNodes != null) {
+            JsonNodes = this.jsonNodes;
+        } else {
+            JsonNodes = getJsonElements();
+        }
 
-        JsonArray JsonNodes = getJsonElements();
-        if (JsonNodes == null) return;
+        trees.clear();
+        if (JsonNodes == null) {
+            return;
+        }
 
         ArrayList<Node> nodes = new ArrayList<>();
 
