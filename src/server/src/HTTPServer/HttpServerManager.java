@@ -33,14 +33,16 @@ public class HttpServerManager {
         return false;
     }
 
+
+    /**
+     * Méthode qui va lancer le serveur http, elle dispose de tous les handpoints
+     * @throws IOException
+     */
     public static void start() throws IOException {
 
         HttpServer server = HttpServer.create(new InetSocketAddress(5457), 0);
 
-
-
-
-
+        // Handpoint permettant la récupération de tous les projets de l'utilisateur
         server.createContext("/projects", exchange -> {
 
             if (!accepterRequete(exchange, "GET")) return;
@@ -101,6 +103,7 @@ public class HttpServerManager {
             }
         });
 
+        // Handpoint permettant de sauvegarder un projet
         server.createContext("/save", exchange -> {
             if (!accepterRequete(exchange, "POST")) return;
             try {
@@ -156,6 +159,21 @@ public class HttpServerManager {
             }
         });
 
+        // Handpoint permettant de compiler un projet
+        server.createContext("/compile", exchange -> {
+            try {
+                // Lire le JSON reçu
+                String content = new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
+
+                // Récupérer le json du blueprint
+                JsonObject blueprint = JsonParser.parseString(content).getAsJsonObject();
+            }catch (Exception e){
+                exchange.sendResponseHeaders(404, -1);
+            }finally {
+                exchange.close();
+            }
+
+        });
 
         server.start();
     }
