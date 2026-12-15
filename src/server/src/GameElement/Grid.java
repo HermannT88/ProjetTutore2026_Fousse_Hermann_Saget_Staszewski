@@ -173,10 +173,9 @@ public class Grid {
 
         checkCoordinates(toX, toY);
 
-        addElement(toX, toY, elt);
         removeElement(fromX, fromY, elt);
+        addElement(toX, toY, elt);
     }
-
     // === Gestion du fond ===
 
     /**
@@ -315,11 +314,14 @@ public class Grid {
      * @return si l'élément est présent aux coordonnées
      */
     private boolean isAtCoordinates(int x, int y, Element elt) {
+        Coordinate coordinates = new Coordinate(x, y);
         // On vérifie d'abord si la clef est présente (si non l'élement ne peux pas être à ces coordonnées)
-        if (elements.containsKey(new Coordinate(x, y))) {
-            // Si la clef est présente on regarde si oui ou non le tableau aux coordonnées contient l'élement
-            //(On ne peux pas verifier en une fois car si la clef n'existe pas, null.contains(elt) renvoi une exception)
-            return elements.get(new Coordinate(x, y)).contains(elt);
+        if (elements.containsKey(coordinates)) {
+            for (Element e : elements.get(coordinates)) {
+                if (e == elt) {
+                    return true;
+                }
+            }
         }
         return false;
     }
