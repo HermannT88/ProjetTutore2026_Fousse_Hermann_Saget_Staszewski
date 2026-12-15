@@ -97,30 +97,57 @@ public class Compilation {
      */
     private static void trouverEnfants(JsonArray JsonNodes, ArrayList<Node> nodes) {
 
-        int countElt = 0;
+        // Une destination contient l'id du noeud suivant et son port d'entrée
+        record Destination(String nodeid, String port) {}
+        Gson gson = new Gson();
 
-        for (JsonElement element : JsonNodes) {
-
-            // Je récupère les id des enfants
-            ArrayList childrenIds = new Gson().fromJson(element.getAsJsonObject().get("children"), ArrayList.class);
-            ArrayList<Node> childrenNodes = new ArrayList<>();
-            System.out.println("ID du noeud : " + nodes.get(countElt).getId());
-            System.out.println("IDs des enfants : " + childrenIds);
-            // Pour chaque élément de la liste d'id, j'ajoute le noeud correspondant
-            if (childrenIds != null) {
-                childrenIds.stream().forEach(id -> {
-                    String childId = ((JsonObject) new Gson().toJsonTree(id)).get("nodeid").getAsString();
-                    // Je filtre pour trouver le noeud avec cet id
-                    nodes.stream()
-                            .filter(currentNode -> childId.equals(currentNode.getId()))
-                            .findFirst()
-                            .ifPresent(childrenNodes::add);
-                });
-                nodes.get(countElt).setChildren(childrenNodes);
-            } else {
-                nodes.get(countElt).setChildren(new ArrayList<>());
+        // Les noeuds Java et ceux du JSON sont dans le même ordre
+        var indices = new java.util.HashMap<String, Integer>();
+        for (int i = 0; i < nodes.size(); i++) {
+            String id = nodes.get(i).getId();
+            if (indices.put(id, i) != null) {
+                throw new NodeBuildError("Identifiant de noeud en double : " + id);
             }
-            countElt++;
+        }
+
+        for (int i = 0; i < JsonNodes.size(); i++) {
+            JsonObject noeud = JsonNodes.get(i).getAsJsonObject();
+            String id = nodes.get(i).getId();
+            if (!noeud.has("children") || !noeud.get("children").isJsonObject()) {
+                throw new NodeBuildError("Le noeud " + id + " doit avoir un objet children");
+            }
+
+            // Chaque clé de children correspond à une sortie du noeud
+            JsonObject children = noeud.getAsJsonObject("children");
+            var sorties = NodeCatalog.executionPorts(noeud.get("type").getAsString(), false);
+            for (String port : children.keySet()) {
+                if (!sorties.contains(port) || !children.get(port).isJsonArray()) {
+                    throw new NodeBuildError("Sortie d'exécution non prise en charge : " + id + "." + port);
+                }
+            }
+
+            // On suit l'ordre du catalogue pour que le IF reçoive toujours vrai puis faux
+            ArrayList<Node> childrenNodes = new ArrayList<>();
+            for (String port : sorties) {
+                JsonArray destinations = children.getAsJsonArray(port);
+                if (destinations == null || destinations.isEmpty()) continue;
+                if (destinations.size() > 1) {
+                    throw new NodeBuildError("Plusieurs connexions sur la sortie " + id + "." + port);
+                }
+
+                // On retrouve l'enfant par son id puis on vérifie son port d'entrée
+                Destination cible = gson.fromJson(destinations.get(0), Destination.class);
+                Integer index = cible == null ? null : indices.get(cible.nodeid());
+                if (index == null) {
+                    throw new NodeBuildError("Enfant introuvable pour la sortie " + id + "." + port);
+                }
+                String type = JsonNodes.get(index).getAsJsonObject().get("type").getAsString();
+                if (!NodeCatalog.executionPorts(type, true).contains(cible.port())) {
+                    throw new NodeBuildError("Destination invalide pour la sortie " + id + "." + port);
+                }
+                childrenNodes.add(nodes.get(index));
+            }
+            nodes.get(i).setChildren(childrenNodes);
         }
     }
 
