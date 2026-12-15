@@ -97,7 +97,7 @@ public class HttpServerManager {
                 // Lire le JSON reçu
                 String content = new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
 
-                // Récupérer l'id du projet
+                // Récupérer le nom du projet
                 JsonObject projet = JsonParser.parseString(content).getAsJsonObject();
                 String name = projet.get("name").getAsString();
 
@@ -117,9 +117,9 @@ public class HttpServerManager {
 
                 Response resultat = new Response(
                         201,
-                        "",
+                        null,
                         false,
-                        projet
+                        "Projet enregistré avec succès"
                 );
 
 
