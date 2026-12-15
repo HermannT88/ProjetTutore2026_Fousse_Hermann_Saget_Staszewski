@@ -1,7 +1,8 @@
 package GameElement;
 
-import javafx.scene.paint.Color;
 import javafx.scene.image.Image;
+import javafx.scene.paint.Color;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -242,6 +243,7 @@ public class Grid {
      * @return Couleur de fond de la case
      */
     public Color getBackgroundColor(int x, int y) {
+        checkCoordinates(x, y);
         return backgroundColor[x][y];
     }
 
@@ -252,7 +254,8 @@ public class Grid {
      * @param y Coordonnée y de la case
      * @return Image de fond de la case
      */
-    public Image getBackgroundImage(int x, int y){
+    public Image getBackgroundImage(int x, int y) {
+        checkCoordinates(x, y);
         return backgroundImage[x][y];
     }
 
@@ -338,9 +341,9 @@ public class Grid {
      * @param elt Élément à vérifier
      * @throws NullPointerException Si l'élément est null
      */
-    private void checkElementNull (Element elt){
-        if (elt == null){
-            throw new NullPointerException("L'élément "+ elt + " est null");
+    private void checkElementNull(Element elt) {
+        if (elt == null) {
+            throw new NullPointerException("L'élément " + elt + " est null");
         }
     }
 }
