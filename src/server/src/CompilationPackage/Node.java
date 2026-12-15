@@ -16,6 +16,7 @@ public class Node {
     private ArrayList<InputOutput> outputs; // Les retours possible d'un bloc de code
     private Map<String, Node> children; // Chaque sortie d'exécution reliée donne le noeud suivant
 
+
     /**
      * Constructeur de la classe noeud
      * @param id
@@ -45,15 +46,15 @@ public class Node {
     }
 
     /**
-     * Getter de la liste des enfants du noeud
-     * @return la liste d'enfants
+     * Getter de la table des enfants du noeud
+     * @return les enfants par port de sortie
      */
     public Map<String, Node> getEnfants(){
         return this.children;
     }
 
     /**
-     * Setter de la liste des enfants du noeud
+     * Setter de la table des enfants du noeud
      */
     public void setChildren(Map<String, Node> children) {
         this.children = children;

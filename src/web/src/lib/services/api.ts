@@ -80,9 +80,13 @@ export class Api {
 		return this.getData('projects');
 	}
 
-	createProject({ id, name, date, variables }: ProjectData) {
-		// On envoie les données du projet que l'accueil récupère ensuite avec GET /projects
-		return this.postData('save', { id, name, date, variables });
+	createProject({ id, name, date, blueprints }: ProjectData) {
+		return this.postData('save', {
+			id,
+			name,
+			date,
+			blueprints: blueprints.map(({ name, variables, noeuds }) => ({ name, variables, noeuds }))
+		});
 	}
 }
 
