@@ -1,21 +1,44 @@
-import type { VariableType } from "./VariableType";
+import type { NodeType } from './NodeType';
+import type { VariableType } from './VariableType';
 
-export type ProjectData = Pick<Project, 'id' | 'name' | 'date' | 'variables'>;
+// représente une donnée en entrée ou en sortie d'un noeud
+type BlueprintParameter = { name: string; type: string; value: string };
+
+// représente le noeud d'un blueprint
+type BlueprintNode = {
+	id: string;
+	type: NodeType;
+	params?: BlueprintParameter[];
+	return?: BlueprintParameter[];
+	// Pour chaque sortie, on garde les entrées auxquelles elle est reliée
+	children: Record<string, BlueprintPort[]>;
+};
+
+// référence à un port d'un noeud dans le blueprint (ex: le port de sortie du noeud addition)
+type BlueprintPort = { nodeid: string; port: string };
+
+export class Blueprint {
+	noeuds: BlueprintNode[] = [];
+}
+
+// Nécessaire pour transmettre les données du projet entre le serveur et le client sans les méthodes de la classe Project
+export type ProjectData = Pick<Project, 'id' | 'name' | 'date' | 'variables' | 'blueprint'>;
 
 export class Project {
-    id: number;
-    name: string;
-    date: Date;
+	id: number;
+	name: string;
+	date: Date;
 
-    variables: Record<string, VariableType> = $state({});
+	variables: Record<string, VariableType> = $state({});
+	blueprint = new Blueprint();
 
-    constructor(nom: string, date: Date, id: number) {
-        this.name = nom;
-        this.date = date;
-        this.id = id;
-    }
+	constructor(nom: string, date: Date, id: number) {
+		this.name = nom;
+		this.date = date;
+		this.id = id;
+	}
 
-    setVariable(name: string, type: VariableType) {
-        this.variables[name] = type;
-    }
+	setVariable(name: string, type: VariableType) {
+		this.variables[name] = type;
+	}
 }

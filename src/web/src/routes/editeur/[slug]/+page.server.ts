@@ -18,7 +18,7 @@ export const load: PageServerLoad =  ({ params }) => {
     project.setVariable("var3", VariableType.BOOLEAN);
 
 	if (project) {
-		return { project: { ...project, variables: project.variables } };
+		return { project: { ...project, variables: project.variables, blueprint: { ...project.blueprint } } };
 	}
 
 	error(404, 'Not found');
