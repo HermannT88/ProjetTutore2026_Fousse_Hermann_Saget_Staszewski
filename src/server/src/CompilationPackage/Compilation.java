@@ -12,7 +12,7 @@ import com.google.gson.*;
 public class Compilation {
 
     private String filePath;
-    private ArrayList<Node> trees; // Noeuds à la racine du blueprint
+    private ArrayList<Node> trees; // Noeuds à la racine des blueprints
 
     /**
      * Constructeur de la classe compilation
@@ -32,15 +32,28 @@ public class Compilation {
     }
 
     /**
-     * Méthdoe pour construire l'arbre de noeuds à partir du JSON
+     * Construit les arbres des blueprints reçus dans le tableau JSON.
      */
     public void construireArbre() {
-
         trees.clear();
 
-        JsonArray JsonNodes = getJsonElements();
-        if (JsonNodes == null) return;
+        // Lis le fichier JSON
+        try (FileReader reader = new FileReader(this.filePath)) {
+            JsonArray blueprints = JsonParser.parseReader(reader).getAsJsonArray();
+            // pour chaque blueprint dans le fichier
+            for (JsonElement blueprint : blueprints) {
+                construireBlueprint(blueprint.getAsJsonObject().getAsJsonArray("noeuds"));
+            }
+        } catch (IOException e) {
+            System.out.println(e.getMessage());
+        }
+    }
 
+    /**
+     * Relie les noeuds d'un même blueprint et ajoute ses racines au projet.
+     * @param JsonNodes Les noeuds du blueprint.
+     */
+    private void construireBlueprint(JsonArray JsonNodes) {
         ArrayList<Node> nodes = new ArrayList<>();
 
         // Créer les noeuds
@@ -147,27 +160,6 @@ public class Compilation {
             }
             nodes.get(i).setChildren(childrenNodes);
         }
-    }
-
-    /**
-     * Méthode pour récuperer les éléments sous la forme d'un jsonObject et les stockées dans une liste
-     * @return
-     */
-    private JsonArray getJsonElements() {
-        // Lire le fichier JSON
-        JsonObject json;
-        try (FileReader reader = new FileReader(this.filePath)) {
-            json = JsonParser.parseReader(reader).getAsJsonObject();
-        } catch (IOException e) {
-            System.out.println(e.getMessage());
-            return null;
-        }
-
-        // Récupérer le tableau des noeuds
-        JsonArray JsonNodes = json
-                .getAsJsonObject("blueprint")
-                .getAsJsonArray("noeuds");
-        return JsonNodes;
     }
 
     /**
