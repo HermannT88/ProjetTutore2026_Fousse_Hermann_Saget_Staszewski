@@ -12,7 +12,8 @@ import com.google.gson.*;
 public class Compilation {
 
     private String filePath;
-    private ArrayList<Node> trees; // Noeuds à la racine des blueprints
+    private ArrayList<Node> trees; // Noeuds à la racine des blueprint
+    private JsonArray jsonNodes;
 
     /**
      * Constructeur de la classe compilation
@@ -20,6 +21,15 @@ public class Compilation {
      */
     public Compilation(String filePath) {
         this.filePath = filePath;
+        trees = new ArrayList<>();
+    }
+
+    /**
+     * Constructeur de la classe compilation avec les noeuds sous forme de json
+     * @param jsonNodes
+     */
+    public Compilation(JsonArray jsonNodes) {
+        this.jsonNodes = jsonNodes;
         trees = new ArrayList<>();
     }
 
@@ -39,7 +49,12 @@ public class Compilation {
 
         // Lis le fichier JSON
         try (FileReader reader = new FileReader(this.filePath)) {
-            JsonArray blueprints = JsonParser.parseReader(reader).getAsJsonArray();
+            JsonArray blueprints;
+            if (this.jsonNodes != null) {
+                blueprints = this.jsonNodes;
+            } else {
+                blueprints = JsonParser.parseReader(reader).getAsJsonArray();
+            }
             // pour chaque blueprint dans le fichier
             for (JsonElement blueprint : blueprints) {
                 construireBlueprint(blueprint.getAsJsonObject().getAsJsonArray("noeuds"));
