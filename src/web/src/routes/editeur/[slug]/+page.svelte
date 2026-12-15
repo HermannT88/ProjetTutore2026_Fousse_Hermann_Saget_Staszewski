@@ -3,6 +3,7 @@
 	import { Icon, Plus } from 'svelte-hero-icons';
 	import type { PageProps } from './$types';
 	import ModalManager from '#lib/components/ModalManager.ts';
+	import VisualEditor from '#lib/components/editor/VisualEditor.svelte';
 
 	// le projet est chargé depuis le serveur via le load function dans +page.server.ts
 	// data ici est le projet
@@ -56,7 +57,9 @@
 	</section>
 
 	<!-- La deuxième colonne contient le canvas de l'éditeur -->
-	<div class="flex flex-col gap-4 bg-violet-50 p-4"></div>
+	<div class="flex flex-col gap-4 bg-violet-50 p-4">
+		<VisualEditor project = {data.project}/>
+	</div>
 </div>
 
 <style>
