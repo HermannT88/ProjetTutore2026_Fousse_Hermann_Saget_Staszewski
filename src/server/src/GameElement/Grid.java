@@ -82,6 +82,7 @@ public class Grid {
         }
         instance = new Grid(height, width, cellSize);
     }
+
     /**
      * Récupère une instance si la grille est déjà initialisée.
      *
@@ -179,6 +180,11 @@ public class Grid {
         checkElementAt(fromX, fromY, elt);
 
         checkCoordinates(toX, toY);
+
+        // Si on déplace a la mêmme position, pas besoin de modifier
+        if (fromX == toX && fromY == toY) {
+            return;
+        }
 
         removeElement(fromX, fromY, elt);
         addElement(toX, toY, elt);
