@@ -1,6 +1,7 @@
 package GameElement;
 
-import java.awt.*;
+import javafx.scene.paint.Color;
+import javafx.scene.image.Image;
 
 /**
  * Classe abstraite qui servira de classe mère aux objets créés par l'utilisateur.
