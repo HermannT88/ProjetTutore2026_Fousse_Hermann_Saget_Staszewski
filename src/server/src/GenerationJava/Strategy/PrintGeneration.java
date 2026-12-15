@@ -2,6 +2,7 @@ package GenerationJava.Strategy;
 
 import CompilationPackage.InputOutput;
 import CompilationPackage.Node;
+import GenerationJava.Enum.VariableType;
 import GenerationJava.NodeBuildError;
 
 import java.util.ArrayList;
@@ -14,7 +15,7 @@ public class PrintGeneration implements GenrationStrategy {
                 // Je récupère le param à print
                 String value = param.get(0).getValue();
                 // Si c'est un string, je fais attention aux guillemets et saut de ligne
-                if (param.get(0).getType().equals("STRING")) {
+                if (VariableType.STRING.value.equals(param.get(0).getType())) {
                     value = "\"" + value.replace("\n", "\\n") + "\"";
                 }
 
