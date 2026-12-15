@@ -1,5 +1,6 @@
 package Display;
 
+import GameElement.Element;
 import GameElement.Grid;
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -8,6 +9,8 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
+
+import java.util.ArrayList;
 
 /**
  * Construit et lance la fenêtre d'exécution du jeu.
@@ -35,32 +38,80 @@ public class GameWindows extends Application {
 
         GraphicsContext gc = canvas.getGraphicsContext2D();
 
+        double cellSize = grid.getCellSize();
+
         // Parcours de toute la grille
         for (int x = 0; x < grid.getWidth(); x++) {
             for (int y = 0; y < grid.getHeight(); y++) {
 
-                double cellSize = grid.getCellSize();
-
-                // Position des cellules sur le canvas
-                double posX = x * cellSize;
-                double posY =  y * cellSize;
-
-                // S'il y a une couleur dans la grille, elle est appliquée
-                if (grid.getBackgroundColor(x,y) != null) {
-                    gc.setFill(grid.getBackgroundColor(x,y));
-                } else {
-                    // Sinon la couleur est mise à TRANSPARENT
-                    gc.setFill(Color.TRANSPARENT);
-                }
-
-                // Le carré est dessiné avec la bonne couleur
-                gc.fillRect(posX, posY, cellSize, cellSize);
-
-                // S'il y a une image de texture, elle est dessinée par-dessus la couleur
-                gc.drawImage(grid.getBackgroundImage(x,y), x * cellSize, y * cellSize, cellSize, cellSize);
+                // Dessine le fond des cellules
+                drawBackGroundCell(grid, x, y, cellSize, gc);
+                // Dessine les élements
+                drawElement(grid, x, y, cellSize, gc);
             }
         }
         return canvas;
+    }
+
+    /**
+     * Sous-méthode permettant de dessiner une case (x, y) d'une grille aux coordonnées (x, y) d'un canvas
+     *
+     * @param grid Grille du jeu
+     * @param x Coordonnée X de la case dans la grille
+     * @param y Coordonnée Y de la case dans la grille
+     * @param cellSize Taille d'une case en pixels
+     * @param gc Contexte graphique du canvas
+     */
+    private void drawBackGroundCell(Grid grid, int x, int y, double cellSize, GraphicsContext gc) {
+        // Position des cellules sur le canvas
+        double posX = x * cellSize;
+        double posY = y * cellSize;
+
+        // S'il y a une couleur dans la grille, elle est appliquée
+        if (grid.getBackgroundColor(x, y) != null) {
+            gc.setFill(grid.getBackgroundColor(x, y));
+        } else {
+            // Sinon la couleur est mise à TRANSPARENT
+            gc.setFill(Color.TRANSPARENT);
+        }
+
+        // Le carré est dessiné avec la bonne couleur
+        gc.fillRect(posX, posY, cellSize, cellSize);
+
+        // S'il y a une image de texture, elle est dessinée par-dessus la couleur
+        gc.drawImage(grid.getBackgroundImage(x, y), x * cellSize, y * cellSize, cellSize, cellSize);
+    }
+
+    /**
+     * Sous-méthode permettant de dessiner les éléments d'une case (x, y) aux coordonnées (x, y) d'un canvas
+     *
+     * @param grid Grille du jeu
+     * @param x Coordonnée X de la case dans la grille
+     * @param y Coordonnée Y de la case dans la grille
+     * @param cellSize Taille d'une case en pixels
+     * @param gc Contexte graphique du canvas
+     */
+    private void drawElement(Grid grid, int x, int y, double cellSize, GraphicsContext gc) {
+        ArrayList<Element> elements = grid.getElementsList(x, y);
+        for (Element elt : elements) {
+            // Position des éléments sur le canvas
+            double posX = x * cellSize;
+            double posY = y * cellSize;
+
+            // Si l'élément a une couleur de fond, elle est appliquée
+            if (grid.getBackgroundColor(x, y) != null) {
+                gc.setFill(grid.getBackgroundColor(x, y));
+            } else {
+                // Sinon la couleur est mise à TRANSPARENT
+                gc.setFill(Color.TRANSPARENT);
+            }
+
+            // L'élément est dessiné avec la bonne couleur
+            gc.fillRect(posX, posY, cellSize, cellSize);
+
+            // S'il y a une image de texture, elle est dessinée par-dessus la couleur
+            gc.drawImage(grid.getBackgroundImage(x, y), x * cellSize, y * cellSize, cellSize, cellSize);
+        }
     }
 
     /**
@@ -93,9 +144,9 @@ public class GameWindows extends Application {
         Grid.init(25, 10, 20);
         this.grid = Grid.getInstance();
 
-        grid.setColorBackground(0,2, Color.BLACK);
+        grid.setColorBackground(0, 2, Color.BLACK);
 
-        grid.fillColorBackground(1,3,9,8, Color.RED);
+        grid.fillColorBackground(1, 3, 9, 8, Color.RED);
 
         setGameName("Tetris");
     }
