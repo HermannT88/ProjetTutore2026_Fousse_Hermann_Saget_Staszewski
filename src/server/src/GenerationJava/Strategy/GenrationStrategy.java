@@ -2,6 +2,7 @@ package GenerationJava.Strategy;
 import CompilationPackage.InputOutput;
 import CompilationPackage.Node;
 import java.util.ArrayList;
+import java.util.Map;
 
 public interface GenrationStrategy {
 
@@ -14,8 +15,7 @@ public interface GenrationStrategy {
      * @param param
      * @return le code sous la forme d'un string
      */
-    public abstract String generateJava(ArrayList<Node> children, ArrayList<InputOutput> param);
-
+    public abstract String generateJava(Map<String, Node> children, ArrayList<InputOutput> param);
 
     /**
      * Méthode qui donne le ficheir dans lequel on veut écrire le code

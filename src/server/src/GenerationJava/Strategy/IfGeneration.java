@@ -4,11 +4,12 @@ import CompilationPackage.Node;
 import GenerationJava.NodeBuildError;
 
 import java.util.ArrayList;
+import java.util.Map;
 
 public class IfGeneration implements GenrationStrategy {
 
     @Override
-    public String generateJava(ArrayList<Node> children,ArrayList<InputOutput> param) {
+    public String generateJava(Map<String, Node> children, ArrayList<InputOutput> param) {
         StringBuilder code = new StringBuilder();
         if(param.size()==1 && children.size()==2){
             // L'argument est la condition
