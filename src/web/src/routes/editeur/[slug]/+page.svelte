@@ -8,7 +8,8 @@
 	// le projet est chargé depuis le serveur via le load function dans +page.server.ts
 	// data ici est le projet
 	let { data }: PageProps = $props();
-	let variables = $derived(data.project.variables);
+	// Le premier blueprint correspond au programme principal
+	let variables = $derived(data.project.blueprints[0].variables);
 	let nodePickerOuvert = $state(false);
 </script>
 
