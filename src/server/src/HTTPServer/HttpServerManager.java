@@ -1,20 +1,15 @@
-package Server;
+package HTTPServer;
 
-import CompilationPackage.Compilation;
-import HTTPServer.Response;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.sun.net.httpserver.HttpServer;
-import com.sun.net.httpserver.HttpExchange;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
+
+import java.io.*;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Path;
 
 public class HttpServerManager {
 
@@ -97,6 +92,61 @@ public class HttpServerManager {
             }
         });
 
+        server.createContext("/save", exchange -> {
+                try {
+                    // Lire le JSON reçu
+                    String content = new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
 
+                    // Récupérer l'id du projet
+                    JsonObject projet = JsonParser.parseString(content).getAsJsonObject();
+                    String name = projet.get("name").getAsString();
+
+                    // Créer le dossier
+                    File dossier = new File("projets");
+                    dossier.mkdirs();
+
+                    // Enregistrer le projet dans un fichier
+                    File fichier = new File(dossier, name + ".json");
+
+                    // Ecriture du contenu
+                    try (FileOutputStream output = new FileOutputStream(fichier)) {
+                        output.write(content.getBytes(StandardCharsets.UTF_8));
+                    }
+
+                    // Réponse
+
+                    Response resultat = new Response(
+                            201,
+                            "",
+                            false,
+                            projet
+                    );
+
+
+                    String response = gson.toJson(resultat);
+
+
+                    exchange.getResponseHeaders().set("Content-Type", "application/json; charset=UTF-8");
+                    exchange.sendResponseHeaders(201, 0);
+                    try (var writer = new OutputStreamWriter(exchange.getResponseBody(), StandardCharsets.UTF_8)) {writer.write(response);}
+
+                } catch (Exception e) {
+                    Response resultat = new Response(
+                            500,
+                            "Erreur lors de la sauvegarde du projet",
+                            true,
+                            null
+                    );
+
+                    String response = "Erreur lors de l'enregistrement du projet";
+                    exchange.sendResponseHeaders(500, 0);
+                    try (var writer = new OutputStreamWriter(exchange.getResponseBody(), StandardCharsets.UTF_8)) {writer.write(response);  }
+                } finally {
+                    exchange.close();
+                }
+        });
+
+
+            server.start();
     }
 }
