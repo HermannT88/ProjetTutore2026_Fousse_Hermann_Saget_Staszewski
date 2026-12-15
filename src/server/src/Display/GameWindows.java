@@ -100,8 +100,8 @@ public class GameWindows extends Application {
             double posY = y * cellSize;
 
             // Si l'élément a une couleur de fond, elle est appliquée
-            if (grid.getBackgroundColor(x, y) != null) {
-                gc.setFill(grid.getBackgroundColor(x, y));
+            if (elt.getColor() != null) {
+                gc.setFill(elt.getColor());
             } else {
                 // Sinon la couleur est mise à TRANSPARENT
                 gc.setFill(Color.TRANSPARENT);
@@ -111,7 +111,7 @@ public class GameWindows extends Application {
             gc.fillRect(posX, posY, cellSize, cellSize);
 
             // S'il y a une image de texture, elle est dessinée par-dessus la couleur
-            gc.drawImage(grid.getBackgroundImage(x, y), x * cellSize, y * cellSize, cellSize, cellSize);
+            gc.drawImage(elt.getImage(), posX, posY, cellSize, cellSize);
         }
     }
 
