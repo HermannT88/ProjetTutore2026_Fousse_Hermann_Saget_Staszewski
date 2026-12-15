@@ -2,14 +2,27 @@
 	import ProjectCard from '#lib/components/home/ProjectCard.svelte';
 	import ModalManager from '#lib/components/ModalManager.ts';
 	import { Project } from '#lib/types/Project.svelte.ts';
+	import { onMount } from 'svelte';
+	import { api } from '#lib/services/api.ts';
 
-	let projects = $state<Project[]>([new Project('Projet 1', new Date(), 0)]);
+	let projects = $state<Project[]>([]);
+
+	onMount(async () => {
+		const res = await api.getProjects();
+		if (res) {
+			projects = res.content.map(
+				(p: any) => new Project(p.name, new Date(p.date), p.id)
+			);
+		}
+	});
 
 	async function openCreateProjectModal() {
 		const project = await ModalManager.createProjectModal();
 		if (project) {
-			// TODO : ENVOYER ICI LE PROJET AU ENDPOINT
-			projects = [...projects, project];
+			const res = await api.createProject(project.name);
+			if (res) {
+				projects = [...projects, project];
+			}
 		}
 	}
 </script>

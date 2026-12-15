@@ -1,10 +1,17 @@
 import { toast } from 'svelte-sonner';
 
+export interface ApiResponse{
+    message: string, 
+    error: boolean,
+    content: any
+}
+
 /**
  * Classe Serveur 
  * Permet de faire la liaison entre le serveur Java et l'application web 
  */
-class Server {
+export class Api {
+
 
     /**
      * Méthode de récupération des données 
@@ -20,7 +27,14 @@ class Server {
                 return null;
             }
 
-            return await response.json();
+            const result = await response.json() as ApiResponse;
+
+            if(result.error == true) {
+                toast.error(result.message)
+                return null;
+            } else {
+                return result;
+            }
         } catch(error){
             toast.error("Impossible de contacter le serveur.");
             return null;
@@ -48,10 +62,28 @@ class Server {
 				return null;
 			}
 
-			return await response.json();
+            const result = await response.json() as ApiResponse;
+
+			 if(result.error == true) {
+                toast.error(result.message)
+                return null;
+            } else {
+                return result;
+            }
 		} catch (error) {
 			toast.error("Impossible de contacter le serveur.");
 			return null;
 		}
     }
+
+    // pour endpoint projects
+    getProjects() {
+		return this.getData('projects');
+	}
+
+    createProject(name: string) {
+		return this.postData('projects', { name });
+	}
 }
+
+export const api = new Api();
