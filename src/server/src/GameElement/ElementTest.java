@@ -6,15 +6,15 @@ import javafx.scene.paint.Color;
 public class ElementTest extends Element{
 
 
-    public ElementTest(int gridH, Color col) {
-        super(gridH, col);
+    public ElementTest(int zIndex, Color col) {
+        super(zIndex, col);
     }
 
-    public ElementTest(int gridH, Image img) {
-        super(gridH, img);
+    public ElementTest(int zIndex, Image img) {
+        super(zIndex, img);
     }
 
-    public ElementTest(int gridH, Color col, Image img) {
-        super(gridH, col, img);
+    public ElementTest(int zIndex, Color col, Image img) {
+        super(zIndex, col, img);
     }
 }

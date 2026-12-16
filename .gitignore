@@ -35,7 +35,8 @@ replay_pid*
 *.toc
 
 # IntelliJ
-*.idea
+.idea/
+*.iml
 .vscode/settings.json
 
 
@@ -44,6 +45,8 @@ projets/
 
 # Fichiers LaTex
 /documents/iteration-2/compilation/source
+/documents/iteration-2/evolution-architecture/source
 
 # Fichier généré par le compilateur
 /Main.java
+/src/server/Main.java
