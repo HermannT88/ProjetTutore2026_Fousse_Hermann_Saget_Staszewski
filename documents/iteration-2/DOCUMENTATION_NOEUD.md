@@ -37,9 +37,11 @@ Par exemple, voilà la définition du `IF` :
 
 ## Le JSON d'un projet
 
-Le projet garde dans `noeuds` les blocs que l'utilisateur a placés, avec leur `id`, leur `type` et les valeurs saisies dans `params`. Chaque noeud garde ses fils dans `children`. Les clés correspondent à ses ports de sortie. Pour chaque sortie, on indique la liste des entrées reliées avec l'id du noeud d'arrivée (`nodeid`) et celui de son entrée (`port`). On laisse `children` à `{}` quand aucun fil ne part du noeud.
+Le projet garde dans `noeuds` les blocs que l'utilisateur a placés, avec leur `id`, leur `type` et les valeurs saisies dans `params`. Chaque noeud garde ses fils d'exécution dans `children`. Les clés correspondent à ses ports de sortie. Pour chaque sortie, on indique la liste des entrées reliées avec l'id du noeud d'arrivée (`nodeid`) et celui de son entrée (`port`). On laisse `children` à `{}` quand aucun fil ne part du noeud.
 
-Par exemple, pour savoir ce qu'on fait si la condition est vraie, on regarde directement `children.true` sur le `IF`. On y retrouve l'entrée `exec` du noeud `3`. Pour les données, c'est le même principe. La sortie `result` de la comparaison alimente l'entrée `condition` du `IF`. Une sortie de données pourra alimenter plusieurs entrées, d'où la liste de destinations.
+Par exemple, pour savoir ce qu'on fait si la condition est vraie, on regarde directement `children.true` sur le `IF`. On y retrouve l'entrée `exec` du noeud `3`.
+
+Pour les données, on regarde `value` dans `params`. On peut y mettre une valeur littérale comme `"true"` ou une référence comme `{"nodeid": "2", "port": "result"}`. Dans ce cas, on indique le noeud qui fournit la valeur et le nom de sa sortie.
 
 Dans cet exemple, au démarrage, on compare `3` et `5`, puis on affiche un message selon le résultat :
 
@@ -55,6 +57,7 @@ Dans cet exemple, au démarrage, on compare `3` et `5`, puis on affiche un messa
             {
                 "id": "1",
                 "type": "IF",
+                "params": [{ "name": "condition", "type": "boolean", "value": { "nodeid": "2", "port": "result" } }],
                 "children": {
                     "true": [{ "nodeid": "3", "port": "exec" }],
                     "false": [{ "nodeid": "4", "port": "exec" }]
@@ -67,7 +70,7 @@ Dans cet exemple, au démarrage, on compare `3` et `5`, puis on affiche un messa
                     { "name": "left", "type": "number", "value": "3" },
                     { "name": "right", "type": "number", "value": "5" }
                 ],
-                "children": { "result": [{ "nodeid": "1", "port": "condition" }] }
+                "children": {}
             },
             {
                 "id": "3",
