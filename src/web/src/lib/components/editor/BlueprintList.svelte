@@ -6,8 +6,13 @@
 
 	let {
 		arrayDeBlueprint = $bindable(),
-		nomDeLaListe
-	}: { arrayDeBlueprint: Blueprint[]; nomDeLaListe: string } = $props();
+		nomDeLaListe,
+		blueprintSelectionne = $bindable<Blueprint | null>()
+	}: {
+		arrayDeBlueprint: Blueprint[];
+		nomDeLaListe: string;
+		blueprintSelectionne: Blueprint | null;
+	} = $props();
 
 	/**
 	 * Ouvre la modale pour créer ou renommer le blueprint.
@@ -57,25 +62,34 @@
 	}
 </script>
 
-{#each arrayDeBlueprint as fonction (fonction.name)}
+{#each arrayDeBlueprint as blueprint (blueprint.name)}
 	<div class="group flex items-center gap-2 border-violet-200">
-		<p class="min-w-0 truncate text-sm text-violet-900" title={fonction.name}>{fonction.name}</p>
+		<!-- svelte-ignore a11y_click_events_have_key_events -->
+		<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+		<p
+			class="min-w-0 truncate text-sm text-violet-900 hover:underline cursor-pointer"
+			style:font-weight={blueprintSelectionne === blueprint ? 'bold' : 'normal'}
+			onclick={() => (blueprintSelectionne = blueprint)}
+			title={blueprint.name}
+		>
+			{blueprint.name}
+		</p>
 		<div
 			class="ml-auto flex gap-1 [@media(hover:hover)]:opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"
 		>
 			<button
 				type="button"
 				class="bg-transparent p-1 text-violet-900 hover:bg-violet-200"
-				aria-label={`Renommer ${fonction.name}`}
-				onclick={() => editerBlueprint(fonction)}
+				aria-label={`Renommer ${blueprint.name}`}
+				onclick={() => editerBlueprint(blueprint)}
 			>
 				<Icon src={PencilSquare} class="size-4" aria-hidden="true" />
 			</button>
 			<button
 				type="button"
 				class="bg-transparent p-1 text-violet-900 hover:bg-violet-200"
-				aria-label={`Supprimer ${fonction.name}`}
-				onclick={() => supprimerBlueprint(fonction)}
+				aria-label={`Supprimer ${blueprint.name}`}
+				onclick={() => supprimerBlueprint(blueprint)}
 			>
 				<Icon src={Trash} class="size-4" aria-hidden="true" />
 			</button>

@@ -5,6 +5,7 @@
 	import VariablesList from '#lib/components/editor/VariablesList.svelte';
 	import NodePicker from '#lib/components/editor/NodePicker.svelte';
 	import VisualEditor from '#lib/components/editor/VisualEditor.svelte';
+	import type { Blueprint } from '#lib/types/Project.svelte.ts';
 
 	// le projet est chargé depuis le serveur via le load function dans +page.server.ts
 	// data ici est le projet
@@ -13,6 +14,8 @@
 	let fonctions = $derived(data.project.fonctions);
 	let classes = $derived(data.project.classes);
 	let nodePickerOuvert = $state(false);
+
+	let blueprintAfficher = $state<Blueprint | null>(null);
 </script>
 
 <div class="w-full h-full grid-cols-2 grid" id="editor">
@@ -43,22 +46,30 @@
 		</div>
 		<!-- La troisième section contient les fonctions du blueprint -->
 		<div class="flex flex-col gap-2 border-t-4 border-t-violet-200 pt-2">
-			<BlueprintList bind:arrayDeBlueprint={fonctions} nomDeLaListe="fonction" />
+			<BlueprintList
+				bind:arrayDeBlueprint={fonctions}
+				nomDeLaListe="fonction"
+				bind:blueprintSelectionne={blueprintAfficher}
+			/>
 		</div>
 		<!-- La quatrième section contient les classes du blueprint -->
 		<div class="flex flex-col gap-2 border-t-4 border-t-violet-200 pt-2">
-			<BlueprintList bind:arrayDeBlueprint={classes} nomDeLaListe="classe" />
+			<BlueprintList
+				bind:arrayDeBlueprint={classes}
+				nomDeLaListe="classe"
+				bind:blueprintSelectionne={blueprintAfficher}
+			/>
 		</div>
 	</section>
 
 	<!-- La deuxième colonne contient le canvas de l'éditeur -->
 	<div class="flex flex-col gap-4 bg-violet-50 p-4">
-		<VisualEditor project={{ ...data.project, fonctions }} />
+		<VisualEditor bind:blueprint={blueprintAfficher} />
 	</div>
 </div>
 
 <style>
-	/* La première colonne fait 245px, la deuxieme prend le reste de l'espace */
+	/* La première colonne fait 345px, la deuxieme prend le reste de l'espace */
 	#editor {
 		grid-template-columns: 345px 1fr;
 	}
