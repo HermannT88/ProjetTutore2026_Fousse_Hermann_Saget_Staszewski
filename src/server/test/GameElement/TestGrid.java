@@ -3,6 +3,8 @@ package GameElement;
 import javafx.scene.paint.Color;
 import org.junit.jupiter.api.*;
 
+import java.util.ArrayList;
+
 import static java.lang.Double.NaN;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -22,6 +24,17 @@ public class TestGrid {
             Grid.init(10, 20, 5);
             Grid grid = Grid.getInstance();
             assertNotNull(grid);
+            assertEquals(10, grid.getHeight());
+            assertEquals(20, grid.getWidth());
+            assertEquals(5, grid.getCellSize());
+        }
+
+        @Test
+        public void test_1_unicity_test(){
+            Grid.init(10, 20, 5);
+            Grid grid1 = Grid.getInstance();
+            Grid grid2 = Grid.getInstance();
+            assertSame(grid1, grid2);
         }
 
         @Test
@@ -133,6 +146,16 @@ public class TestGrid {
         }
 
         @Test
+        public void test_2_add_and_get_many() {
+            grid.addElement(x1, y1, elt1);
+            grid.addElement(x1, y1, elt2);
+            ArrayList<Element> list = grid.getElementsList(x1, y1);
+
+            assertTrue(list.contains(elt1));
+            assertTrue(list.contains(elt2));
+        }
+
+        @Test
         public void test_2_add_width_below_zero() {
             assertThrows(OutOfGridException.class, () -> grid.addElement(-1, y1, elt1));
         }
@@ -169,6 +192,15 @@ public class TestGrid {
         }
 
         @Test
+        public void test_9_get_sort_by_height() {
+            grid.addElement(x2, y2, elt2);
+            grid.addElement(x1, y1, elt1);
+
+            assertEquals(elt2, grid.getElementsList(x2, y2).getFirst());
+            assertEquals(elt1, grid.getElementsList(x1, y1).getLast());
+        }
+
+        @Test
         public void test_9_get_width_below_zero() {
             assertThrows(OutOfGridException.class, () -> grid.getElementsList(-1, y1));
         }
@@ -193,6 +225,19 @@ public class TestGrid {
             grid.addElement(x1, y1, elt1);
             grid.removeElement(x1, y1, elt1);
             assertTrue(grid.getElementsList(x1, y1).isEmpty());
+        }
+
+        @Test
+        public void test_2_remove_with_two_element() {
+            grid.addElement(x1, y1, elt1);
+            grid.addElement(x1, y1, elt2);
+
+            grid.removeElement(x1, y1, elt1);
+
+            ArrayList<Element> list = grid.getElementsList(x1, y1);
+
+            assertFalse(list.contains(elt1));
+            assertTrue(list.contains(elt2));
         }
 
         @Test
@@ -224,12 +269,25 @@ public class TestGrid {
         }
 
         @Test
+        public void test_18_remove_no_element() {
+            assertThrows(ElementNotAtException.class, () -> grid.removeElement(x1, y1, elt1));
+        }
+
+        @Test
         public void test_19_move() {
             grid.addElement(x1, y1, elt1);
             grid.moveElement(x1, y1, x2, y2, elt1);
 
             assertTrue(grid.getElementsList(x1, y1).isEmpty());
             assertEquals(elt1, grid.getElementsList(x2, y2).getFirst());
+        }
+
+        @Test
+        public void test_19_move_same_place() {
+            grid.addElement(x1, y1, elt1);
+            grid.moveElement(x1, y1, x1, y1, elt1);
+
+            assertEquals(elt1, grid.getElementsList(x1, y1).getFirst());
         }
 
         @Test
