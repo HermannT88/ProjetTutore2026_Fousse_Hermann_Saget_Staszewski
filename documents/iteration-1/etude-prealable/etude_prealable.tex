@@ -1,0 +1,491 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX\pdfminorversion=7\fi
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[provide=*,french]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm,headheight=15pt]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{array,booktabs,tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{pdflscape}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\definecolor{accent}{HTML}{29485E}
+\definecolor{pale}{HTML}{F1F5F8}
+\hypersetup{colorlinks=true,hypertexnames=false,linkcolor=accent,urlcolor=accent,
+  pdftitle={Étude préalable -- Programmation visuelle d'environnements sur grille 2D},
+  pdfauthor={Emelyne Fousse, Taïno Hermann, Logan Saget, Rayane Staszewski}}
+\urlstyle{same}
+\graphicspath{{images/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\setlength{\emergencystretch}{2em}
+\setlist[itemize]{nosep,topsep=0.3em,leftmargin=*}
+\setlist[enumerate]{nosep,topsep=0.3em,leftmargin=*}
+\captionsetup{font=small,labelfont=bf,skip=7pt,hypcap=false}
+\addto\captionsfrench{\renewcommand{\tablename}{Tableau}}
+\setcounter{tocdepth}{2}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Projet tutoré -- BUT Informatique}
+\fancyhead[R]{\small Étude préalable}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\rubrique}[1]{\par\smallskip\textbf{#1}\par\nopagebreak}
+\newcommand{\critere}[1]{\par\smallskip\textbf{Validation :} #1\par}
+\newcommand{\sourcefigure}[1]{\par{\footnotesize\color{accent}#1}\par}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\large IUT Nancy-Charlemagne\par}
+\vspace{0.4cm}
+{\large BUT Informatique -- Troisième année\par}
+\vspace{2.2cm}
+{\Large\color{accent} Étude préalable du projet tutoré\par}
+\vspace{0.8cm}
+{\huge\bfseries Programmation visuelle\\[0.2cm]
+d'environnements sur grille 2D\par}
+\vspace{0.7cm}
+{\large Éditeur Blueprint, moteur Java et affichage JavaFX\par}
+\vfill
+{\large Emelyne \textsc{Fousse}\\[0.15cm]
+Taïno \textsc{Hermann}\\[0.15cm]
+Logan \textsc{Saget}\\[0.15cm]
+Rayane \textsc{Staszewski}\par}
+\vspace{0.8cm}
+{\normalsize Tuteur : Yannick \textsc{Parmentier}\par}
+\vspace{0.9cm}
+{\large Année universitaire 2026--2027\par}
+\vspace{0.3cm}
+{\normalsize Semestre 5 -- Projet tutoré\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+\par
+\begingroup\small\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\clearpage
+\pagenumbering{arabic}
+
+\section{Présentation et vision du produit}
+
+Notre projet consiste à développer une application permettant de concevoir des jeux et des simulations sur une grille 2D, sans écrire directement de code. L'utilisateur construit des graphes de nœuds, appelés Blueprints, pour définir les règles et les interactions. Il peut ensuite exécuter son projet dans une fenêtre JavaFX, l'enregistrer et le partager sous forme d'application autonome.
+
+\subsection{Public visé et besoins}
+Le produit s'adresse aux personnes qui ont peu d'expérience en programmation et qui souhaitent créer des jeux ou des environnements interactifs. Elles doivent pouvoir définir les comportements des éléments de la grille, réutiliser leur logique et observer le résultat de leurs modifications.
+
+Par exemple, l'utilisateur pourra programmer la réaction à un clic sur une case, le déplacement d'une pièce ou l'évolution d'une génération du Jeu de la vie. L'éditeur devra rendre ces enchaînements visibles et signaler les erreurs sur les nœuds concernés.
+
+\subsection{Fonctionnalités indispensables}
+L'utilisateur doit pouvoir ajouter et relier des nœuds, manipuler des variables et utiliser des conditions, des boucles, des fonctions ainsi que des types personnalisés. Il doit aussi pouvoir configurer sa grille, sauvegarder et recharger ses projets, puis lancer, mettre en pause et réinitialiser leur exécution.
+
+Une première version utilisable reposera sur la chaîne complète : créer un projet, construire un Blueprint, l'enregistrer, le compiler et l'exécuter. Git et le Workshop compléteront cette chaîne pour conserver les versions et partager les projets.
+
+\subsection{Positionnement et périmètre}
+Nous retenons le principe des graphes de nœuds des éditeurs de type Blueprint, en le centrant sur les environnements à grille 2D. L'utilisateur disposera d'opérations adaptées à ce contexte, plutôt que de devoir configurer un moteur généraliste. Des projets comme le Jeu de la vie, Tetris et les déplacements de pièces d'échecs serviront à vérifier les possibilités du langage.
+
+Le projet ne prévoit pas de moteur 3D, de physique complexe, de multijoueur en temps réel ni de débogueur avancé nœud par nœud. Un assistant IA reste facultatif et ne sera envisagé qu'une fois les fonctionnalités principales terminées.
+
+\subsection{Délai de réalisation}
+Le volume prévu est de 200 heures par étudiant, soit 800 heures pour le groupe. Après le cadrage et l'étude préalable, le développement sera organisé en six itérations, numérotées de 2 à 7 dans notre planning. Chaque itération associera des fonctionnalités à développer et des vérifications à réaliser.
+
+\clearpage
+\section{Fonctionnalités et architecture retenue}
+
+\subsection{Liste des fonctionnalités}
+Les identifiants CU01 à CU08 servent de repères pour les scénarios, les critères de validation et le planning.
+
+\par
+\begingroup\small
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{1.35cm}>{\raggedright\arraybackslash}p{3.0cm}Y@{}}
+\toprule
+\textbf{Repère} & \textbf{Fonctionnalité} & \textbf{Contenu prévu}\\
+\midrule
+CU01 & Gérer un projet & Créer, ouvrir, importer et enregistrer un projet contenant les Blueprints, les paramètres de la grille et les ressources.\\
+\addlinespace
+CU02 & Modifier un Blueprint & Ajouter, supprimer, configurer et déplacer les nœuds, créer les connexions et gérer les variables, les fonctions et les classes personnalisées.\\
+\addlinespace
+CU03 & Compiler et exécuter & Vérifier le graphe, générer le Java, le compiler, afficher la grille et contrôler l'exécution.\\
+\addlinespace
+CU04 & Exporter une application & Créer une application Windows autonome comprenant le programme, le moteur et le runtime Java.\\
+\addlinespace
+CU05 & Gérer les versions & Initialiser un dépôt Git, créer des commits, consulter l'historique, restaurer un état, annuler un changement et envoyer vers un dépôt distant.\\
+\addlinespace
+CU06 & Consulter le Workshop & Parcourir le catalogue, télécharger un projet et en ouvrir une copie locale en conservant son origine.\\
+\addlinespace
+CU07 & Gérer un compte & Créer un compte, se connecter et se déconnecter pour accéder aux opérations de publication.\\
+\addlinespace
+CU08 & Gérer les publications & Publier, mettre à jour et supprimer ses projets. Un administrateur peut également supprimer une publication.\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\subsection{Décisions techniques actualisées}
+L'éditeur web sera ouvert dans le navigateur. Il communiquera par HTTP avec un service Java local, chargé notamment de la sauvegarde, de la compilation et du lancement des projets. Le jeu s'exécutera dans une fenêtre JavaFX indépendante, avec un \texttt{Canvas} pour le rendu de la grille.
+
+Nous retenons désormais la chaîne Blueprint JSON $\rightarrow$ code Java $\rightarrow$ bytecode JVM. Le Java généré facilitera la lecture et la correction des erreurs du compilateur. Cette solution remplace la génération directe de bytecode avec ASM envisagée dans le rapport de cadrage.
+
+Les types personnalisés pourront être traduits en classes Java héritant d'\texttt{Element}, avec des attributs et des méthodes définis visuellement. Ce choix remplace également la seule représentation par \texttt{StructInstance} envisagée auparavant. Les diagrammes suivants présentent cette conception.
+
+\clearpage
+\section{Cas d'utilisation et conditions de validation}
+
+\subsection{Acteurs et diagramme général}
+L'utilisateur crée et exécute des projets, utilise Git et consulte le Workshop. L'utilisateur connecté peut aussi gérer ses publications. L'administrateur dispose du droit de retirer une publication. La connexion au Workshop n'est pas nécessaire pour travailler sur un projet local ni pour télécharger un projet public.
+
+\begin{center}
+\includegraphics[height=19.1cm,width=\textwidth,keepaspectratio]{cas_utilisation.png}
+\captionof{figure}{Diagramme des cas d'utilisation}
+\end{center}
+
+\clearpage
+\subsection{Création, édition et sauvegarde d'un projet -- CU01 et CU02}
+\textbf{Précondition :} l'application et le service Java local sont démarrés.
+\begin{enumerate}
+\item L'utilisateur crée un projet depuis l'accueil et renseigne les dimensions de la grille.
+\item Dans l'éditeur, il ajoute des nœuds, règle leurs paramètres et relie leurs entrées et sorties.
+\item Il définit les variables, les fonctions ou les classes nécessaires, puis enregistre son travail.
+\item Le service local sauvegarde le graphe et les paramètres du projet. L'utilisateur peut ensuite fermer le projet et le rouvrir.
+\end{enumerate}
+\textbf{Variantes :} à l'étape 2, une connexion incompatible est signalée et refusée. À l'étape 4, une erreur d'écriture empêche de confirmer la sauvegarde. L'utilisateur peut alors réessayer.
+\critere{Après réouverture, les nœuds, leurs positions, leurs paramètres, les connexions et les réglages de la grille sont conservés. Le JSON produit est lisible et les connexions incompatibles sont détectées.}
+
+\subsection{Compilation, exécution et export -- CU03 et CU04}
+\textbf{Précondition :} un projet est ouvert dans l'éditeur.
+\begin{enumerate}
+\item L'utilisateur clique sur « Compiler et lancer ».
+\item L'interface transmet le projet JSON au service local. Le compilateur construit sa représentation interne et vérifie sa cohérence.
+\item Si le projet est valide, il génère le code Java puis le compile en bytecode JVM.
+\item L'application lance le programme avec le moteur. La grille apparaît dans une fenêtre JavaFX, où l'utilisateur peut mettre l'exécution en pause et la réinitialiser.
+\item Pour un export, le programme compilé est fourni avec le moteur et le runtime Java dans une application Windows autonome.
+\end{enumerate}
+\textbf{Variantes :} à l'étape 2, un nœud incomplet, une variable inconnue ou une incompatibilité de types bloque la génération et signale les blocs concernés. À l'étape 3, une erreur de compilation empêche le lancement. À l'étape 4, un échec de lancement est affiché sans confirmer le démarrage.
+\critere{Un projet valide ouvre la fenêtre JavaFX et produit le résultat attendu. Un projet invalide ne démarre pas et affiche une erreur exploitable. La pause suspend l'évolution et la réinitialisation rétablit l'état initial. L'export fonctionne sans lancer l'éditeur.}
+
+\subsection{Gestion des versions -- CU05}
+\enlargethispage{\baselineskip}
+\textbf{Préconditions :} le projet est enregistré et Git est installé. Pour l'envoi, un dépôt distant et une authentification Git sont configurés.
+
+\begin{enumerate}
+\item Depuis l'interface, l'utilisateur initialise un dépôt Git pour son projet.
+\item Il crée un commit pour enregistrer une version.
+\item Il consulte l'historique et, s'il le souhaite, restaure un état précédent ou crée un commit d'annulation avec \texttt{git revert}.
+\item Il envoie ses commits vers le dépôt distant configuré.
+\end{enumerate}
+\textbf{Variantes :} aux étapes 1 à 3, une erreur Git interrompt l'opération et est affichée. À l'étape 4, un refus d'authentification ou un dépôt inaccessible bloque l'envoi.
+\critere{Les fichiers d'un commit sont retrouvés à l'identique. Un \texttt{revert} ajoute un commit d'annulation sans effacer l'historique. L'interface distingue annulation et restauration et permet ces opérations sans terminal.}
+
+\clearpage
+\subsection{Consultation et téléchargement du Workshop -- CU06}
+\textbf{Préconditions :} l'application est lancée, une connexion Internet est disponible et le projet choisi est publié. Aucun compte n'est nécessaire.
+\begin{enumerate}
+\item L'utilisateur ouvre le Workshop. L'application récupère et affiche le catalogue, avec les noms, les descriptions et la documentation disponible.
+\item Il sélectionne un projet puis clique sur « Télécharger ».
+\item Le service local récupère l'archive ZIP, vérifie son contenu et la décompresse dans un nouveau dossier de projet.
+\item Il ajoute les informations de provenance : \texttt{isRemix = true} et \texttt{originalAuthor}.
+\item Le projet apparaît dans « Mes projets », avec une indication de son auteur d'origine. L'utilisateur peut l'ouvrir et modifier sa copie.
+\end{enumerate}
+\textbf{Variantes :} à l'étape 1 ou 3, si le serveur est inaccessible, l'application invite à réessayer la récupération du catalogue ou le téléchargement. À l'étape 3, si le ZIP est corrompu ou si le JSON manque, l'import est refusé et les fichiers temporaires sont supprimés. Le projet n'est pas ajouté à « Mes projets ».
+\critere{Le projet est ouvert sans perte de données et conserve sa provenance. Modifier la copie locale ne modifie pas la publication d'origine. Une archive invalide n'est pas ajoutée aux projets utilisables.}
+
+\subsection{Compte et publication -- CU07 et CU08}
+\textbf{Préconditions :} un projet local est disponible et le serveur Workshop est accessible.
+\begin{enumerate}
+\item L'utilisateur choisit de publier son projet. S'il n'est pas connecté, il crée un compte ou s'identifie.
+\item Il renseigne le nom, la description et, éventuellement, une documentation, puis valide.
+\item L'application prépare l'archive ZIP et l'envoie avec les informations du projet.
+\item Le serveur vérifie le contenu, stocke le projet et confirme sa publication dans le catalogue.
+\end{enumerate}
+Pour une mise à jour, l'utilisateur sélectionne l'une de ses publications à l'étape 1, puis suit les étapes 2 à 4 pour envoyer la nouvelle version. Il peut également supprimer sa publication. L'administrateur peut retirer une publication pour des raisons de modération.
+
+\textbf{Variantes :} à l'étape 1, une authentification échouée empêche la publication et l'utilisateur peut réessayer de se connecter. À l'étape 4, un contenu invalide ou une mise à jour demandée par un autre auteur entraîne un refus accompagné d'un message. La publication existante reste inchangée.
+\critere{Le projet publié devient consultable et téléchargeable. Seul son auteur peut le mettre à jour. Toute tentative depuis un autre compte est refusée. La suppression rend la publication indisponible dans le catalogue.}
+
+\clearpage
+\section{Conception du moteur et du compilateur}
+
+\subsection{Grille et éléments du jeu}
+La classe \texttt{Grille} conserve les dimensions, le fond des cases et les éléments présents. Plusieurs éléments peuvent occuper une même case. Le fond reste défini même lorsqu'elle ne contient aucun élément.
+
+\begin{center}
+\includegraphics[width=\textwidth]{classes_grille.png}
+\captionof{figure}{Classes du moteur : grille, coordonnées et éléments.}
+\end{center}
+
+\texttt{Coordonnees} représente une position $(x,y)$ immuable. Ses méthodes \texttt{equals()} et \texttt{hashCode()} permettent de l'utiliser comme clé pour retrouver les éléments d'une case.
+
+La classe abstraite \texttt{Element} porte les propriétés d'affichage : image, couleur et \texttt{zIndex}. Les éléments dont le \texttt{zIndex} est le plus élevé sont dessinés au-dessus des autres.
+
+Dans l'exemple des échecs, une classe \texttt{Tour} définie par Blueprint hérite d'\texttt{Element}. Elle ajoute ses propres attributs et une méthode vérifiant ses déplacements. Le moteur reste précompilé, tandis que les classes propres au projet sont produites à partir des Blueprints.
+
+\begin{landscape}
+\subsection{Organisation du compilateur}
+Le \texttt{Compilateur} charge le JSON, construit la représentation interne, vérifie le programme et génère le Java. Il prend ensuite en charge la compilation, la création de l'application Windows et son lancement.
+\begin{center}
+\includegraphics[width=\linewidth,height=12.0cm,keepaspectratio]{classes_compilateur.png}
+\captionof{figure}{Structure du compilateur et stratégies de génération.}
+\end{center}
+{\small Le patron Composite décrit l'organisation récursive des nœuds. Le patron Stratégie associe une génération aux constructions du langage : bloc, condition, boucle, affectation et classe. Les retours vers un nœud déjà rencontré seront conservés par référence, comme expliqué dans la section~\ref{sec:cycles}.}
+\end{landscape}
+
+\begin{landscape}
+\subsection{Séquence de compilation et d'exécution}
+L'interface transmet le JSON au service Java local par HTTP. Un programme invalide produit une réponse d'erreur. Un programme valide passe par la génération du Java, la compilation et le lancement du jeu.
+\begin{center}
+\includegraphics[width=\linewidth,height=12.0cm,keepaspectratio]{sequence_compilation.png}
+\captionof{figure}{Échanges entre l'éditeur, le service Java, le compilateur et l'application générée.}
+\end{center}
+{\small La fenêtre JavaFX appartient au programme lancé et reste indépendante du navigateur. Le service local renvoie à l'éditeur les erreurs ou la confirmation du démarrage.}
+\end{landscape}
+
+\subsection{Prise en charge des cycles dans un Blueprint}
+\label{sec:cycles}
+L'utilisateur peut relier la sortie d'un nœud à un nœud précédent. Le graphe contient alors un cycle : sa représentation ne doit pas être développée indéfiniment lors de la compilation.
+
+\begin{center}
+\begin{minipage}[c]{0.68\textwidth}
+\centering
+\includegraphics[width=\linewidth]{blueprint_boucle.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.28\textwidth}
+\centering
+\includegraphics[width=\linewidth]{graphe_boucle.png}
+\end{minipage}
+\captionof{figure}{Exemple d'une boucle et de sa représentation avec une référence vers N2.}
+\end{center}
+
+Le compilateur mémorise les identifiants des nœuds déjà rencontrés. Lorsqu'il retrouve un nœud connu, il conserve une référence au lieu de parcourir de nouveau ses descendants.
+
+Pour traduire le flot d'exécution en Java, nous pouvons utiliser une variable \texttt{noeudCourant} et une boucle contenant un \texttt{switch}. Chaque branche exécute un nœud et désigne le suivant.
+
+\par
+\begingroup\small
+\begin{tabularx}{\textwidth}{@{}p{1.25cm}Y p{4.4cm}@{}}
+\toprule
+\textbf{Nœud} & \textbf{Traitement} & \textbf{Prochaine étape}\\
+\midrule
+N1 & Initialiser \texttt{i} à 0. & N2\\
+N2 & Tester \texttt{i < 3}. & N3 si vrai, N5 sinon\\
+N3 & Afficher la valeur de \texttt{i}. & N4\\
+N4 & Augmenter \texttt{i} de 1. & N2\\
+N5 & Afficher « Fin ». & Fin de l'exécution\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+Le programme affiche ainsi 0, 1, 2 puis « Fin ». 
+
+\begin{landscape}
+\section{Conception du Workshop}
+\subsection{Consultation, publication et mise à jour}
+Le catalogue et le téléchargement sont publics. L'identification est demandée pour publier ou modifier ses projets. Le serveur contrôle les droits et le contenu de l'archive avant de confirmer l'opération.
+\begin{center}
+\includegraphics[width=\linewidth,height=12.0cm,keepaspectratio]{activite_workshop.png}
+\captionof{figure}{Diagramme d'activité : parcours de consultation, de téléchargement et de publication.}
+\end{center}
+\end{landscape}
+
+\subsection{Téléchargement et provenance d'une copie}
+Le téléchargement crée un projet local indépendant. Le service Java conserve le nom de l'auteur d'origine dans les métadonnées, puis l'interface présente la copie dans « Mes projets ».
+\begin{center}
+\includegraphics[width=\textwidth,height=16.4cm,keepaspectratio]{sequence_telechargement.png}
+\captionof{figure}{Séquence de téléchargement et d'ouverture d'une copie locale.}
+\end{center}
+
+Le JSON téléchargé doit être présent et lisible avant de proposer le projet à l'ouverture. Un échec de téléchargement ou d'extraction doit produire une erreur, sans modifier la publication distante ni conserver une copie locale incomplète parmi les projets utilisables.
+
+\clearpage
+\section{Maquettes de l'application}
+\subsection{Accueil et éditeur visuel}
+L'accueil regroupe les projets récents et les actions de création et d'import. L'utilisateur retrouve le nom et le chemin de ses projets, ainsi qu'un accès au Workshop.
+
+\begin{center}
+\includegraphics[width=0.91\textwidth]{maquette_accueil.pdf}
+\captionof{figure}{Maquette de l'accueil : création, import et reprise d'un projet.}
+\end{center}
+
+L'éditeur réserve la zone centrale au graphe. Le panneau latéral regroupe les variables et les fonctions. Les commandes du haut donnent accès à l'accueil, à Git, à la sauvegarde et au lancement. Le zoom permet de travailler dans des graphes plus étendus.
+
+\begin{center}
+\includegraphics[width=0.91\textwidth]{maquette_editeur.pdf}
+\captionof{figure}{Maquette de l'espace de travail et de l'organisation des nœuds.}
+\end{center}
+
+\clearpage
+\subsection{Consultation d'un projet dans le Workshop}
+Le Workshop présente les projets sous forme de cartes, avec une recherche et des filtres. La sélection d'une carte ouvre une fiche contenant le nom du projet, son auteur et sa description.
+
+\begin{center}
+\includegraphics[width=\textwidth]{maquette_workshop.pdf}
+\captionof{figure}{Maquette de la fiche d'un projet et de son téléchargement.}
+\end{center}
+
+Le bouton « Télécharger » déclenche la récupération et l'import local décrits dans CU06. L'utilisateur n'a pas à extraire lui-même l'archive. Les informations de provenance seront conservées lorsque la copie apparaîtra dans ses projets.
+
+La connexion sera nécessaire pour publier ou mettre à jour une publication, mais pas pour consulter le catalogue. Les trois vues reproduites ici sont extraites de notre document de maquettes, qui contient également les écrans de connexion, de création et de publication.
+
+\clearpage
+\section{Recensement et évaluation des risques}
+Nous avons identifiés les criticités ci-dessous. La compilation et le budget temps sont les deux risques prioritaires.
+
+\par
+\begingroup\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{1.8cm}Y@{}}
+\toprule
+\textbf{Risque} & \textbf{Criticité} & \textbf{Mesure prévue}\\
+\midrule
+Complexité de la chaîne de compilation & 6 -- élevée & Tester dès l'itération 2 un programme minimal, puis ajouter progressivement les constructions du langage. Conserver le Java généré pour comprendre les erreurs.\\
+\addlinespace
+Débordement du budget temps & 6 -- élevée & Découper les tâches sur Trello et préserver en priorité la chaîne création, sauvegarde, compilation et exécution. Écarter l'assistant IA avant de simplifier Git ou le Workshop.\\
+\addlinespace
+Déséquilibre ou blocage technique & 4 -- moyenne & Faire des points réguliers, rééquilibrer les tâches et utiliser les revues de code et le travail en binôme pour débloquer les difficultés.\\
+\addlinespace
+Intégration entre le web et Java & 3 -- moyenne & Vérifier tôt le démarrage du service, les échanges HTTP et le retour des erreurs.\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+Si le temps manque, nous conserverons d'abord un éditeur capable d'enregistrer, de compiler et de lancer un projet. Git et le Workshop pourront être simplifiés, voire retirés, après réévaluation avec le tuteur.
+
+\clearpage
+\section{Planning et répartition prévisionnelle}
+\subsection{Organisation du groupe}
+Le planning conserve les six étapes de développement du support de soutenance. Elles correspondent aux itérations 2 à 7, l'itération 1 couvrant le cadrage et l'étude préalable. La répartition ci-dessous est prévisionnelle : elle sera ajustée en fonction de l'avancement et des difficultés rencontrées.
+
+GitHub servira au code et aux revues de Pull Requests. Le répertoire \texttt{documents} regroupe les rapports et les supports de soutenance. Trello réunit les rendez-vous avec le tuteur et les colonnes « À faire », « En cours » et « Fait » de l'étude préalable. Les tests seront répartis avec les développements. En fin d'itération, nous vérifierons ensemble les cas d'utilisation concernés.
+
+\subsection{Itérations 2 et 3 : fondations et édition}
+\rubrique{Itération 2 -- Structure du projet et première compilation}
+\textbf{Cas concernés :} première chaîne minimale CU02--CU03.
+\par
+\begingroup\small
+\begin{tabularx}{\textwidth}{@{}p{2cm}Y@{}}
+\toprule\textbf{Membre} & \textbf{Travail prévu}\\\midrule
+Emelyne & Structure de l'éditeur web et envoi d'un premier projet JSON.\\
+Taïno & Service Java local, endpoints HTTP et retour des erreurs.\\
+Logan & Format JSON, construction de la représentation et premiers contrôles.\\
+Rayane & Génération d'un Java minimal, compilation et appel d'une méthode du moteur.\\
+\bottomrule
+\end{tabularx}\endgroup
+\critere{Depuis le navigateur, transmettre un graphe minimal, le compiler et lancer son traitement. Vérifier aussi le retour d'un JSON invalide et l'indisponibilité du service.}
+
+\rubrique{Itération 3 -- Éditeur visuel et Blueprints de base}
+\textbf{Cas concernés :} CU01, CU02 et premières vérifications de CU03.
+\par
+\begingroup\small
+\begin{tabularx}{\textwidth}{@{}p{2cm}Y@{}}
+\toprule\textbf{Membre} & \textbf{Travail prévu}\\\midrule
+Emelyne & Sauvegarde, ouverture et import d'un projet, avec tests de réouverture.\\
+Taïno & Variables, calculs, affectations et conditions dans la génération Java.\\
+Logan & Ajout, suppression, déplacement et configuration des nœuds dans l'éditeur.\\
+Rayane & Connexions, compatibilité des types et intégration éditeur--compilateur.\\
+\bottomrule
+\end{tabularx}\endgroup
+\critere{Créer puis rouvrir un projet sans perte de données. Compiler une affectation et une condition, refuser une connexion incompatible et signaler une variable inconnue.}
+
+\clearpage
+\subsection{Itérations 4 et 5 : moteur, interactions et export}
+\rubrique{Itération 4 -- Fonctions, classes personnalisées et moteur de grille}
+\textbf{Cas concernés :} enrichissement de CU02 et CU03.
+\par
+\begingroup\small
+\begin{tabularx}{\textwidth}{@{}p{2cm}Y@{}}
+\toprule\textbf{Membre} & \textbf{Travail prévu}\\\midrule
+Emelyne & Boucles et fonctions : définition, appel et tests de génération.\\
+Taïno & Gestion de la grille, des éléments, des couleurs, des images et du zIndex.\\
+Logan & Classes personnalisées héritant d'Element, attributs et méthodes.\\
+Rayane & Fenêtre JavaFX, mise à jour périodique et intégration de l'exemple du Jeu de la vie.\\
+\bottomrule
+\end{tabularx}\endgroup
+\critere{Présenter un Jeu de la vie fonctionnel, tester les fonctions et un cycle simple, puis vérifier que les générations et l'affichage des éléments sont cohérents.}
+
+\rubrique{Itération 5 -- Interactions et export des projets}
+\textbf{Cas concernés :} CU03, CU04 et premières opérations de CU05.
+\par
+\begingroup\small
+\begin{tabularx}{\textwidth}{@{}p{2cm}Y@{}}
+\toprule\textbf{Membre} & \textbf{Travail prévu}\\\midrule
+Emelyne & Événements clavier, interactions et première démonstration de Tetris.\\
+Taïno & Application Windows avec moteur et runtime, puis tests hors de l'éditeur.\\
+Logan & Initialisation Git, commits et affichage des premières informations de version.\\
+Rayane & Événements souris, déplacements d'éléments et première démonstration d'échecs.\\
+\bottomrule
+\end{tabularx}\endgroup
+\critere{Vérifier les clics et le clavier, créer un commit depuis l'interface et lancer l'application exportée sur un poste Windows sans ouvrir l'éditeur.}
+
+\subsection{Itérations 6 et 7 : partage et finalisation}
+\rubrique{Itération 6 -- Git et Workshop}
+\textbf{Cas concernés :} CU05, CU06, CU07 et CU08.
+\par
+\begingroup\small
+\begin{tabularx}{\textwidth}{@{}p{2cm}Y@{}}
+\toprule\textbf{Membre} & \textbf{Travail prévu}\\\midrule
+Emelyne & Catalogue, téléchargement, import local et conservation de la provenance.\\
+Taïno & Comptes, connexion, sessions et vérification des droits de publication.\\
+Logan & Publication, mise à jour des archives et gestion des métadonnées.\\
+Rayane & Historique Git, restauration, revert, dépôt distant et push.\\
+\bottomrule
+\end{tabularx}\endgroup
+\critere{Tester un parcours public de téléchargement, la publication et sa mise à jour par l'auteur, le refus d'un autre compte, une archive corrompue et les opérations Git locales et distantes.}
+
+\clearpage
+\rubrique{Itération 7 -- Finalisation du projet}
+\textbf{Cas concernés :} vérification complète de CU01 à CU08.
+\par
+\begingroup\small
+\begin{tabularx}{\textwidth}{@{}p{2cm}Y@{}}
+\toprule\textbf{Membre} & \textbf{Travail prévu}\\\midrule
+Emelyne & Tests du parcours utilisateur et de l'éditeur, puis rédaction de la documentation utilisateur.\\
+Taïno & Tests du moteur et de l'application exportée, puis corrections d'intégration.\\
+Logan & Tests du Workshop et des droits, puis préparation des projets de démonstration.\\
+Rayane & Tests du compilateur et de Git, puis intégration finale et préparation des démonstrations.\\
+\bottomrule
+\end{tabularx}\endgroup
+\critere{Présenter les exemples d'échecs et de Tetris, puis dérouler les parcours création, sauvegarde, réouverture, compilation, exécution et export. Vérifier Git et le Workshop, corriger les défauts restants et préparer ensemble la soutenance.}
+
+L'assistant IA ne sera abordé que si ces travaux sont terminés et si le temps disponible le permet.
+
+\section{Projets d'exemple et vérification du langage}
+\subsection{Créer et exécuter un Jeu de la vie}
+Cet exemple vérifie les classes personnalisées, les fonctions, les boucles, l'accès aux cases et la mise à jour périodique.
+\begin{enumerate}
+\item L'utilisateur crée un projet et définit les dimensions de sa grille.
+\item Il crée un type \texttt{Cellule} héritant d'\texttt{Element}, avec un attribut booléen \texttt{estVivante}.
+\item Il définit les méthodes calculant le prochain état à partir de l'état actuel et des cellules voisines.
+\item Il initialise la grille et les cellules vivantes de départ.
+\item Il relie le calcul et l'application de la génération suivante à un événement périodique, puis compile et lance le projet.
+\end{enumerate}
+\critere{La grille s'affiche dans une fenêtre indépendante. Une configuration stable reste stable et un oscillateur retrouve son état initial après sa période. Le résultat ne dépend pas de l'ordre de parcours des cellules.}
+
+\subsection{Vérifications complémentaires avec Tetris et les échecs}
+Tetris permettra de vérifier le clavier, les déplacements, les collisions et l'évolution du score. L'exemple d'échecs portera sur la sélection et les déplacements des pièces, les méthodes des classes personnalisées et les événements souris. Les règles plus avancées ne seront ajoutées qu'après validation de ces comportements.
+
+\clearpage
+\subsection{Exemple de Blueprint : retrouver un trésor}
+Au démarrage, un trésor est placé sur une case aléatoire d'une grille de $3\times3$. Lorsque le joueur clique sur une case, le programme compare sa position à celle du trésor. Il affiche « Trouvé ! » ou « Mauvaise case ». Un succès déclenche un nouveau placement et une nouvelle manche.
+
+\begin{center}
+\includegraphics[width=\textwidth]{blueprint_tresor.png}
+\captionof{figure}{Blueprint du jeu : initialisation, clic sur une case et test de la position.}
+\end{center}
+
+La fonction \texttt{Placer Tresor} tire deux entiers entre 0 et 2, construit des coordonnées et les renvoie au programme appelant. Le même traitement peut ainsi être réutilisé au démarrage et après chaque réussite.
+
+\begin{center}
+\includegraphics[width=0.75\textwidth]{fonction_tresor.png}
+\captionof{figure}{Fonction de placement aléatoire du trésor.}
+\end{center}
+
+\critere{La position tirée reste dans la grille. Un clic sur une mauvaise case ne déclenche pas une nouvelle manche. Un clic sur la bonne case affiche le message de réussite et appelle à nouveau la fonction de placement.}
+
+\end{document}
