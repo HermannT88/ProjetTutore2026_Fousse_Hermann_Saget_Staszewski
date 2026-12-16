@@ -387,7 +387,7 @@ public class Grid {
     private void checkElementNotOnGrid(Element elt) {
         for (Element e : allElements) {
             if (e == elt) {
-                throw new ElementAlreadyHereException();
+                throw new ElementAlreadyOnGridException();
             }
         }
     }
