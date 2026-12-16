@@ -2,11 +2,17 @@ package Compilation;
 
 import CompilationPackage.Compilation;
 import CompilationPackage.InputOutput;
+import CompilationPackage.JavaFileWriter;
 import CompilationPackage.Node;
 import GenerationJava.GenerationStrategyFactory;
 import GenerationJava.NodeBuildError;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -26,6 +32,14 @@ public class testsCompilation {
 
     private static final String json_correct = "test/Json/TestCorrect.json";
 
+    private static final String NOM_FICHIER = "TestGenere.java";
+    private final Path fichierTest = Path.of(NOM_FICHIER);
+
+    @BeforeEach
+    @AfterEach
+    void nettoyerFichier() throws IOException {
+        Files.deleteIfExists(fichierTest);
+    }
 
     private Compilation fromFile(String filePath) {
         return new Compilation(filePath);
@@ -147,5 +161,68 @@ public class testsCompilation {
         for (int i = 0; i < tree.size(); i++) {
             assertEquals(tree.get(i), tree2.get(i));
         }
+    }
+
+    @Test
+    public void  test9_testMethodeEcritureCorrect_NomClasseSansExtensionEtCode() throws IOException {
+        String code = "System.out.println(\"Bonjour\");";
+
+        JavaFileWriter.ecrire(NOM_FICHIER, code);
+
+        assertTrue(Files.exists(fichierTest), "Le fichier doit être créé");
+
+        String contenu = Files.readString(fichierTest);
+        assertTrue(contenu.startsWith("public class TestGenere {\n"),
+                "Le fichier doit commencer par 'public class TestGenere {' sans '.java'");
+        assertFalse(contenu.contains("TestGenere.java"),
+                "Le nom de la classe ne doit pas contenir '.java'");
+        assertTrue(contenu.contains(code),
+                "Le fichier doit contenir le code attendu");
+    }
+
+    @Test
+    public void test10_testMethodeEcritureCorrect_NouveauFichier() throws IOException {
+        String code = "System.out.println(\"Hello\");";
+
+        JavaFileWriter.ecrire(NOM_FICHIER, code);
+
+        String attendu =
+                "public class TestGenere {\n" +
+                        "    public static void main(String[] args) {\n" +
+                        "System.out.println(\"Hello\");\n" +
+                        "    }\n" +
+                        "}\n";
+
+        assertEquals(attendu, Files.readString(fichierTest));
+    }
+
+    @Test
+    public void test11_testMethodeEcritureCorrect_FichierExistant() throws IOException {
+        String code1 = "System.out.println(\"Premier\");";
+        String code2 = "System.out.println(\"Deuxieme\");";
+
+        JavaFileWriter.ecrire(NOM_FICHIER, code1);
+        JavaFileWriter.ecrire(NOM_FICHIER, code2);
+
+        String contenu = Files.readString(fichierTest);
+        assertTrue(contenu.contains(code1), "L'ancien code doit être conservé");
+        assertTrue(contenu.contains(code2), "Le nouveau code doit être ajouté");
+        assertTrue(contenu.trim().endsWith("}"), "La classe doit rester correctement fermée");
+    }
+
+    @Test
+    public void test12_testEcritureMainJava() throws IOException {
+
+        Compilation c = fromFile(json_correct);
+        c.ecrireCode();
+
+        // Lecture du fichier Main.java
+        String contenu = Files.readString(Path.of("Main.java"));
+
+        // Vérification du code généré
+        assertTrue(contenu.contains("public class Main {"));
+        assertTrue(contenu.contains("public static void main(String[] args) {"));
+        assertTrue(contenu.contains("if(true){System.out.println(\"La condition est vraie\");}else{System.out.println(\"La condition est fausse\");}"));
+
     }
 }
