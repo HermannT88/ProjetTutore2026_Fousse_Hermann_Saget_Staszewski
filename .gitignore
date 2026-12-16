@@ -41,3 +41,6 @@ replay_pid*
 
 # Projet de l'utilisateur
 projets/
+
+# Fichiers LaTex
+/documents/iteration-2/compilation/source
