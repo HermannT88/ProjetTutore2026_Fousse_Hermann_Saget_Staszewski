@@ -5,27 +5,17 @@
 	import VariablesList from '#lib/components/editor/VariablesList.svelte';
 	import NodePicker from '#lib/components/editor/NodePicker.svelte';
 	import VisualEditor from '#lib/components/editor/VisualEditor.svelte';
-	import type { Blueprint } from '#lib/types/Project.svelte.ts';
-	import { onMount } from 'svelte';
 
 	// le projet est chargé depuis le serveur via le load function dans +page.server.ts
 	// data ici est le projet
 	let { data }: PageProps = $props();
-	let variables = $derived(data.project.variables);
-	let fonctions = $derived(data.project.fonctions);
-	let classes = $derived(data.project.classes);
+	let project = $derived(data.project);
+	let blueprintAfficher = $derived(project.blueprint);
 	let nodePickerOuvert = $state(false);
-
-	let blueprintAfficher = $state<Blueprint | null>(null);
-
-	onMount(() => {
-		// par défaut le blueprint affiché est celui du main (le principale)
-		blueprintAfficher = data.project.blueprint;
-	});
 </script>
 
 <div class="w-full h-full grid-cols-2 grid" id="editor">
-	<!-- L'éditeur est partagé en deux colonnes : celle de gauche contient elle-même quatres sections -->
+	<!-- L'éditeur est partagé en deux colonnes : celle de gauche contient elle-même quatre sections -->
 	<section class="flex flex-col gap-4 border-r-4 border-r-violet-200 bg-violet-50 p-4">
 		<!-- La première section contient les boutons de l'éditeur -->
 		<div class="flex flex-row gap-2">
@@ -48,12 +38,13 @@
 		</div>
 		<!-- La deuxième section contient les variables du blueprint -->
 		<div class="flex flex-col gap-2 border-t-4 border-t-violet-200 pt-2">
-			<VariablesList bind:variables />
+			<VariablesList bind:variables={blueprintAfficher.variables} />
 		</div>
 		<!-- La troisième section contient les fonctions du blueprint -->
 		<div class="flex flex-col gap-2 border-t-4 border-t-violet-200 pt-2">
 			<BlueprintList
-				bind:arrayDeBlueprint={fonctions}
+				bind:arrayDeBlueprint={project.fonctions}
+				mainBlueprint={project.blueprint}
 				nomDeLaListe="fonction"
 				bind:blueprintSelectionne={blueprintAfficher}
 			/>
@@ -61,7 +52,8 @@
 		<!-- La quatrième section contient les classes du blueprint -->
 		<div class="flex flex-col gap-2 border-t-4 border-t-violet-200 pt-2">
 			<BlueprintList
-				bind:arrayDeBlueprint={classes}
+				bind:arrayDeBlueprint={project.classes}
+				mainBlueprint={project.blueprint}
 				nomDeLaListe="classe"
 				bind:blueprintSelectionne={blueprintAfficher}
 			/>
@@ -70,7 +62,7 @@
 
 	<!-- La deuxième colonne contient le canvas de l'éditeur -->
 	<div class="flex flex-col gap-4 bg-violet-50 p-4">
-		<VisualEditor bind:blueprint={blueprintAfficher} mainBlueprint={data.project.blueprint} />
+		<VisualEditor bind:blueprint={blueprintAfficher} mainBlueprint={project.blueprint} />
 	</div>
 </div>
 

@@ -15,6 +15,7 @@ public class OnStartGeneration implements GenrationStrategy {
         return next == null ? "" : next.generateJava();
     }
 
+
     @Override
     public String getFileName() {
         return "Main.java";

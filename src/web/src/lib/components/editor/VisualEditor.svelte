@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Blueprint } from '#lib/types/Project.svelte.ts';
+	import type { BlueprintData } from '#lib/types/Project.svelte.ts';
 	import { ArrowLeft, Icon } from 'svelte-hero-icons';
 	import BlueprintCanvas from './BlueprintCanvas.svelte';
 
@@ -7,8 +7,8 @@
 		blueprint = $bindable(),
 		mainBlueprint
 	}: {
-		blueprint: Blueprint | null;
-		mainBlueprint: Blueprint;
+		blueprint: BlueprintData;
+		mainBlueprint: BlueprintData;
 	} = $props();
 
 	// stockage zoom actuel
@@ -97,14 +97,14 @@
 		</BlueprintCanvas>
 
 		{#if blueprint.name !== mainBlueprint.name}
-			<p
+			<button
 				type="button"
 				class="absolute top-0 left-0 flex flex-row items-center justify-center gap-x-2 bg-violet-300 border-violet-200 h-10 rounded-br-2xl border-b-2 border-r-2 w-40 cursor-pointer"
 				onclick={() => (blueprint = mainBlueprint)}
 			>
 				<Icon src={ArrowLeft} class="size-5" />
 				Main
-			</p>
+			</button>
 		{/if}
 	{:else}
 		<p class="mt-4 ml-4">Aucun blueprint de sélectionné</p>

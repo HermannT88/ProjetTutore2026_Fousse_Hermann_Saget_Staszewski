@@ -34,9 +34,12 @@
         </dependency>
     </dependencies>
 
-    <build>
+<build>
         <sourceDirectory>src</sourceDirectory>
         <resources>
+            <resource>
+                <directory>resources</directory>
+            </resource>
             <resource>
                 <directory>../shared</directory>
                 <includes>
@@ -50,7 +53,7 @@
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.8</version>
                 <configuration>
-                    <mainClass>Main</mainClass>
+                    <mainClass>Display.Launcher</mainClass>
                 </configuration>
             </plugin>
         </plugins>

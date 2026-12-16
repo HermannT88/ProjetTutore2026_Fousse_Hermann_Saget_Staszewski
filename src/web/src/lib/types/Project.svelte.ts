@@ -19,37 +19,47 @@ type BlueprintPort = { nodeid: string; port: string };
 
 export class Blueprint {
 	name: string;
+	variables: Record<string, VariableType> = $state({});
+	noeuds: BlueprintNode[] = $state([]);
 
-	/**
-	 * @param {string} name Nom du blueprint dans le projet.
-	 */
-	constructor(name: string) {
+	constructor(name: string){
 		this.name = name;
 	}
 
-	noeuds: BlueprintNode[] = [];
+	setVariable(name: string, type: VariableType) {
+		this.variables[name] = type;
+	}
 }
 
-// Nécessaire pour transmettre les données du projet entre le serveur et le client sans les méthodes de la classe Project
-export type ProjectData = Pick<Project, 'id' | 'name' | 'date' | 'variables' | 'blueprint' | 'fonctions' | 'classes'>;
+// SvelteKit transmet les données des blueprints sans leurs méthodes.
+export type BlueprintData = Pick<Blueprint, 'name' | 'variables' | 'noeuds'>;
+export type ProjectData = Pick<Project, 'id' | 'name' | 'date'> & {
+	blueprint: BlueprintData;
+	fonctions: BlueprintData[];
+	classes: BlueprintData[];
+};
+
+/**
+ * Rend les données de la page réactives sans copier le projet lu par le header.
+ * @param {ProjectData} project Projet chargé par SvelteKit.
+ * @returns {ProjectData} Projet modifiable dans l'éditeur.
+ */
+export function projetReactif(project: ProjectData): ProjectData {
+	const editable = $state(project);
+	return editable;
+}
 
 export class Project {
 	id: number;
 	name: string;
 	date: Date;
-
-	variables: Record<string, VariableType> = $state({});
 	blueprint = new Blueprint('main');
-	fonctions: Blueprint[] = [];
-	classes: Blueprint[] = [];
+	fonctions: Blueprint[] = $state([]);
+	classes: Blueprint[] = $state([]);
 
 	constructor(nom: string, date: Date, id: number) {
 		this.name = nom;
 		this.date = date;
 		this.id = id;
-	}
-
-	setVariable(name: string, type: VariableType) {
-		this.variables[name] = type;
 	}
 }
