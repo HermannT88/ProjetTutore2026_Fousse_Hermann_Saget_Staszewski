@@ -44,3 +44,6 @@ projets/
 
 # Fichiers LaTex
 /documents/iteration-2/compilation/source
+
+# Fichier généré par le compilateur
+/Main.java
