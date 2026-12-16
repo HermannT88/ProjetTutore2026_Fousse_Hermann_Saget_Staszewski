@@ -196,4 +196,12 @@ public class Compilation {
             }
         }
     }
+
+    /**
+     * Méthode pour récuperer l'attribut trees
+     * @return l'arbre des premiers noeuds de chaque blueprint
+     */
+    public ArrayList<Node> getTrees() {
+        return trees;
+    }
 }

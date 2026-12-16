@@ -1,0 +1,50 @@
+[
+    {
+        "name": "main",
+        "variables": {},
+        "noeuds": [
+            {
+                "id": "0",
+                "type": "ON_START",
+                "children": {
+                    "next": [{ "nodeid": "1", "port": "exec" }]
+                }
+            },
+            {
+                "id": "1",
+                "type": "IF",
+                "params": [
+                    {
+                        "name": "condition",
+                        "type": "boolean",
+                        "value": "true"
+                    }
+                ],
+                "return": [],
+                "children": {
+                    "true": [{ "nodeid": "2", "port": "exec" }],
+                    "false": [{ "nodeid": "3", "port": "exec" }]
+                }
+            },
+            {
+                "id": "2",
+                "type": "DISPLAY_VALUE",
+                "return": [],
+                "children": {}
+            },
+            {
+                "id": "3",
+                "type": "DISPLAY_VALUE",
+                "params": [
+                    {
+                        "name": "value",
+                        "type": "string",
+                        "value": "La condition est fausse"
+                    }
+                ],
+                "return": [],
+                "children": {}
+            }
+        ]
+    }
+]

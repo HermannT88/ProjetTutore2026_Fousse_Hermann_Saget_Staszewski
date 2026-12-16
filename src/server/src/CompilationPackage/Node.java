@@ -75,4 +75,15 @@ public class Node {
     public GenrationStrategy getType() {
         return type;
     }
+
+    /**
+     * Méthode equals de la classe noeud
+     * @param obj Noeud avec lequel on compare ce noeud
+     * @return
+     */
+    @Override
+    public boolean equals(Object obj) {
+        Node n = (Node)obj;
+        return this.id.equals(n.id);
+    }
 }
