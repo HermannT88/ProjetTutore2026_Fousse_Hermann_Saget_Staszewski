@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { Icon, Plus } from 'svelte-hero-icons';
 	import type { PageProps } from './$types';
+	import BlueprintList from '#lib/components/editor/BlueprintList.svelte';
 	import VariablesList from '#lib/components/editor/VariablesList.svelte';
 	import NodePicker from '#lib/components/editor/NodePicker.svelte';
 	import VisualEditor from '#lib/components/editor/VisualEditor.svelte';
@@ -9,11 +10,13 @@
 	// data ici est le projet
 	let { data }: PageProps = $props();
 	let variables = $derived(data.project.variables);
+	let fonctions = $derived(data.project.fonctions);
+	let classes = $derived(data.project.classes);
 	let nodePickerOuvert = $state(false);
 </script>
 
 <div class="w-full h-full grid-cols-2 grid" id="editor">
-	<!-- L'éditeur est partagé en deux colonnes : celle de gauche contient elle meme deux sections -->
+	<!-- L'éditeur est partagé en deux colonnes : celle de gauche contient elle-même quatres sections -->
 	<section class="flex flex-col gap-4 border-r-4 border-r-violet-200 bg-violet-50 p-4">
 		<!-- La première section contient les boutons de l'éditeur -->
 		<div class="flex flex-row gap-2">
@@ -33,22 +36,24 @@
 					</div>
 				{/if}
 			</div>
-			<button
-				class="inline-flex items-center gap-1 px-2 bg-violet-100 text-violet-900 hover:bg-violet-200 border-2 border-violet-200"
-			>
-				<Icon src={Plus} class="size-4" aria-hidden="true" />
-				Fonction
-			</button>
 		</div>
 		<!-- La deuxième section contient les variables du blueprint -->
 		<div class="flex flex-col gap-2 border-t-4 border-t-violet-200 pt-2">
 			<VariablesList bind:variables />
 		</div>
+		<!-- La troisième section contient les fonctions du blueprint -->
+		<div class="flex flex-col gap-2 border-t-4 border-t-violet-200 pt-2">
+			<BlueprintList bind:arrayDeBlueprint={fonctions} nomDeLaListe="fonction" />
+		</div>
+		<!-- La quatrième section contient les classes du blueprint -->
+		<div class="flex flex-col gap-2 border-t-4 border-t-violet-200 pt-2">
+			<BlueprintList bind:arrayDeBlueprint={classes} nomDeLaListe="classe" />
+		</div>
 	</section>
 
 	<!-- La deuxième colonne contient le canvas de l'éditeur -->
 	<div class="flex flex-col gap-4 bg-violet-50 p-4">
-		<VisualEditor project = {data.project}/>
+		<VisualEditor project={{ ...data.project, fonctions }} />
 	</div>
 </div>
 

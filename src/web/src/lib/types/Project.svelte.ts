@@ -18,11 +18,20 @@ type BlueprintNode = {
 type BlueprintPort = { nodeid: string; port: string };
 
 export class Blueprint {
+	name: string;
+
+	/**
+	 * @param {string} name Nom du blueprint dans le projet.
+	 */
+	constructor(name: string) {
+		this.name = name;
+	}
+
 	noeuds: BlueprintNode[] = [];
 }
 
 // Nécessaire pour transmettre les données du projet entre le serveur et le client sans les méthodes de la classe Project
-export type ProjectData = Pick<Project, 'id' | 'name' | 'date' | 'variables' | 'blueprint'>;
+export type ProjectData = Pick<Project, 'id' | 'name' | 'date' | 'variables' | 'blueprint' | 'fonctions' | 'classes'>;
 
 export class Project {
 	id: number;
@@ -30,7 +39,9 @@ export class Project {
 	date: Date;
 
 	variables: Record<string, VariableType> = $state({});
-	blueprint = new Blueprint();
+	blueprint = new Blueprint('main');
+	fonctions: Blueprint[] = [];
+	classes: Blueprint[] = [];
 
 	constructor(nom: string, date: Date, id: number) {
 		this.name = nom;

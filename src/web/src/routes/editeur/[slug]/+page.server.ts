@@ -18,7 +18,16 @@ export const load: PageServerLoad =  ({ params }) => {
     project.setVariable("var3", VariableType.BOOLEAN);
 
 	if (project) {
-		return { project: { ...project, variables: project.variables, blueprint: { ...project.blueprint } } };
+		// SvelteKit attend des objets simples pour chaque blueprint
+		return {
+			project: {
+				...project,
+				variables: project.variables,
+				blueprint: { ...project.blueprint },
+				fonctions: project.fonctions.map(fonction => ({ ...fonction })),
+				classes: project.classes.map(classe => ({ ...classe }))
+			}
+		};
 	}
 
 	error(404, 'Not found');
