@@ -8,7 +8,7 @@ public class Main {
     public static void main(String[] args) {
 
         try {
-            Compilation c = new Compilation("Test.json");
+            Compilation c = new Compilation("TestCorrect.json");
             c.ecrireCode();
             HTTPServer.HttpServerManager.start();
             System.out.println("Serveur démarré");
