@@ -9,6 +9,8 @@ import com.sun.net.httpserver.HttpServer;
 import java.io.*;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 public class HttpServerManager {
 
@@ -31,22 +33,30 @@ public class HttpServerManager {
         return false;
     }
 
-
     /**
-     * Méthode qui va lancer le serveur http, elle dispose de tous les handpoints
+     * Méthode qui va lancer le serveur avec le dossier par défaut projects
      * @throws IOException
      */
     public static void start() throws IOException {
+        start("projets");
+    }
+
+
+    /**
+     * Méthode qui va lancer le serveur http, elle dispose de tous les endpoints
+     * @throws IOException
+     */
+    public static void start(String dossierProject) throws IOException {
 
         HttpServer server = HttpServer.create(new InetSocketAddress(5457), 0);
 
-        // Handpoint permettant la récupération de tous les projets de l'utilisateur
+        // endpoint permettant la récupération de tous les projets de l'utilisateur
         server.createContext("/projects", exchange -> {
 
             if (!accepterRequete(exchange, "GET")) return;
 
             try{
-                File dossier = new File("projets");
+                File dossier = new File(dossierProject);
 
                 // Créer le dossier s'il n'existe pas
                 dossier.mkdirs();
@@ -101,7 +111,7 @@ public class HttpServerManager {
             }
         });
 
-        // Handpoint permettant de sauvegarder un projet
+        // endpoint permettant de sauvegarder un projet
         server.createContext("/save", exchange -> {
             if (!accepterRequete(exchange, "POST")) return;
             try {
@@ -113,7 +123,7 @@ public class HttpServerManager {
                 String name = projet.get("name").getAsString();
 
                 // Créer le dossier
-                File dossier = new File("projets");
+                File dossier = new File(dossierProject);
                 dossier.mkdirs();
 
                 // Empêche un utilisateur de naviguer dans les dossier du projet
@@ -166,7 +176,7 @@ public class HttpServerManager {
             }
         });
 
-        // Handpoint permettant de compiler un projet
+        // endpoint permettant de compiler un projet
         server.createContext("/compile", exchange -> {
             if (!accepterRequete(exchange, "POST")) return;
             try {
@@ -217,6 +227,40 @@ public class HttpServerManager {
                 exchange.getResponseHeaders().set("Content-Type", "application/json; charset=UTF-8");
                 exchange.sendResponseHeaders(500, bytes.length);
                 exchange.getResponseBody().write(bytes);
+
+            } finally {
+                exchange.close();
+            }
+        });
+
+        // Swagger pour doccumenter les endpoints du serveur
+
+        server.createContext("/swagger", exchange -> {
+            byte[] contenu = Files.readAllBytes(Path.of("swagger.html"));
+
+            exchange.getResponseHeaders().set(
+                    "Content-Type", "text/html; charset=UTF-8"
+            );
+
+            exchange.sendResponseHeaders(200, contenu.length);
+            exchange.getResponseBody().write(contenu);
+            exchange.close();
+        });
+
+        server.createContext("/openapi.yaml", exchange -> {
+            try {
+                byte[] contenu = Files.readAllBytes(Path.of("openapi.yaml"));
+
+                exchange.getResponseHeaders().set(
+                        "Content-Type", "application/yaml; charset=UTF-8"
+                );
+
+                exchange.sendResponseHeaders(200, contenu.length);
+                exchange.getResponseBody().write(contenu);
+
+            } catch (IOException e) {
+                e.printStackTrace();
+                exchange.sendResponseHeaders(500, -1);
 
             } finally {
                 exchange.close();

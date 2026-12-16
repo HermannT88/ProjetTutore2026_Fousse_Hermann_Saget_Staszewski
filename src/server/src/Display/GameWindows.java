@@ -2,7 +2,7 @@ package Display;
 
 import GameElement.Element;
 import GameElement.Grid;
-import GameElement.TestElement;
+import GameElement.TestElementJeton;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
@@ -153,7 +153,7 @@ public class GameWindows extends Application {
 
         grid.fillColorBackground(1, 3, 5, 8, Color.RED);
 
-        TestElement elt = new TestElement();
+        TestElementJeton elt = new TestElementJeton();
 
         grid.addElement(5,4, elt);
 
