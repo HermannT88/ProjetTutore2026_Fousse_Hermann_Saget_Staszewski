@@ -1,0 +1,82 @@
+
+openapi: 3.0.3
+
+info:
+  title: API du Projet tutoré
+  version: 1.0.0
+  description: API répertoriant les endpoints disponnible dans HttpServerManager
+
+servers:
+  - url: http://localhost:5457
+
+tags:
+  - name: Gestion des projets
+    description: Endpoints permettant de gérer les projets de l'utilisateur
+
+  - name: Compilation des projets
+    description: Endpoints permettant de compiler les blueprints
+
+paths:
+  /projects:
+    get:
+      tags:
+        - Gestion des projets
+      summary: Récupérer tous les projets
+      responses:
+        "200":
+          description: Récupérer la liste de tous les projets de l'utilisateur
+
+
+  /save:
+    post:
+      tags:
+        - Gestion des projets
+      summary: Enregistrer un projet
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            example:
+              name: "Mon projet"
+              id: 1
+              date: "2026-12-16T00:00:00.000Z"
+              variables: { }
+              blueprints:
+                - name: "main"
+                  variables: { }
+                  noeuds:
+                    - id: "0"
+                      type: "ON_START"
+                      children: { }
+      responses:
+        "201":
+          description: Projet enregistré
+        "500":
+          description: Erreur lors de l'enregistrement
+
+
+  /compile:
+    post:
+      tags:
+        - Compilation des projets
+      summary: Compiler un projet
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+            example:
+              - name: "main"
+                variables: { }
+                noeuds:
+                  - id: "0"
+                    type: "ON_START"
+                    children: { }
+      responses:
+        "200":
+          description: Compilation réussie
+        "500":
+          description: Échec de la compilation

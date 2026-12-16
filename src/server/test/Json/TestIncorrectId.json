@@ -1,0 +1,14 @@
+[
+  {
+    "name": "main",
+    "variables": {},
+    "noeuds": [
+      {
+        "type": "ON_START",
+        "params": [],
+        "return": [],
+        "children": {}
+      }
+    ]
+  }
+]
