@@ -20,7 +20,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
-public class testsCompilation {
+public class TestCompilation {
 
     private static final String json_noChildren = "test/Json/TestIncorrectChildren.json";
     private static final String json_noId = "test/Json/TestIncorrectId.json";
