@@ -41,7 +41,17 @@
 	<h1 class="text-2xl font-bold"><a href="/">No-Code 2D</a></h1>
 
 	{#if project}
-		<h2 class="absolute left-1/2 -translate-x-1/2 text-xl font-semibold">{project.name}</h2>
+		<h2 class="absolute left-1/2 flex max-w-[42%] -translate-x-1/2 items-center gap-2 text-xl font-semibold">
+			<span class="truncate" title={project.name}>{project.name}</span>
+			<span class="text-violet-400" aria-hidden="true">/</span>
+			<span class="truncate text-violet-700">
+			{#if project.blueprintActif}
+				{project.blueprintActif.name}
+			{:else}
+				{project.blueprint.name}
+			{/if}
+			</span>
+		</h2>
 	{/if}
 
 	{#if isLoginPage}

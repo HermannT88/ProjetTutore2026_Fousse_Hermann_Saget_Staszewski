@@ -99,7 +99,7 @@
 		{#if blueprint.name !== mainBlueprint.name}
 			<button
 				type="button"
-				class="absolute top-0 left-0 flex flex-row items-center justify-center gap-x-2 bg-violet-300 border-violet-200 h-10 rounded-br-2xl border-b-2 border-r-2 w-40 cursor-pointer"
+				class="absolute top-0 left-0 flex flex-row items-center justify-center gap-x-2 bg-violet-300 border-violet-200 h-10 rounded-br-2xl border-b-2 border-r-2 w-40 cursor-pointer text-violet-950"
 				onclick={() => (blueprint = mainBlueprint)}
 			>
 				<Icon src={ArrowLeft} class="size-5" />

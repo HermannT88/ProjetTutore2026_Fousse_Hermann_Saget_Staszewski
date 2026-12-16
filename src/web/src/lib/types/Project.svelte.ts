@@ -22,7 +22,7 @@ export class Blueprint {
 	variables: Record<string, VariableType> = $state({});
 	noeuds: BlueprintNode[] = $state([]);
 
-	constructor(name: string){
+	constructor(name: string) {
 		this.name = name;
 	}
 
@@ -35,6 +35,7 @@ export class Blueprint {
 export type BlueprintData = Pick<Blueprint, 'name' | 'variables' | 'noeuds'>;
 export type ProjectData = Pick<Project, 'id' | 'name' | 'date'> & {
 	blueprint: BlueprintData;
+	blueprintActif?: BlueprintData;
 	fonctions: BlueprintData[];
 	classes: BlueprintData[];
 };
@@ -44,8 +45,9 @@ export type ProjectData = Pick<Project, 'id' | 'name' | 'date'> & {
  * @param {ProjectData} project Projet chargé par SvelteKit.
  * @returns {ProjectData} Projet modifiable dans l'éditeur.
  */
-export function projetReactif(project: ProjectData): ProjectData {
-	const editable = $state(project);
+export function projetReactif(project: ProjectData) {
+	const editable = $state({ ...project, blueprintActif: project.blueprint });
+	editable.blueprintActif = editable.blueprint;
 	return editable;
 }
 

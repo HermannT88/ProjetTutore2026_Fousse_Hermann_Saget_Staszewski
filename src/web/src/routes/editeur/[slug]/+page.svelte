@@ -10,7 +10,6 @@
 	// data ici est le projet
 	let { data }: PageProps = $props();
 	let project = $derived(data.project);
-	let blueprintAfficher = $derived(project.blueprint);
 	let nodePickerOuvert = $state(false);
 </script>
 
@@ -38,7 +37,7 @@
 		</div>
 		<!-- La deuxième section contient les variables du blueprint -->
 		<div class="flex flex-col gap-2 border-t-4 border-t-violet-200 pt-2">
-			<VariablesList bind:variables={blueprintAfficher.variables} />
+			<VariablesList bind:variables={project.blueprintActif.variables} />
 		</div>
 		<!-- La troisième section contient les fonctions du blueprint -->
 		<div class="flex flex-col gap-2 border-t-4 border-t-violet-200 pt-2">
@@ -46,7 +45,7 @@
 				bind:arrayDeBlueprint={project.fonctions}
 				mainBlueprint={project.blueprint}
 				nomDeLaListe="fonction"
-				bind:blueprintSelectionne={blueprintAfficher}
+				bind:blueprintSelectionne={project.blueprintActif}
 			/>
 		</div>
 		<!-- La quatrième section contient les classes du blueprint -->
@@ -55,14 +54,14 @@
 				bind:arrayDeBlueprint={project.classes}
 				mainBlueprint={project.blueprint}
 				nomDeLaListe="classe"
-				bind:blueprintSelectionne={blueprintAfficher}
+				bind:blueprintSelectionne={project.blueprintActif}
 			/>
 		</div>
 	</section>
 
 	<!-- La deuxième colonne contient le canvas de l'éditeur -->
 	<div class="flex flex-col gap-4 bg-violet-50 p-4">
-		<VisualEditor bind:blueprint={blueprintAfficher} mainBlueprint={project.blueprint} />
+		<VisualEditor bind:blueprint={project.blueprintActif} mainBlueprint={project.blueprint} />
 	</div>
 </div>
 
