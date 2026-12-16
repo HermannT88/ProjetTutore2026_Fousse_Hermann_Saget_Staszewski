@@ -30,8 +30,12 @@
 	async function compileProject() {
 		if (!project) return;
 
-		// On conserve les ports de chaque connexion pour le compilateur
-		await api.compileProject([project.blueprint, ...project.fonctions, ...project.classes]);
+		// Le serveur refuse les blueprints vides, mais on lui laisse toujours vérifier le main
+		const blueprints = [...project.fonctions, ...project.classes].filter(
+			// enlève les blueprints vides pour ne pas les envoyer au serveur
+			(blueprint) => blueprint.noeuds.length > 0
+		);
+		await api.compileProject([project.blueprint, ...blueprints]);
 	}
 </script>
 
