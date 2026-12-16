@@ -116,4 +116,55 @@ public class TestServer {
             }
         }
     }
+
+    @Test
+    public void test3_Save_projetValide() throws Exception {
+        String json = """
+            {
+              "name": "ProjetTest",
+              "blueprints": []
+            }
+            """;
+
+        HttpResponse<String> res = envoyerPost("/save", json);
+
+        assertEquals(201, res.statusCode());
+        assertTrue(Files.exists(dossierProjetsTemp.resolve("ProjetTest.json")));
+    }
+
+    @Test
+    public void test4_Save_bonBlueprintAuBonEndroit() throws Exception {
+        String json = """
+            {
+              "name": "ProjetBlueprint",
+              "blueprints": [
+                {
+                  "name": "main",
+                  "noeuds": [
+                    { "id": "0", "type": "ON_START", "params": [], "return": [], "children": {} }
+                  ]
+                }
+              ]
+            }
+            """;
+
+        HttpResponse<String> res = envoyerPost("/save", json);
+
+        assertEquals(201, res.statusCode());
+        Path fichierAttendu = dossierProjetsTemp.resolve("ProjetBlueprint.json");
+        assertTrue(Files.exists(fichierAttendu));
+
+        JsonObject contenu = JsonParser.parseString(Files.readString(fichierAttendu)).getAsJsonObject();
+        assertEquals("ProjetBlueprint", contenu.get("name").getAsString());
+        assertEquals("main", contenu.getAsJsonArray("blueprints").get(0).getAsJsonObject().get("name").getAsString());
+    }
+
+    @Test
+    public void test5_Save_jsonMauvais() throws Exception {
+        HttpResponse<String> res = envoyerPost("/save", "{json invalide");
+
+        assertEquals(500, res.statusCode());
+        JsonObject body = JsonParser.parseString(res.body()).getAsJsonObject();
+        assertTrue(body.get("error").getAsBoolean());
+    }
 }
