@@ -2,7 +2,7 @@ import type { NodeType } from './NodeType';
 import type { VariableType } from './VariableType';
 
 // représente une donnée en entrée ou en sortie d'un noeud
-type BlueprintParameter = { name: string; type: string; value: string };
+type BlueprintParameter = { name: string; type: string; source: string | BlueprintPort };
 
 // représente le noeud d'un blueprint
 type BlueprintNode = {

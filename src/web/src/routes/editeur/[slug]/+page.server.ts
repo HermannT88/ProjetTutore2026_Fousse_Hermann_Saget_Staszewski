@@ -30,7 +30,7 @@ export const load: PageServerLoad =  ({ params }) => {
 		{
 			id: '1',
 			type: NodeType.IF,
-			params: [{ name: 'condition', type: VariableType.BOOLEAN, value: 'true' }],
+			params: [{ name: 'condition', type: VariableType.BOOLEAN, source: 'true' }],
 			return: [],
 			children: {
 				true: [{ nodeid: '2', port: 'exec' }],
@@ -40,14 +40,14 @@ export const load: PageServerLoad =  ({ params }) => {
 		{
 			id: '2',
 			type: NodeType.DISPLAY_VALUE,
-			params: [{ name: 'value', type: VariableType.STRING, value: 'La condition est vraie' }],
+			params: [{ name: 'value', type: VariableType.STRING, source: 'La condition est vraie' }],
 			return: [],
 			children: {}
 		},
 		{
 			id: '3',
 			type: NodeType.DISPLAY_VALUE,
-			params: [{ name: 'value', type: VariableType.STRING, value: 'La condition est fausse' }],
+			params: [{ name: 'value', type: VariableType.STRING, source: 'La condition est fausse' }],
 			return: [],
 			children: {}
 		}
