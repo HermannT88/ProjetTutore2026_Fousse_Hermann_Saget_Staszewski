@@ -22,8 +22,9 @@ export class Api {
 			const response = await fetch(`http://localhost:5457/${endpoint}`);
 
 			if (!response.ok) {
-				toast.error('La requête a échoué.');
-				return null;
+    			const result = (await response.json()) as ApiResponse;
+    			toast.error(result.message);
+    			return null;
 			}
 
 			const result = (await response.json()) as ApiResponse;
@@ -57,8 +58,9 @@ export class Api {
 			});
 
 			if (!response.ok) {
-				toast.error('La requête a échoué.');
-				return null;
+    			const result = (await response.json()) as ApiResponse;
+    			toast.error(result.message);
+    			return null;
 			}
 
 			const result = (await response.json()) as ApiResponse;

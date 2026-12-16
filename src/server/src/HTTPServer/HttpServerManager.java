@@ -150,6 +150,10 @@ public class HttpServerManager {
                 );
 
                 String response = gson.toJson(resultat);
+                exchange.getResponseHeaders().set(
+                    "Content-Type",
+                    "application/json; charset=UTF-8"
+                );
                 exchange.sendResponseHeaders(500, 0);
                 try (var writer = new OutputStreamWriter(exchange.getResponseBody(), StandardCharsets.UTF_8)) {writer.write(response);  }
             } finally {
