@@ -1,13 +1,15 @@
 <script lang="ts">
-	import type { ProjectData } from '#lib/types/Project.svelte.ts';
+	import type { BlueprintData } from '#lib/types/Project.svelte.ts';
+	import { ArrowLeft, Icon } from 'svelte-hero-icons';
 	import BlueprintCanvas from './BlueprintCanvas.svelte';
 
-	// Le serveur transmet les données des blueprints sans leurs méthodes
-	interface Props {
-		project: ProjectData;
-	}
-
-	let { project }: Props = $props();
+	let {
+		blueprint = $bindable(),
+		mainBlueprint
+	}: {
+		blueprint: BlueprintData;
+		mainBlueprint: BlueprintData;
+	} = $props();
 
 	// stockage zoom actuel
 	let scale = $state(1);
@@ -71,25 +73,40 @@
 
 <!-- TODO -->
 <!-- Affichage du canva -->
-<div class="h-full w-full overflow-hidden rounded-xl border-2 border-violet-200 bg-white">
-	<BlueprintCanvas bind:scale>
-		<!-- Création div pour chaque bloc -->
-		{#each nodes as node (node.id)}
-			<div
-				role="group"
-				onpointerdown={(e) => startDrag(e, node.id)}
-				onpointermove={moveDrag}
-				onpointerup={endDrag}
-				style:transform="translate3d({node.x}px, {node.y}px, 0)"
-				class="pointer-events-auto absolute top-0 left-0 w-52 cursor-move rounded-lg border-2 border-violet-300 bg-white shadow-md"
+<div class="h-full w-full relative overflow-hidden rounded-xl border-2 border-violet-200 bg-white">
+	{#if blueprint}
+		<BlueprintCanvas bind:scale>
+			<!-- Création div pour chaque bloc -->
+			{#each nodes as node (node.id)}
+				<div
+					role="group"
+					onpointerdown={(e) => startDrag(e, node.id)}
+					onpointermove={moveDrag}
+					onpointerup={endDrag}
+					style:transform="translate3d({node.x}px, {node.y}px, 0)"
+					class="pointer-events-auto absolute top-0 left-0 w-52 cursor-move rounded-lg border-2 border-violet-300 bg-white shadow-md"
+				>
+					<div class="rounded-t-md bg-violet-200 px-3 py-1.5 text-sm font-semibold text-violet-950">
+						{node.title}
+					</div>
+					<div class="p-3 text-xs text-violet-800">
+						x: {Math.round(node.x)} | y: {Math.round(node.y)} | nom du blueprint actuel : {blueprint?.name}
+					</div>
+				</div>
+			{/each}
+		</BlueprintCanvas>
+
+		{#if blueprint.name !== mainBlueprint.name}
+			<button
+				type="button"
+				class="absolute top-0 left-0 flex flex-row items-center justify-center gap-x-2 bg-violet-300 border-violet-200 h-10 rounded-br-2xl border-b-2 border-r-2 w-40 cursor-pointer text-violet-950"
+				onclick={() => (blueprint = mainBlueprint)}
 			>
-				<div class="rounded-t-md bg-violet-200 px-3 py-1.5 text-sm font-semibold text-violet-950">
-					{node.title}
-				</div>
-				<div class="p-3 text-xs text-violet-800">
-					x: {Math.round(node.x)} | y: {Math.round(node.y)}
-				</div>
-			</div>
-		{/each}
-	</BlueprintCanvas>
+				<Icon src={ArrowLeft} class="size-5" />
+				Main
+			</button>
+		{/if}
+	{:else}
+		<p class="mt-4 ml-4">Aucun blueprint de sélectionné</p>
+	{/if}
 </div>

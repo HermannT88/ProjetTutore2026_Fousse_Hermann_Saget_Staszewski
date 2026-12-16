@@ -14,12 +14,12 @@ export const load: PageServerLoad =  ({ params }) => {
 	// TODO : RECUPERER LE PROJET DU SERVEUR ICI
     // pour l'instant on sert toujours le meme projet de test
     const project: Project = new Project("Projet de test", new Date(), 1);
-    project.blueprints[0].setVariable("var1", VariableType.STRING);
-    project.blueprints[0].setVariable("var2", VariableType.NUMBER);
-    project.blueprints[0].setVariable("var3", VariableType.BOOLEAN);
+    project.blueprint.setVariable("var1", VariableType.STRING);
+    project.blueprint.setVariable("var2", VariableType.NUMBER);
+    project.blueprint.setVariable("var3", VariableType.BOOLEAN);
 
 	// Même exemple que dans Test.json pour tester la compilation depuis l'éditeur
-	project.blueprints[0].noeuds = [
+	project.blueprint.noeuds = [
 		{
 			id: '0',
 			type: NodeType.EVENT_ON_START,
@@ -53,18 +53,13 @@ export const load: PageServerLoad =  ({ params }) => {
 		}
 	];
 
-	if (project) {
-		return {
-            project: {
-                ...project,
-                blueprints: project.blueprints.map((blueprint) => ({
-                    name: blueprint.name,
-                    variables: blueprint.variables,
-                    noeuds: blueprint.noeuds
-                }))
-            }
-        };
-	}
-
-	error(404, 'Not found');
+	// Les propriétés $state ne sont pas incluses dans le spread d'une instance.
+	return {
+		project: {
+			...project,
+			blueprint: { name: project.blueprint.name, variables: project.blueprint.variables, noeuds: project.blueprint.noeuds },
+			fonctions: project.fonctions.map(({ name, variables, noeuds }) => ({ name, variables, noeuds })),
+			classes: project.classes.map(({ name, variables, noeuds }) => ({ name, variables, noeuds }))
+		}
+	};
 }

@@ -64,9 +64,9 @@
 	function onPointerDown(e: PointerEvent) {
 		if (!container) return;
 		// clic gauche sur le fond vide mais clic sur noeud alors ignore
-		if (e.button === 0 && e.target !== container) return;
-        //  non clic molette et non clic gauche alors ignore 
-		if (e.button !== 0 && e.button !== 1) return;
+		if (e.button === 2 && e.target !== container) return;
+        //  non clic droit alors ignore 
+		if (e.button !== 2) return;
 
         // active le déplacement
 		isPanning = true;
@@ -116,6 +116,7 @@
 	onpointerdown={onPointerDown}
 	onpointermove={onPointerMove}
 	onpointerup={onPointerUp}
+	oncontextmenu={(e) => e.preventDefault()}
 	onpointercancel={onPointerUp}
 	style:background-position="{offsetX}px {offsetY}px"
 	style:background-size="{50 * scale}px {50 * scale}px"

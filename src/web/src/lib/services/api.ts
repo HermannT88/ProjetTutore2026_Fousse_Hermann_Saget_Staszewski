@@ -1,5 +1,5 @@
 import { toast } from 'svelte-sonner';
-import type { ProjectData } from '#lib/types/Project.svelte.ts';
+import type { BlueprintData, ProjectData } from '#lib/types/Project.svelte.ts';
 
 export interface ApiResponse {
 	message: string;
@@ -82,7 +82,8 @@ export class Api {
 		return this.getData('projects');
 	}
 
-	createProject({ id, name, date, blueprints }: ProjectData) {
+	createProject({ id, name, date, blueprint, fonctions, classes }: ProjectData) {
+		const blueprints = [blueprint, ...fonctions, ...classes];
 		return this.postData('save', {
 			id,
 			name,
@@ -92,7 +93,7 @@ export class Api {
 	}
 
 	// pour endpoint compile
-	compileProject(blueprints: ProjectData['blueprints']) {
+	compileProject(blueprints: BlueprintData[]) {
 		return this.postData('compile', blueprints);
 	}
 }
