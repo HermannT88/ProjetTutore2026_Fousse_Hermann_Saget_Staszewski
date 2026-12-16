@@ -62,8 +62,8 @@ public class HttpServerManager {
                         FileInputStream input = new FileInputStream(file);
                         String content = new String(input.readAllBytes(), StandardCharsets.UTF_8);
                         input.close();
-                        JsonParser parser = new JsonParser();
-                        JsonObject  parseContent = parser.parse(content).getAsJsonObject();
+                        JsonObject parseContent =
+                        JsonParser.parseString(content).getAsJsonObject();
                         projects.add(parseContent);
                     }
                 }
