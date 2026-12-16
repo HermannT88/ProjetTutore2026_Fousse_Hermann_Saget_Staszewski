@@ -17,7 +17,7 @@ import java.util.Collections;
 /**
  * Construit et lance la fenêtre d'exécution du jeu.
  */
-public class GameWindows extends Application {
+public class GameWindow extends Application {
 
     /** Nom du jeu qui s'affiche en haut de la fenêtre. */
     private String gameName;
@@ -172,7 +172,7 @@ public class GameWindows extends Application {
     /**
      * Lance l'application.
      */
-    public static void openWindows() {
+    public static void openWindow() {
         launch();
     }
 }
