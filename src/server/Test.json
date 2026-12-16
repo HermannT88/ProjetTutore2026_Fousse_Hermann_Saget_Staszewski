@@ -4,8 +4,6 @@
         "variables": {},
         "noeuds": [
             {
-                "id": "0",
-                "type": "ON_START",
                 "children": {
                     "next": [{ "nodeid": "1", "port": "exec" }]
                 }

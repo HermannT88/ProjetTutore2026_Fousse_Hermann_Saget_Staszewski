@@ -1,5 +1,6 @@
 package CompilationPackage;
 
+import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -68,8 +69,9 @@ public class Compilation {
     /**
      * Relie les noeuds d'un même blueprint et ajoute ses racines au projet.
      * @param JsonNodes les noeuds du blueprint
+     * @throws NullPointerException si il manque des informations dans le blueprint
      */
-    private void construireBlueprint(JsonArray JsonNodes) {
+    private void construireBlueprint(JsonArray JsonNodes) throws NullPointerException{
         ArrayList<Node> nodes = new ArrayList<>();
 
         // Créer les noeuds
@@ -79,45 +81,45 @@ public class Compilation {
             JsonObject objet = element.getAsJsonObject();
 
             // Récupération des éléments simples
-            String id = objet.get("id").getAsString();
-            String typeName = objet.get("type").getAsString();
+                String id = objet.get("id").getAsString();
+                String typeName = objet.get("type").getAsString();
 
-            // Création de la stratégie
-            GenrationStrategy strategy = GenerationStrategyFactory.create(typeName);
+                // Création de la stratégie
+                GenrationStrategy strategy = GenerationStrategyFactory.create(typeName);
 
-            // Récupération des éléments complexes
-            ArrayList<InputOutput> inputs = new ArrayList<>();
-            ArrayList<InputOutput> outputs = new ArrayList<>();
+                // Récupération des éléments complexes
+                ArrayList<InputOutput> inputs = new ArrayList<>();
+                ArrayList<InputOutput> outputs = new ArrayList<>();
 
-            JsonArray params = objet.getAsJsonArray("params");
-            Gson gson = new Gson();
+                JsonArray params = objet.getAsJsonArray("params");
+                Gson gson = new Gson();
 
-            // Récupération des entrées
-            if (params != null) {
-                for (JsonElement param : params) {
-                    inputs.add(gson.fromJson(param, InputOutput.class));
+                // Récupération des entrées
+                if (params != null) {
+                    for (JsonElement param : params) {
+                        inputs.add(gson.fromJson(param, InputOutput.class));
+                    }
+                }
+
+                // Récupération des sorties
+                JsonArray returns = objet.getAsJsonArray("return");
+
+                if (returns != null) {
+                    for (JsonElement retour : returns) {
+                        outputs.add(gson.fromJson(retour, InputOutput.class));
+                    }
+                }
+
+                // Création du Node
+                Node node = new Node(id, strategy, inputs, outputs);
+
+                nodes.add(node);
+
+                // Liste des noeuds racines
+                if (typeName.equals("ON_START")) {
+                    trees.add(node);
                 }
             }
-
-            // Récupération des sorties
-            JsonArray returns = objet.getAsJsonArray("return");
-
-            if (returns != null) {
-                for (JsonElement retour : returns) {
-                    outputs.add(gson.fromJson(retour, InputOutput.class));
-                }
-            }
-
-            // Création du Node
-            Node node = new Node(id, strategy, inputs, outputs);
-
-            nodes.add(node);
-
-            // Liste des noeuds racines
-            if (typeName.equals("ON_START")) {
-                trees.add(node);
-            }
-        }
 
         trouverEnfants(JsonNodes, nodes);
     }
