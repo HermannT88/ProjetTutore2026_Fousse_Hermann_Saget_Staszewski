@@ -349,7 +349,7 @@ public class Grid {
      */
     private void checkElementAt(int x, int y, Element elt) {
         if (!isAtCoordinates(x, y, elt)) {
-            throw new IllegalArgumentException("L'élément n'est pas présent aux coordonnées : (" + x + ", " + y + ")");
+            throw new ElementNotAtException(x, y);
         }
     }
 
@@ -362,7 +362,7 @@ public class Grid {
      */
     private void checkCoordinates(int x, int y) {
         if (x < 0 || x >= width || y < 0 || y >= height) {
-            throw new IllegalArgumentException("Coordonnées en dehors de la grille : (" + x + ", " + y + ")");
+            throw new OutOfGridException(x, y);
         }
     }
 
@@ -374,7 +374,7 @@ public class Grid {
      */
     private void checkElementNull(Element elt) {
         if (elt == null) {
-            throw new NullPointerException("L'élément est null");
+            throw new NullElementException();
         }
     }
 
@@ -387,7 +387,7 @@ public class Grid {
     private void checkElementNotOnGrid(Element elt) {
         for (Element e : allElements) {
             if (e == elt) {
-                throw new IllegalArgumentException("L'élément est déjà présent sur la grille.");
+                throw new ElementAlreadyHereException();
             }
         }
     }

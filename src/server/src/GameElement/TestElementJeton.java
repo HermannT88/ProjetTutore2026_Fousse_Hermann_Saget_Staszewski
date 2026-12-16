@@ -2,9 +2,9 @@ package GameElement;
 
 import javafx.scene.image.Image;
 
-public class TestElement extends Element {
+public class TestElementJeton extends Element {
 
-    public TestElement() {
+    public TestElementJeton() {
         super(7, new Image("/imgTest.png"));
     }
 }
