@@ -6,7 +6,7 @@ import javafx.scene.image.Image;
 /**
  * Classe abstraite qui servira de classe mère aux objets créés par l'utilisateur.
  */
-public abstract class Element {
+public abstract class Element implements Comparable<Element> {
 
     /** Hauteur sur la grille (indice plus haut = objet affiché au-dessus des autres). */
     private int gridHeight;
@@ -104,5 +104,10 @@ public abstract class Element {
      */
     public void setGridHeight(int gridHeight) {
         this.gridHeight = gridHeight;
+    }
+
+    @Override
+    public int compareTo(Element other) {
+        return Integer.compare(this.gridHeight, other.gridHeight);
     }
 }

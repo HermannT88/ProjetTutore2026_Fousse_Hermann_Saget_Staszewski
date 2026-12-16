@@ -12,6 +12,7 @@ import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
 import java.util.ArrayList;
+import java.util.Collections;
 
 /**
  * Construit et lance la fenêtre d'exécution du jeu.
@@ -94,6 +95,9 @@ public class GameWindows extends Application {
      */
     private void drawElement(Grid grid, int x, int y, double cellSize, GraphicsContext gc) {
         ArrayList<Element> elements = grid.getElementsList(x, y);
+
+        Collections.sort(elements);
+
         for (Element elt : elements) {
             // Position des éléments sur le canvas
             double posX = x * cellSize;
