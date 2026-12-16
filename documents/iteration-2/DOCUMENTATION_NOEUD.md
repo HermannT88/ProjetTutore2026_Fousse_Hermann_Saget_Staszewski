@@ -41,7 +41,7 @@ Le projet garde dans `noeuds` les blocs que l'utilisateur a placés, avec leur `
 
 Par exemple, pour savoir ce qu'on fait si la condition est vraie, on regarde directement `children.true` sur le `IF`. On y retrouve l'entrée `exec` du noeud `3`.
 
-Pour les données, on regarde `value` dans `params`. On peut y mettre une valeur littérale comme `"true"` ou une référence comme `{"nodeid": "2", "port": "result"}`. Dans ce cas, on indique le noeud qui fournit la valeur et le nom de sa sortie.
+Pour les données, on regarde `source` dans `params`. On peut y mettre une valeur littérale comme `"true"` ou une référence comme `{"nodeid": "2", "port": "result"}`. Dans ce cas, on indique le noeud qui fournit la valeur et le nom de sa sortie.
 
 Dans cet exemple, au démarrage, on compare `3` et `5`, puis on affiche un message selon le résultat :
 
@@ -57,7 +57,7 @@ Dans cet exemple, au démarrage, on compare `3` et `5`, puis on affiche un messa
             {
                 "id": "1",
                 "type": "IF",
-                "params": [{ "name": "condition", "type": "boolean", "value": { "nodeid": "2", "port": "result" } }],
+                "params": [{ "name": "condition", "type": "boolean", "source": { "nodeid": "2", "port": "result" } }],
                 "children": {
                     "true": [{ "nodeid": "3", "port": "exec" }],
                     "false": [{ "nodeid": "4", "port": "exec" }]
@@ -67,21 +67,21 @@ Dans cet exemple, au démarrage, on compare `3` et `5`, puis on affiche un messa
                 "id": "2",
                 "type": "LESS_THAN",
                 "params": [
-                    { "name": "left", "type": "number", "value": "3" },
-                    { "name": "right", "type": "number", "value": "5" }
+                    { "name": "left", "type": "number", "source": "3" },
+                    { "name": "right", "type": "number", "source": "5" }
                 ],
                 "children": {}
             },
             {
                 "id": "3",
                 "type": "DISPLAY_VALUE",
-                "params": [{ "name": "value", "type": "string", "value": "Plus petit" }],
+                "params": [{ "name": "value", "type": "string", "source": "Plus petit" }],
                 "children": {}
             },
             {
                 "id": "4",
                 "type": "DISPLAY_VALUE",
-                "params": [{ "name": "value", "type": "string", "value": "Plus grand ou égal" }],
+                "params": [{ "name": "value", "type": "string", "source": "Plus grand ou égal" }],
                 "children": {}
             }
         ]

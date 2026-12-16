@@ -8,18 +8,18 @@ import com.google.gson.JsonPrimitive;
 public class InputOutput {
     private String name;
     private String type;
-    private JsonElement value;
+    private JsonElement source;
 
     /**
      * Constructeur de la classe
      * @param name le nom de la variable en entrée ou en sortie
      * @param type le type de cette variable
-     * @param value la valeur associée
+     * @param source la valeur associée
      */
-    public InputOutput(String name, String type, String value) {
+    public InputOutput(String name, String type, String source) {
         this.name = name;
         this.type = type;
-        this.value = new JsonPrimitive(value);
+        this.source = new JsonPrimitive(source);
     }
 
     /**
@@ -35,10 +35,10 @@ public class InputOutput {
      */
     public String getValue() {
         // TODO : récupérer la valeur du noeud relié à ce paramètre.
-        if (value.isJsonObject()) {
+        if (source.isJsonObject()) {
             throw new UnsupportedOperationException("Les connexions de données ne sont pas encore gérées");
         }
-        return value.getAsString();
+        return source.getAsString();
     }
 
     /**
