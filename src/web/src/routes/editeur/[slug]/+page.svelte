@@ -8,7 +8,6 @@
 	// le projet est chargé depuis le serveur via le load function dans +page.server.ts
 	// data ici est le projet
 	let { data }: PageProps = $props();
-	let variables = $derived(data.project.variables);
 	let nodePickerOuvert = $state(false);
 </script>
 
@@ -42,7 +41,7 @@
 		</div>
 		<!-- La deuxième section contient les variables du blueprint -->
 		<div class="flex flex-col gap-2 border-t-4 border-t-violet-200 pt-2">
-			<VariablesList bind:variables />
+			<VariablesList bind:variables={data.project.blueprints[0].variables} />
 		</div>
 	</section>
 

@@ -10,8 +10,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.HashSet;
 import java.util.Set;
 
-/** 
- * Types de noeuds partagés entre l'éditeur et le compilateur. 
+/**
+ * Types de noeuds partagés entre l'éditeur et le compilateur.
  */
 public final class NodeCatalog {
     // Tous les les noeuds dispos dans le logiciel sont définis dans le fichier nodes.json

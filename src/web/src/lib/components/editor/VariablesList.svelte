@@ -4,7 +4,7 @@
 	import type { VariableType } from '#lib/types/VariableType.ts';
 	import { toast } from 'svelte-sonner';
 
-	let { variables = $bindable() }: { variables: Record<string, VariableType> } = $props();
+	let { variables = $bindable({}) }: { variables?: Record<string, VariableType> } = $props();
 
 	/**
 	 * Ouvre la modale et ajoute la variable si elle est validée.

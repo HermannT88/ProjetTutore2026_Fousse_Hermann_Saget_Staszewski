@@ -12,7 +12,8 @@ import com.google.gson.*;
 public class Compilation {
 
     private String filePath;
-    private ArrayList<Node> trees; // Noeuds à la racine du blueprint
+    private ArrayList<Node> trees; // Noeuds à la racine des blueprints
+    private JsonArray blueprints;
 
     /**
      * Constructeur de la classe compilation
@@ -24,29 +25,57 @@ public class Compilation {
     }
 
     /**
+     * Compile directement les blueprints envoyés par le frontend.
+     * @param blueprints Tableau des blueprints du projet.
+     */
+    public Compilation(JsonArray blueprints) {
+        this.blueprints = blueprints;
+        trees = new ArrayList<>();
+    }
+
+    /**
      * Méthode pour charger un projet
      * @param filePath chemin du nouveau projet
      */
     public void chargerProjet(String filePath) {
+        this.blueprints = null;
         this.filePath = filePath;
     }
 
     /**
-     * Méthdoe pour construire l'arbre de noeuds à partir du JSON
+     * Construit les arbres des blueprints reçus.
      */
     public void construireArbre() {
-
         trees.clear();
 
-        JsonArray JsonNodes = getJsonElements();
-        if (JsonNodes == null) return;
+        // Le fichier de test et la requête HTTP utilisent le même tableau de blueprints
+        JsonArray projet = this.blueprints;
+        if (projet == null) {
+            try (FileReader reader = new FileReader(this.filePath)) {
+                projet = JsonParser.parseReader(reader).getAsJsonArray();
+            } catch (IOException e) {
+                System.out.println(e.getMessage());
+                return;
+            }
+        }
 
+        // Les identifiants des noeuds sont propres à chaque blueprint
+        for (JsonElement blueprint : projet) {
+            construireBlueprint(blueprint.getAsJsonObject().getAsJsonArray("noeuds"));
+        }
+    }
+
+    /**
+     * Relie les noeuds d'un même blueprint et ajoute ses racines au projet.
+     * @param JsonNodes les noeuds du blueprint
+     */
+    private void construireBlueprint(JsonArray JsonNodes) {
         ArrayList<Node> nodes = new ArrayList<>();
 
         // Créer les noeuds
         for (JsonElement element : JsonNodes) {
 
-            // Pour acceder aux éléments du json
+            // Accéder aux éléments du JSON
             JsonObject objet = element.getAsJsonObject();
 
             // Récupération des éléments simples
@@ -59,6 +88,7 @@ public class Compilation {
             // Récupération des éléments complexes
             ArrayList<InputOutput> inputs = new ArrayList<>();
             ArrayList<InputOutput> outputs = new ArrayList<>();
+
             JsonArray params = objet.getAsJsonArray("params");
             Gson gson = new Gson();
 
@@ -84,10 +114,11 @@ public class Compilation {
             nodes.add(node);
 
             // Liste des noeuds racines
-            if(typeName.equals("ON_START")){
+            if (typeName.equals("ON_START")) {
                 trees.add(node);
             }
         }
+
         trouverEnfants(JsonNodes, nodes);
     }
 
@@ -147,27 +178,6 @@ public class Compilation {
             }
             nodes.get(i).setChildren(childrenNodes);
         }
-    }
-
-    /**
-     * Méthode pour récuperer les éléments sous la forme d'un jsonObject et les stockées dans une liste
-     * @return
-     */
-    private JsonArray getJsonElements() {
-        // Lire le fichier JSON
-        JsonObject json;
-        try (FileReader reader = new FileReader(this.filePath)) {
-            json = JsonParser.parseReader(reader).getAsJsonObject();
-        } catch (IOException e) {
-            System.out.println(e.getMessage());
-            return null;
-        }
-
-        // Récupérer le tableau des noeuds
-        JsonArray JsonNodes = json
-                .getAsJsonObject("blueprint")
-                .getAsJsonArray("noeuds");
-        return JsonNodes;
     }
 
     /**
