@@ -31,12 +31,20 @@ public class HttpServerManager {
         return false;
     }
 
+    /**
+     * Méthode qui va lancer le serveur avec le dossier par défaut projects
+     * @throws IOException
+     */
+    public static void start() throws IOException {
+        start("projets");
+    }
+
 
     /**
      * Méthode qui va lancer le serveur http, elle dispose de tous les handpoints
      * @throws IOException
      */
-    public static void start() throws IOException {
+    public static void start(String dossierProject) throws IOException {
 
         HttpServer server = HttpServer.create(new InetSocketAddress(5457), 0);
 
@@ -46,7 +54,7 @@ public class HttpServerManager {
             if (!accepterRequete(exchange, "GET")) return;
 
             try{
-                File dossier = new File("projets");
+                File dossier = new File(dossierProject);
 
                 // Créer le dossier s'il n'existe pas
                 dossier.mkdirs();
@@ -113,7 +121,7 @@ public class HttpServerManager {
                 String name = projet.get("name").getAsString();
 
                 // Créer le dossier
-                File dossier = new File("projets");
+                File dossier = new File(dossierProject);
                 dossier.mkdirs();
 
                 // Empêche un utilisateur de naviguer dans les dossier du projet
