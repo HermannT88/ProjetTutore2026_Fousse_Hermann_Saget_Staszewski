@@ -28,10 +28,11 @@ public class Grid {
     /** Matrice contenant les images de fond. */
     private final Image[][] backgroundImage;
 
-    /**
-     * Liste des éléments de la grille avec leurs coordonnées.
-     */
+    /*** Liste des éléments de la grille avec leurs coordonnées.*/
     private final HashMap<Coordinate, ArrayList<Element>> elements;
+
+    /** Liste de tous les éléments actuellement présents sur la grille. */
+    private final ArrayList<Element> allElements;
 
     // === Patron Singleton ===
 
@@ -52,6 +53,7 @@ public class Grid {
         this.width = width;
         this.cellSize = cellSize;
         this.elements = new HashMap<>();
+        this.allElements = new ArrayList<>();
         this.backgroundColor = new Color[width][height];
         this.backgroundImage = new Image[width][height];
     }
@@ -62,15 +64,23 @@ public class Grid {
      * @param height   Hauteur de la grille.
      * @param width    Largeur de la grille.
      * @param cellSize Taille des cellules à l'affichage.
+     * @throws IllegalStateException    Si la grille a déjà été initialisée.
+     * @throws IllegalArgumentException Si l'une des dimensions est inférieure ou égale à 0.
      */
     public static synchronized void init(int height, int width, double cellSize) {
-        if (instance == null) {
-            if (height <= 0) height = 1;
-            if (width <= 0) width = 1;
-            if (cellSize <= 0) cellSize = 1;
-
-            instance = new Grid(height, width, cellSize);
+        if (instance != null) {
+            throw new IllegalStateException("Grid a déjà été initialisée.");
         }
+        if (height <= 0) {
+            throw new IllegalArgumentException("La hauteur de la grille doit être supérieure à 0");
+        }
+        if (width <= 0) {
+            throw new IllegalArgumentException("La largeur de la grille doit être supérieure à 0");
+        }
+        if (cellSize <= 0 || !Double.isFinite(cellSize)) { // Condition pour prendre en compte NaN et +Infini
+            throw new IllegalArgumentException("La taille des cellules doit être supérieure à 0");
+        }
+        instance = new Grid(height, width, cellSize);
     }
 
     /**
@@ -86,6 +96,13 @@ public class Grid {
         return instance;
     }
 
+    /**
+     * Reinitialise l'instance de Grid
+     */
+    public static synchronized void reset() {
+        instance = null;
+    }
+
     // === Modification d'élément dans la grille ===
 
     /**
@@ -98,12 +115,14 @@ public class Grid {
     public void addElement(int x, int y, Element elt) {
         checkCoordinates(x, y);
         checkElementNull(elt);
+        checkElementNotOnGrid(elt);
 
         Coordinate coordinates = new Coordinate(x, y);
         if (!elements.containsKey(coordinates)) {
             elements.put(coordinates, new ArrayList<>());
         }
         elements.get(coordinates).add(elt);
+        allElements.add(elt);
     }
 
     /**
@@ -118,7 +137,12 @@ public class Grid {
         checkElementAt(x, y, elt);
 
         Coordinate coordinates = new Coordinate(x, y);
-        elements.get(coordinates).remove(elt);
+
+        // Supprimes toutes les instances à une même coordonnées
+        elements.get(coordinates).removeIf(e -> e == elt);
+        // Supprime de la liste globale des éléments
+        allElements.removeIf(e -> e == elt);
+
         // Si il n'y a plus d'element aux coordonnées, on supprime l'entrée
         if (elements.get(coordinates).isEmpty()) elements.remove(coordinates);
     }
@@ -157,10 +181,14 @@ public class Grid {
 
         checkCoordinates(toX, toY);
 
-        addElement(toX, toY, elt);
-        removeElement(fromX, fromY, elt);
-    }
+        // Si on déplace a la mêmme position, pas besoin de modifier
+        if (fromX == toX && fromY == toY) {
+            return;
+        }
 
+        removeElement(fromX, fromY, elt);
+        addElement(toX, toY, elt);
+    }
     // === Gestion du fond ===
 
     /**
@@ -299,11 +327,14 @@ public class Grid {
      * @return si l'élément est présent aux coordonnées
      */
     private boolean isAtCoordinates(int x, int y, Element elt) {
+        Coordinate coordinates = new Coordinate(x, y);
         // On vérifie d'abord si la clef est présente (si non l'élement ne peux pas être à ces coordonnées)
-        if (elements.containsKey(new Coordinate(x, y))) {
-            // Si la clef est présente on regarde si oui ou non le tableau aux coordonnées contient l'élement
-            //(On ne peux pas verifier en une fois car si la clef n'existe pas, null.contains(elt) renvoi une exception)
-            return elements.get(new Coordinate(x, y)).contains(elt);
+        if (elements.containsKey(coordinates)) {
+            for (Element e : elements.get(coordinates)) {
+                if (e == elt) {
+                    return true;
+                }
+            }
         }
         return false;
     }
@@ -343,7 +374,21 @@ public class Grid {
      */
     private void checkElementNull(Element elt) {
         if (elt == null) {
-            throw new NullPointerException("L'élément " + elt + " est null");
+            throw new NullPointerException("L'élément est null");
+        }
+    }
+
+    /**
+     * Vérifie que l'élément n'est pas déjà présent sur la grille.
+     *
+     * @param elt Élément à vérifier
+     * @throws IllegalArgumentException Si l'élément est déjà présent sur la grille
+     */
+    private void checkElementNotOnGrid(Element elt) {
+        for (Element e : allElements) {
+            if (e == elt) {
+                throw new IllegalArgumentException("L'élément est déjà présent sur la grille.");
+            }
         }
     }
 }

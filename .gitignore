@@ -36,6 +36,8 @@ replay_pid*
 
 # IntelliJ
 *.idea
+.vscode/settings.json
+
 
 # Projet de l'utilisateur
 projets/
