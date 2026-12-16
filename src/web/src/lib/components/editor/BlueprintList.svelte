@@ -2,7 +2,7 @@
 	import { Icon, PencilSquare, Plus, Trash } from 'svelte-hero-icons';
 	import ModalManager from '#lib/components/ModalManager.ts';
 	import { Blueprint } from '#lib/types/Project.svelte.ts';
-	import { NOMS_RESERVES_JAVA } from '#lib/constants.ts';
+	import { NOMS_RESERVES } from '#lib/constants.ts';
 
 	let {
 		arrayDeBlueprint = $bindable(),
@@ -25,8 +25,8 @@
 			blueprint?.name ?? '',
 			(value) => {
 				// vérifie que le nom est valide
-				if (NOMS_RESERVES_JAVA.has(value)) {
-					return 'Ce nom est réservé en Java.';
+				if (NOMS_RESERVES.has(value)) {
+					return "Ce nom est réservé en Java ou par l'application";
 				}
 				// vérifie que le nom est pas déjà utilisé
 				if (arrayDeBlueprint.some((b) => b !== blueprint && b.name === value)) {
@@ -64,8 +64,6 @@
 
 {#each arrayDeBlueprint as blueprint (blueprint.name)}
 	<div class="group flex items-center gap-2 border-violet-200">
-		<!-- svelte-ignore a11y_click_events_have_key_events -->
-		<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 		<p
 			class="min-w-0 truncate text-sm text-violet-900 hover:underline cursor-pointer"
 			style:font-weight={blueprintSelectionne === blueprint ? 'bold' : 'normal'}

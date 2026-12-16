@@ -1,6 +1,7 @@
 // Liste des mots réservés en Java, comme la classe ou la fonction aura ce nom même
 // dans le code généré par le compilateur, on fait attention de pas laisser l'utilisateur choisir un nom réservé.
-export const NOMS_RESERVES_JAVA = new Set([
+export const NOMS_RESERVES = new Set([
+	'main', // celui-ci n'est pas réservé en java mais par notre site (c'est le nom du blueprint par défaut principale)
 	'abstract',
 	'assert',
 	'boolean',

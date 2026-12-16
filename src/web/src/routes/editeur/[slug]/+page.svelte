@@ -6,6 +6,7 @@
 	import NodePicker from '#lib/components/editor/NodePicker.svelte';
 	import VisualEditor from '#lib/components/editor/VisualEditor.svelte';
 	import type { Blueprint } from '#lib/types/Project.svelte.ts';
+	import { onMount } from 'svelte';
 
 	// le projet est chargé depuis le serveur via le load function dans +page.server.ts
 	// data ici est le projet
@@ -16,6 +17,11 @@
 	let nodePickerOuvert = $state(false);
 
 	let blueprintAfficher = $state<Blueprint | null>(null);
+
+	onMount(() => {
+		// par défaut le blueprint affiché est celui du main (le principale)
+		blueprintAfficher = data.project.blueprint;
+	});
 </script>
 
 <div class="w-full h-full grid-cols-2 grid" id="editor">
@@ -64,7 +70,7 @@
 
 	<!-- La deuxième colonne contient le canvas de l'éditeur -->
 	<div class="flex flex-col gap-4 bg-violet-50 p-4">
-		<VisualEditor bind:blueprint={blueprintAfficher} />
+		<VisualEditor bind:blueprint={blueprintAfficher} mainBlueprint={data.project.blueprint} />
 	</div>
 </div>
 
