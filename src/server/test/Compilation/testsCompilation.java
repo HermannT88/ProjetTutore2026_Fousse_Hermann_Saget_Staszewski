@@ -209,4 +209,20 @@ public class testsCompilation {
         assertTrue(contenu.contains(code2), "Le nouveau code doit être ajouté");
         assertTrue(contenu.trim().endsWith("}"), "La classe doit rester correctement fermée");
     }
+
+    @Test
+    public void test12_testEcritureMainJava() throws IOException {
+
+        Compilation c = fromFile(json_correct);
+        c.ecrireCode();
+
+        // Lecture du fichier Main.java
+        String contenu = Files.readString(Path.of("Main.java"));
+
+        // Vérification du code généré
+        assertTrue(contenu.contains("public class Main {"));
+        assertTrue(contenu.contains("public static void main(String[] args) {"));
+        assertTrue(contenu.contains("if(true){System.out.println(\"La condition est vraie\");}else{System.out.println(\"La condition est fausse\");}"));
+
+    }
 }
