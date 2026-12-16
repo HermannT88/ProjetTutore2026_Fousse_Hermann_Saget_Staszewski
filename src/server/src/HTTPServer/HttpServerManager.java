@@ -116,6 +116,11 @@ public class HttpServerManager {
                 File dossier = new File("projets");
                 dossier.mkdirs();
 
+                // Empêche un utilisateur de naviguer dans les dossier du projet
+                if (name.isBlank() || name.contains("/") || name.contains("\\") || name.contains("..")) {
+                    throw new IllegalArgumentException("Nom de projet invalide");
+                }
+
                 // Enregistrer le projet dans un fichier
                 File fichier = new File(dossier, name + ".json");
 
