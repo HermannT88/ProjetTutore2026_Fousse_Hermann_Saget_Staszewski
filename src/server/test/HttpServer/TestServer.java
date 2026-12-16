@@ -167,4 +167,57 @@ public class TestServer {
         JsonObject body = JsonParser.parseString(res.body()).getAsJsonObject();
         assertTrue(body.get("error").getAsBoolean());
     }
+
+    @Test
+    public void test6_Compile_blueprintsValides() throws Exception {
+        String json = """
+            [
+              {
+                "name": "main",
+                "noeuds": [
+                  {
+                    "id": "1",
+                    "type": "DISPLAY_VALUE",
+                    "params": [{ "name": "value", "type": "string", "value": "Test" }],
+                    "return": [],
+                    "children": {}
+                  }
+                ]
+              }
+            ]
+            """;
+
+        HttpResponse<String> res = envoyerPost("/compile", json);
+
+        assertEquals(200, res.statusCode());
+        JsonObject body = JsonParser.parseString(res.body()).getAsJsonObject();
+        assertFalse(body.get("error").getAsBoolean());
+        assertEquals("Compilation réussie", body.get("message").getAsString());
+    }
+
+    @Test
+    public void test7_Compile_erreurCompilationNoeudInvalide() throws Exception {
+        String json = """
+            [
+              {
+                "name": "main",
+                "noeuds": [
+                  {
+                    "id": "0",
+                    "type": "ON_START",
+                    "params": [],
+                    "return": []
+                  }
+                ]
+              }
+            ]
+            """;
+
+        HttpResponse<String> res = envoyerPost("/compile", json);
+
+        assertEquals(500, res.statusCode());
+        JsonObject body = JsonParser.parseString(res.body()).getAsJsonObject();
+        assertTrue(body.get("error").getAsBoolean());
+        assertTrue(body.get("message").getAsString().contains("children"));
+    }
 }
