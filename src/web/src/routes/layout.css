@@ -2,25 +2,25 @@
 @import 'tailwindcss';
 
 @theme {
-    --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+	--font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
-    body {
-        @apply bg-violet-50 text-mauve-950;
-    }
+	body {
+		@apply bg-violet-50 text-mauve-950;
+	}
 
-    button {
-        @apply bg-violet-700 transition text-white font-bold py-2 px-4 rounded cursor-pointer;
+	button {
+		@apply bg-violet-700 transition text-white font-bold py-2 px-4 rounded cursor-pointer;
 
-        &:hover {
-            @apply bg-violet-800;
-        }
+		&:hover {
+			@apply bg-violet-800;
+		}
 
-        &:focus-visible {
-            @apply outline-2 outline-offset-2 outline-violet-700;
-        }
-    }
+		&:focus-visible {
+			@apply outline-2 outline-offset-2 outline-violet-700;
+		}
+	}
 }
 
 /* Classe CSS utilisé par le ModalManager pour afficher les modales (c'est le fond flou qui couvre tout l'ecran) */
@@ -55,4 +55,23 @@
 
 .context-menu hr {
 	@apply my-1 border-violet-200;
+}
+
+* {
+	scrollbar-width: thin;
+	scrollbar-color: #a78bfa transparent;
+}
+
+::-webkit-scrollbar {
+	width: 8px;
+	height: 8px;
+}
+
+::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+	background: #a78bfa;
+	border-radius: 9999px;
 }

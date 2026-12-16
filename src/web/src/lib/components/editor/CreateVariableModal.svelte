@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { VariableType } from '#lib/types/VariableType.ts';
+	import { toast } from 'svelte-sonner';
 
 	let {
 		resolve
@@ -14,12 +15,12 @@
 		event.preventDefault();
 
 		if (!variableType) {
-			// TODO : afficher le toast d'erreur
+			toast.error("Veuillez sélectionner un type de variable");
 			return;
 		}
 
-		if (!variableName.trim() || !variableType) {
-			// TODO : afficher le toast d'erreur
+		if (!variableName.trim()) {
+			toast.error("Veuillez saisir un nom.");
 			return;
 		}
 

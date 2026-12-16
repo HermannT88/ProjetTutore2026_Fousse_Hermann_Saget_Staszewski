@@ -34,11 +34,17 @@
         </dependency>
     </dependencies>
 
-    <build>
+<build>
         <sourceDirectory>src</sourceDirectory>
         <resources>
             <resource>
                 <directory>resources</directory>
+            </resource>
+            <resource>
+                <directory>../shared</directory>
+                <includes>
+                    <include>blueprint/nodes.json</include>
+                </includes>
             </resource>
         </resources>
         <plugins>
