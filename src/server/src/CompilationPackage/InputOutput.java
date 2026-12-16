@@ -1,13 +1,14 @@
 package CompilationPackage;
 
-import java.util.ArrayList;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonPrimitive;
 
 // Classe qui formalise la liste des paramêtres d'entrés et les retours de blueprint
 
 public class InputOutput {
     private String name;
     private String type;
-    private String value;
+    private JsonElement value;
 
     /**
      * Constructeur de la classe
@@ -18,7 +19,7 @@ public class InputOutput {
     public InputOutput(String name, String type, String value) {
         this.name = name;
         this.type = type;
-        this.value = value;
+        this.value = new JsonPrimitive(value);
     }
 
     /**
@@ -30,11 +31,14 @@ public class InputOutput {
     }
 
     /**
-     * Getter de la valeur de la variable
-     * @return
+     * @return La valeur littérale du paramètre.
      */
     public String getValue() {
-        return this.value;
+        // TODO : récupérer la valeur du noeud relié à ce paramètre.
+        if (value.isJsonObject()) {
+            throw new UnsupportedOperationException("Les connexions de données ne sont pas encore gérées");
+        }
+        return value.getAsString();
     }
 
     /**
