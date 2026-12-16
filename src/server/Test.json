@@ -17,7 +17,7 @@
                     {
                         "name": "condition",
                         "type": "boolean",
-                        "value": "true"
+                        "source": "true"
                     }
                 ],
                 "return": [],
@@ -33,7 +33,7 @@
                     {
                         "name": "value",
                         "type": "string",
-                        "value": "La condition est vraie"
+                        "source": "La condition est vraie"
                     }
                 ],
                 "return": [],
@@ -46,7 +46,7 @@
                     {
                         "name": "value",
                         "type": "string",
-                        "value": "La condition est fausse"
+                        "source": "La condition est fausse"
                     }
                 ],
                 "return": [],
