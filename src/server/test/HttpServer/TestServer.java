@@ -1,9 +1,10 @@
 package HttpServer;
 
 import HTTPServer.HttpServerManager;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -16,6 +17,8 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.file.Files;
 import java.nio.file.Path;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 public class TestServer {
 
@@ -61,5 +64,56 @@ public class TestServer {
                 .POST(HttpRequest.BodyPublishers.ofString(jsonBody))
                 .build();
         return client.send(req, HttpResponse.BodyHandlers.ofString());
+    }
+
+    @Test
+    public void test1_GetProjects_dossierInexistantOuVide() throws Exception {
+        HttpResponse<String> res = envoyerGet("/projects");
+
+        assertEquals(200, res.statusCode());
+        JsonObject body = JsonParser.parseString(res.body()).getAsJsonObject();
+        assertFalse(body.get("error").getAsBoolean());
+        assertEquals(0, body.getAsJsonArray("content").size());
+    }
+
+    @Test
+    public void test2_GetProjects_blueprintsCorrespondentAuBonProjet() throws Exception {
+        String projetA = """
+            {
+              "name": "ProjetAlpha",
+              "blueprints": [{ "name": "bpAlpha", "noeuds": [] }]
+            }
+            """;
+        String projetB = """
+            {
+              "name": "ProjetBeta",
+              "blueprints": [{ "name": "bpBeta", "noeuds": [] }]
+            }
+            """;
+
+        envoyerPost("/save", projetA);
+        envoyerPost("/save", projetB);
+
+        HttpResponse<String> res = envoyerGet("/projects");
+
+        assertEquals(200, res.statusCode());
+        JsonArray projects = JsonParser.parseString(res.body())
+                .getAsJsonObject()
+                .getAsJsonArray("content");
+
+        assertEquals(2, projects.size());
+        for (JsonElement elem : projects) {
+            JsonObject projet = elem.getAsJsonObject();
+            String nomProjet = projet.get("name").getAsString();
+            String nomBlueprint = projet.getAsJsonArray("blueprints")
+                    .get(0).getAsJsonObject()
+                    .get("name").getAsString();
+
+            if (nomProjet.equals("ProjetAlpha")) {
+                assertEquals("bpAlpha", nomBlueprint);
+            } else if (nomProjet.equals("ProjetBeta")) {
+                assertEquals("bpBeta", nomBlueprint);
+            }
+        }
     }
 }
