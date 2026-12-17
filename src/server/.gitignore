@@ -1,6 +1,9 @@
 ### Maven ###
 /target/
 
+# Documentation générée par Javadoc
+/JavaDoc/
+
 ### IntelliJ IDEA ###
 out/
 !**/src/main/**/out/

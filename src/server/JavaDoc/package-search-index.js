@@ -1,1 +1,0 @@
-packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"CompilationPackage"},{"l":"Display"},{"l":"GameElement"},{"l":"GenerationJava"},{"l":"GenerationJava.Enum"},{"l":"GenerationJava.Strategy"},{"l":"HTTPServer"}];updateSearchResults();
