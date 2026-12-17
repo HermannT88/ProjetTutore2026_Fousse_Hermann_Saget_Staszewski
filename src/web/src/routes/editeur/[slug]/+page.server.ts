@@ -2,7 +2,6 @@ import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import { Project } from '#lib/types/Project.svelte.ts';
 import { VariableType } from '#lib/types/VariableType.ts';
-import { NodeType } from '#lib/types/NodeType.ts';
 
 export const load: PageServerLoad =  ({ params }) => {
 	const projectId = String(params.slug);
@@ -22,14 +21,14 @@ export const load: PageServerLoad =  ({ params }) => {
 	project.blueprint.noeuds = [
 		{
 			id: '0',
-			type: NodeType.EVENT_ON_START,
+			type: 'ON_START',
 			children: {
 				next: [{ nodeid: '1', port: 'exec' }]
 			}
 		},
 		{
 			id: '1',
-			type: NodeType.IF,
+			type: 'IF',
 			params: [{ name: 'condition', type: VariableType.BOOLEAN, source: 'true' }],
 			return: [],
 			children: {
@@ -39,14 +38,14 @@ export const load: PageServerLoad =  ({ params }) => {
 		},
 		{
 			id: '2',
-			type: NodeType.DISPLAY_VALUE,
+			type: 'DISPLAY_VALUE',
 			params: [{ name: 'value', type: VariableType.STRING, source: 'La condition est vraie' }],
 			return: [],
 			children: {}
 		},
 		{
 			id: '3',
-			type: NodeType.DISPLAY_VALUE,
+			type: 'DISPLAY_VALUE',
 			params: [{ name: 'value', type: VariableType.STRING, source: 'La condition est fausse' }],
 			return: [],
 			children: {}
