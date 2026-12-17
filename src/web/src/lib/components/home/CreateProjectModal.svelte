@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { Project } from '#lib/types/Project.svelte.ts';
+	import { idProject } from '#lib/services/idProject.ts'
 
 	let {
 		resolve
@@ -13,7 +14,8 @@
 		event.preventDefault();
 		const nom = name.trim();
 		if (!nom) return;
-		resolve(new Project(nom, new Date(), 1));
+		const id = idProject.generateId();
+		resolve(new Project(nom, new Date(), id));
 	}
 
 	function annuler() {
