@@ -4,7 +4,9 @@ public enum VariableType {
     // reprend les mêmes noms que ceux utilisés dans le front
     BOOLEAN("boolean"),
     NUMBER("number"),
-    STRING("string");
+    STRING("string"),
+    ARRAY("array"),
+    LIST("list");
 
     public final String value;
 

@@ -13,7 +13,6 @@ public class GenerationStrategyFactory {
         return switch (type) {
             case "ON_START" -> new OnStartGeneration();
             case "IF" -> new IfGeneration();
-            case "CLASS" -> new ClassGeneration();
             case "DISPLAY_VALUE" -> new PrintGeneration();
             default -> throw new NodeTypeError("Type de génération inconnu : " + type);
         };

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { VariableType } from '#lib/types/VariableType.ts';
+	import { nomsTypes, VariableType } from '#lib/types/VariableType.ts';
 	import { toast } from 'svelte-sonner';
 
 	let {
@@ -63,7 +63,7 @@
 			>
 				<option value={null} disabled>Choisir un type</option>
 				{#each Object.values(VariableType) as type}
-					<option value={type}>{type}</option>
+					<option value={type}>{nomsTypes[type]}</option>
 				{/each}
 			</select>
 		</div>
