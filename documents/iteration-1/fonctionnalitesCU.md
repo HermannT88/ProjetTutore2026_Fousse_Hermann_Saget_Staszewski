@@ -21,21 +21,20 @@ Enfin, vérifier le bon fonctionnement du lancement de la fenêtre JavaFX avec l
 
 **Partie Java / serveur**
 
-[1] Écriture et compilation d’un programme Java correct à partir d’un JSON (bloc conditionnel et affichage).  
-[2] Lancement d’une fenêtre JavaFX avec les bons paramètres.  
-[3] Ajout d’éléments à la grille JavaFX.  
-[4] Lancement d’un serveur HTTP pour interagir avec le frontend.  
-[5] Récupération et envoi des projets de l’utilisateur.  
-[6] Sauvegarde d’un nouveau projet à partir de l’interface web.  
-[7] Compilation et écriture d’un programme à partir du blueprint via l’interface web.
+[1] Écriture et compilation d’un programme Java correct à partir d’un JSON (bloc conditionnel et affichage).  - Logan
+[2] Lancement d’une fenêtre JavaFX avec les bons paramètres.  - Taïno
+[3] Ajout d’éléments à la grille JavaFX.  - Taïno
+[4] Lancement d’un serveur HTTP pour interagir avec le frontend.  - Logan
+[5] Récupération et envoi des projets de l’utilisateur. - Logan
+[6] Compilation et écriture d’un programme à partir du blueprint via l’interface web. - Logan
 
 **Partie TypeScript / web**
 
-[1] Accès à la page de gestion des projets et appel au serveur Java pour récupérer les projets de l’utilisateur.  
-[2] Interface de création de projet et de création de compte.  
-[3] Création concrète d’un projet et envoi des informations au serveur Java pour l’enregistrer pour l’utilisateur.  
-[4] Interface de l’éditeur de blueprint.  
-[5] Envoi des informations du blueprint prêt à être compilé au serveur.
+[1] Accès à la page de gestion des projets et appel au serveur Java pour récupérer les projets de l’utilisateur.  - Rayane
+[2] Interface de création de projet et de création de compte.  - Emelyne et Rayane
+[3] Création concrète d’un projet et envoi des informations au serveur Java pour l’enregistrer pour l’utilisateur.  - Emelyne
+[4] Interface de l’éditeur de blueprint. - Emelyne et Rayane
+[5] Envoi des informations du blueprint prêt à être compilé au serveur. - Emelyne
 
 ## 4) Fonctionnalités à terminer
 
