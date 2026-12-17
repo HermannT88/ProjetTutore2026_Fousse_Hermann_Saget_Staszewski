@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Icon, PencilSquare, Plus, Trash } from 'svelte-hero-icons';
 	import ModalManager from '#lib/components/ModalManager.ts';
-	import type { VariableType } from '#lib/types/VariableType.ts';
+	import { nomsTypes, type VariableType } from '#lib/types/VariableType.ts';
 	import { toast } from 'svelte-sonner';
 
 	let { variables = $bindable({}) }: { variables?: Record<string, VariableType> } = $props();
@@ -67,7 +67,7 @@
 {#each Object.entries(variables) as [variableName, variableType] (variableName)}
 	<div class="group flex items-center gap-2 border-violet-200">
 		<p class="min-w-0 truncate text-sm text-violet-900" title={variableName}>{variableName}</p>
-		<p class="ml-auto text-sm text-violet-700">{variableType}</p>
+		<p class="ml-auto text-sm text-violet-700">{nomsTypes[variableType]}</p>
 		<div
 			class="flex gap-1 [@media(hover:hover)]:opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"
 		>

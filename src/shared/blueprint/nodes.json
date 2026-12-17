@@ -77,7 +77,7 @@
         "category": "CONTROL",
         "inputs": [
             { "id": "exec", "label": "Exécution", "kind": "BLOC" },
-            { "id": "list", "label": "Liste", "kind": "DATA", "type": null }
+            { "id": "list", "label": "Liste", "kind": "DATA", "type": "list" }
         ],
         "outputs": [
             { "id": "body", "label": "Boucle", "kind": "BLOC" },
@@ -126,25 +126,11 @@
         ],
         "outputs": [{ "id": "next", "label": "Suite", "kind": "BLOC" }]
     },
-    "CREATE_ARRAY": {
-        "label": "Créer un tableau",
-        "description": "Crée un tableau de taille fixe et d'un type donné.",
-        "category": "DATA",
-        "inputs": [
-            { "id": "exec", "label": "Exécution", "kind": "BLOC" },
-            { "id": "length", "label": "Taille", "kind": "DATA", "type": "number" },
-            { "id": "itemType", "label": "Type des éléments", "kind": "DATA", "type": null }
-        ],
-        "outputs": [
-            { "id": "next", "label": "Suite", "kind": "BLOC" },
-            { "id": "array", "label": "Tableau", "kind": "DATA", "type": null }
-        ]
-    },
     "GET_ARRAY_LENGTH": {
         "label": "Taille d'un tableau",
         "description": "Compte les emplacements du tableau.",
         "category": "DATA",
-        "inputs": [{ "id": "array", "label": "Tableau", "kind": "DATA", "type": null }],
+        "inputs": [{ "id": "array", "label": "Tableau", "kind": "DATA", "type": "array" }],
         "outputs": [{ "id": "length", "label": "Taille", "kind": "DATA", "type": "number" }]
     },
     "GET_ARRAY_ITEM": {
@@ -152,7 +138,7 @@
         "description": "Lit l'élément situé à un indice du tableau.",
         "category": "DATA",
         "inputs": [
-            { "id": "array", "label": "Tableau", "kind": "DATA", "type": null },
+            { "id": "array", "label": "Tableau", "kind": "DATA", "type": "array" },
             { "id": "index", "label": "Indice", "kind": "DATA", "type": "number" }
         ],
         "outputs": [{ "id": "item", "label": "Élément", "kind": "DATA", "type": null }]
@@ -163,24 +149,11 @@
         "category": "DATA",
         "inputs": [
             { "id": "exec", "label": "Exécution", "kind": "BLOC" },
-            { "id": "array", "label": "Tableau", "kind": "DATA", "type": null },
+            { "id": "array", "label": "Tableau", "kind": "DATA", "type": "array" },
             { "id": "index", "label": "Indice", "kind": "DATA", "type": "number" },
             { "id": "item", "label": "Nouvel élément", "kind": "DATA", "type": null }
         ],
         "outputs": [{ "id": "next", "label": "Suite", "kind": "BLOC" }]
-    },
-    "CREATE_LIST": {
-        "label": "Créer une liste",
-        "description": "Crée une liste vide d'un type donné.",
-        "category": "DATA",
-        "inputs": [
-            { "id": "exec", "label": "Exécution", "kind": "BLOC" },
-            { "id": "itemType", "label": "Type des éléments", "kind": "DATA", "type": null }
-        ],
-        "outputs": [
-            { "id": "next", "label": "Suite", "kind": "BLOC" },
-            { "id": "list", "label": "Liste", "kind": "DATA", "type": null }
-        ]
     },
     "ADD_LIST_ITEM": {
         "label": "Ajouter à une liste",
@@ -188,7 +161,7 @@
         "category": "DATA",
         "inputs": [
             { "id": "exec", "label": "Exécution", "kind": "BLOC" },
-            { "id": "list", "label": "Liste", "kind": "DATA", "type": null },
+            { "id": "list", "label": "Liste", "kind": "DATA", "type": "list" },
             { "id": "item", "label": "Élément", "kind": "DATA", "type": null }
         ],
         "outputs": [{ "id": "next", "label": "Suite", "kind": "BLOC" }]
@@ -199,17 +172,10 @@
         "category": "DATA",
         "inputs": [
             { "id": "exec", "label": "Exécution", "kind": "BLOC" },
-            { "id": "list", "label": "Liste", "kind": "DATA", "type": null },
+            { "id": "list", "label": "Liste", "kind": "DATA", "type": "list" },
             { "id": "index", "label": "Indice", "kind": "DATA", "type": "number" }
         ],
         "outputs": [{ "id": "next", "label": "Suite", "kind": "BLOC" }]
-    },
-    "CLASS": {
-        "label": "Définir une classe",
-        "description": "Définit une classe personnalisée avec ses attributs et ses méthodes.",
-        "category": "DATA",
-        "inputs": [{ "id": "name", "label": "Nom", "kind": "DATA", "type": "string" }],
-        "outputs": []
     },
     "CREATE_INSTANCE": {
         "label": "Créer une instance",
@@ -412,13 +378,6 @@
             { "id": "max", "label": "Maximum", "kind": "DATA", "type": "number" }
         ],
         "outputs": [{ "id": "result", "label": "Entier tiré", "kind": "DATA", "type": "number" }]
-    },
-    "DEFINE_FUNCTION": {
-        "label": "Définir une fonction",
-        "description": "Définit une fonction avec ses paramètres et sa signature de retour.",
-        "category": "FUNCTIONS",
-        "inputs": [{ "id": "name", "label": "Nom", "kind": "DATA", "type": "string" }],
-        "outputs": []
     },
     "CALL_FUNCTION": {
         "label": "Appeler une fonction",

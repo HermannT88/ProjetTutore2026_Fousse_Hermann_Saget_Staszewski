@@ -13,7 +13,7 @@ Dans l'éditeur, l'utilisateur construit son programme en reliant des noeuds. On
 
 Le fichier nodes.json contient la définition de chaque type de noeud. On y a mis le nom affiché, une petite description, la catégorie et la liste des ports. L'éditeur s'appuyera sur ce fichier pour dessiner les noeuds. Le serveur Java lira le même catalogue pour vérifier les liaisons avant de générer le code.
 
-Un port a un identifiant `id` pour le retrouver dans les connexions et un `label` pour l'afficher dans l'éditeur. Pour un port de données, `type` utilise les valeurs de `VariableType.ts` (`string`, `number`, `boolean`) (qui devront aussi être partagé avec le serveur). On laisse `null` quand le type dépend du noeud (ex GET_VARIABLE peut retourner n'importe quel type). Les ports d'exécution (ports où on peut brancher un fil) utilisent `kind: "BLOC"` et les ports de données (ex: ce qui sort de GET_VARIABLE) utilisent `kind: "DATA"`.
+Un port a un identifiant `id` pour le retrouver dans les connexions et un `label` pour l'afficher dans l'éditeur. Pour un port de données, `type` utilise les valeurs de `VariableType.ts` (`string`, `number`, `boolean`, `array`, `list`), partagées avec le serveur Java. On laisse `null` quand le type dépend du noeud (ex GET_VARIABLE peut retourner n'importe quel type). Les ports d'exécution (ports où on peut brancher un fil) utilisent `kind: "BLOC"` et les ports de données (ex: ce qui sort de GET_VARIABLE) utilisent `kind: "DATA"`.
 
 Par exemple, voilà la définition du `IF` :
 
