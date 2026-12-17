@@ -1,3 +1,9 @@
+### Maven ###
+/target/
+
+# Documentation générée par Javadoc
+/JavaDoc/
+
 ### IntelliJ IDEA ###
 out/
 !**/src/main/**/out/
@@ -27,3 +33,6 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+
+.idea
+Test.jsons

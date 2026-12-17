@@ -1,1 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&display=swap');
 @import 'tailwindcss';
+
+@theme {
+	--font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+	body {
+		@apply bg-violet-50 text-mauve-950;
+	}
+
+	button {
+		@apply bg-violet-700 transition text-white font-bold py-2 px-4 rounded cursor-pointer;
+
+		&:hover {
+			@apply bg-violet-800;
+		}
+
+		&:focus-visible {
+			@apply outline-2 outline-offset-2 outline-violet-700;
+		}
+	}
+}
+
+/* Classe CSS utilisé par le ModalManager pour afficher les modales (c'est le fond flou qui couvre tout l'ecran) */
+.modal-wrapper {
+	@apply bg-violet-950/15;
+	position: fixed;
+	top: 72px;
+	padding-bottom: 72px;
+	left: 0;
+	width: 100vw;
+	height: 100vh;
+	backdrop-filter: blur(3px);
+	z-index: 999;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.context-menu {
+	@apply min-w-48 rounded-xl border-2 border-violet-200 bg-violet-50 p-2 shadow-lg;
+}
+
+.context-menu button,
+.context-menu a {
+	@apply w-full rounded-lg px-3 py-2 text-left text-violet-950 transition-colors;
+}
+
+.context-menu button:hover,
+.context-menu a:hover {
+	@apply bg-violet-200;
+}
+
+.context-menu hr {
+	@apply my-1 border-violet-200;
+}
+
+* {
+	scrollbar-width: thin;
+	scrollbar-color: #a78bfa transparent;
+}
+
+::-webkit-scrollbar {
+	width: 8px;
+	height: 8px;
+}
+
+::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+	background: #a78bfa;
+	border-radius: 9999px;
+}
