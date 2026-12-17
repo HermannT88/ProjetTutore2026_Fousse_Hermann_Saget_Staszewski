@@ -95,7 +95,6 @@
 <ContextMenu bind:this={myMenu}>
 	{#if isConnected}
 		<Item>Nom</Item>
-		<Item>Email</Item>
 		<Divider />
 		<Item onclick={() => onLogout?.()}>Déconnexion</Item>
 	{:else}

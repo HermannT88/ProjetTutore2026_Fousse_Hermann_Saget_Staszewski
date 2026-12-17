@@ -9,7 +9,7 @@
 		<div class="mb-4">
 			<label for="nom" class="mb-2 block text-sm font-medium text-violet-900"> Nom </label>
 			<input
-				type="nom"
+				type="text"
 				id="nom"
 				name="nom"
 				required
