@@ -46,6 +46,7 @@ projets/
 # Fichiers LaTex
 /documents/iteration-2/compilation/source
 /documents/iteration-2/evolution-architecture/source
+/documents/iteration-2/web/source
 
 # Fichier généré par le compilateur
 /Main.java
