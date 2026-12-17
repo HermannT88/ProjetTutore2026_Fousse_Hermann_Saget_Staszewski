@@ -1,6 +1,6 @@
 # Les noeuds qu'on compte implémenter
 
-Dans l'ébauche du projet, on avait regroupé les opérations qu'on voulait pouvoir faire dans un Blueprint. Pour l'itération 2, on a repris cette liste pour voir à quoi chaque opération correspondrait dans l'éditeur.
+Dans l'ébauche du projet, on avait regroupé les opérations qu'on voulait pouvoir faire dans un Blueprint. Pour l'itération 1, on a repris cette liste pour voir à quoi chaque opération correspondrait dans l'éditeur.
 
 Par exemple, pour les tableaux, on avait une seule ligne dans l'ébauche. Dans l'éditeur, on aura quatre noeuds pour créer un tableau, connaître sa taille, lire une case et modifier son contenu. À l'inverse, pour afficher un score ou un message, on utilisera le même noeud.
 

@@ -11,7 +11,7 @@ Ce projet tutoré de BUT Informatique développe un outil de programmation visue
 - `src/server/` contient le service Java local, le compilateur et les classes du moteur. Le compilateur valide le graphe, construit un arbre Composite, génère du code source Java, puis le compile en fichiers `.class`. Le programme généré utilise les classes partagées du moteur pour s'exécuter et afficher la grille avec JavaFX.
 - Un Blueprint décrit des noeuds et leurs liaisons. Une liaison identifie les deux noeuds et leurs ports. Les liaisons d'exécution indiquent l'ordre des actions et les liaisons de données déterminent les valeurs utilisées.
 
-Le [README](README.md) présente le projet. L'[étude préalable](documents/iteration-1/etude-prealable/etude_prealable.pdf) détaille les cas d'utilisation, la conception et le planning.
+Le [README](README.md) présente le projet. L'[étude préalable](documents/iteration-0/etude-prealable/etude_prealable.pdf) détaille les cas d'utilisation, la conception et le planning.
 
 ## Revue des pull requests
 
