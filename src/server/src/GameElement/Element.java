@@ -9,7 +9,7 @@ import javafx.scene.image.Image;
 public abstract class Element implements Comparable<Element> {
 
     /** Hauteur sur la grille (indice plus haut = objet affiché au-dessus des autres). */
-    private int gridHeight;
+    private int zIndex;
 
     /** Couleur de fond de l'élément. */
     private Color color;
@@ -23,9 +23,9 @@ public abstract class Element implements Comparable<Element> {
      * @param col Couleur de fond
      * @param gridH Hauteur de l'élément
      */
-    public Element(int gridH, Color col ) {
+    public Element(int zIndex, Color col ) {
         this.color = col;
-        this.gridHeight = gridH;
+        this.zIndex = zIndex;
     }
 
     /**
@@ -34,9 +34,9 @@ public abstract class Element implements Comparable<Element> {
      * @param img Couleur de fond
      * @param gridH Hauteur de l'élément
      */
-    public Element( int gridH, Image img) {
+    public Element( int zIndex, Image img) {
         this.image = img;
-        this.gridHeight = gridH;
+        this.zIndex = zIndex;
     }
 
     /**
@@ -44,10 +44,10 @@ public abstract class Element implements Comparable<Element> {
      *
      * @param col Couleur de fond
      * @param img Couleur de fond
-     * @param gridH Hauteur de l'élément
+     * @param zIndex Indice d'affichage de l'élément
      */
-    public Element(int gridH, Color col, Image img) {
-        this.gridHeight = gridH;
+    public Element(int zIndex, Color col, Image img) {
+        this.zIndex = zIndex;
         this.color = col;
         this.image = img;
     }
@@ -93,8 +93,8 @@ public abstract class Element implements Comparable<Element> {
      *
      * @return La hauteur sur la grille.
      */
-    public int getGridHeight() {
-        return gridHeight;
+    public int getZIndex() {
+        return zIndex;
     }
 
     /**
@@ -102,12 +102,12 @@ public abstract class Element implements Comparable<Element> {
      *
      * @param gridHeight La hauteur sur la grille à appliquer.
      */
-    public void setGridHeight(int gridHeight) {
-        this.gridHeight = gridHeight;
+    public void setZIndex(int zIndex) {
+        this.zIndex = zIndex;
     }
 
     @Override
     public int compareTo(Element other) {
-        return Integer.compare(this.gridHeight, other.gridHeight);
+        return Integer.compare(this.zIndex, other.zIndex);
     }
 }
